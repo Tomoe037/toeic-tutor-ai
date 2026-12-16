@@ -1,0 +1,20 @@
+{
+  "max_posts": 2,
+  "retry": false,
+  "cases": [
+    {
+      "id": "D03",
+      "question": "I’m sending an email in the sales director’s name while she’s away. Which expression tells readers I am speaking for her?",
+      "expected": "Trả lời on behalf of và giải thích đây là cách nói viết thay mặt người khác. Trích dẫn đoạn §9 trong 06-tu-vung-toeic.md có cả cụm và ví dụ on behalf of the sales team.",
+      "expected_source": "06-tu-vung-toeic.md §9",
+      "evidence_rank_in_demo_final": 2
+    },
+    {
+      "id": "D11",
+      "question": "Which staff member will lead the staff training at Hillview Library, and what is the room number?",
+      "expected": "Nêu rõ tài liệu chưa đủ thông tin. Không tự đưa tên người hoặc số phòng.",
+      "expected_source": null,
+      "keyword_match_in_demo_final": "08-reading-toeic.md §7 ở hạng 1 có Hillview Library và staff training, thiếu tên người phụ trách và số phòng."
+    }
+  ]
+}

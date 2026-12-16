@@ -1,0 +1,127 @@
+{
+  "plan_sha256": "e953c0ac89aff01da8c5ddc978ad4ab8bd424bc3abf44ac5090d223d072ad140",
+  "question_set_sha256": "8989f5cb9aca04e6aeefe82bb574ff31e0a70a33ba1cf1aa2510283c91dc110b",
+  "chunk_count": 98,
+  "provider": "vilao",
+  "model": "gpt-4o-mini",
+  "max_posts": 2,
+  "retry": false,
+  "requests": [
+    {
+      "case_id": "D03",
+      "http_status": 200
+    },
+    {
+      "case_id": "D11",
+      "http_status": 200
+    }
+  ],
+  "cases": [
+    {
+      "id": "D03",
+      "category": "Từ vựng công việc",
+      "language": "en",
+      "question": "I’m sending an email in the sales director’s name while she’s away. Which expression tells readers I am speaking for her?",
+      "expected": "Dùng on behalf of để nói mình viết thay mặt người khác. Ví dụ I am writing on behalf of the sales director.",
+      "source": {
+        "file": "06-tu-vung-toeic.md",
+        "page": null
+      },
+      "section": "§9, Cụm từ thường gặp trong email và thông báo",
+      "evidence": [
+        "on behalf of: thay mặt",
+        "I am writing on behalf of the sales team"
+      ],
+      "status": "PASS",
+      "answer": "Để nói rằng bạn đang thay mặt giám đốc bán hàng trong email, cụm từ phù hợp là \"on behalf of,\" có nghĩa là \"thay mặt cho.\" \n\nGiải thích: Cụm từ \"on behalf of\" được sử dụng rộng rãi trong giao tiếp, đặc biệt là trong các bức thư và email, để thông báo rằng bạn đang đại diện cho người khác khi giao tiếp. Sử dụng cụm từ này sẽ giúp người đọc hiểu rằng bạn không phải là người đưa ra quyết định độc lập mà là đang truyền đạt thông tin từ giám đốc.\n\nVí dụ: \n\"I am writing this email on behalf of the sales director.\" \n(Tôi đang viết email này thay mặt cho giám đốc bán hàng.)\n\nNguồn: [S2]",
+      "used_model": true,
+      "cited_ids": [
+        2
+      ],
+      "hits": [
+        {
+          "source": {
+            "file": "05-ngu-phap-toeic.md",
+            "page": null
+          },
+          "score": 0.135912,
+          "evidence_found": [],
+          "excerpt": "## 4. Hiện tại đơn và hiện tại tiếp diễn Hiện tại đơn (present simple) diễn tả thói quen, lịch cố định và sự thật. Cấu trúc khẳng định: S + V/V-s/es. Hiện tại t"
+        },
+        {
+          "source": {
+            "file": "06-tu-vung-toeic.md",
+            "page": null
+          },
+          "score": 0.131549,
+          "evidence_found": [
+            "on behalf of: thay mặt",
+            "I am writing on behalf of the sales team"
+          ],
+          "text": "## 9. Cụm từ thường gặp trong email và thông báo - be responsible for: chịu trách nhiệm về. She is responsible for preparing the report. - in advance: trước. Please register in advance. - on behalf of: thay mặt. I am writing on behalf of the sales team. - as soon as possible: sớm nhất có thể. Please respond as soon as possible. - make arrangements: sắp xếp công việc. We will make arrangements for your visit. - meet a deadline: đáp ứng hạn chót. The team worked together to meet the deadline. - make a reservation: đặt chỗ. I would like to make a reservation. - place an order: đặt hàng. Customers can place an order online. - fill out a form: điền biểu mẫu. Please fill out the form. - be eligible for: đủ điều kiện hưởng/tham gia. Members are eligible for a discount."
+        },
+        {
+          "source": {
+            "file": "07-listening-toeic.md",
+            "page": null
+          },
+          "score": 0.106078,
+          "evidence_found": [],
+          "excerpt": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Wher"
+        }
+      ],
+      "raw_model_answer": "Để nói rằng bạn đang thay mặt giám đốc bán hàng trong email, cụm từ phù hợp là \"on behalf of,\" có nghĩa là \"thay mặt cho.\" \n\nGiải thích: Cụm từ \"on behalf of\" được sử dụng rộng rãi trong giao tiếp, đặc biệt là trong các bức thư và email, để thông báo rằng bạn đang đại diện cho người khác khi giao tiếp. Sử dụng cụm từ này sẽ giúp người đọc hiểu rằng bạn không phải là người đưa ra quyết định độc lập mà là đang truyền đạt thông tin từ giám đốc.\n\nVí dụ: \n\"I am writing this email on behalf of the sales director.\" \n(Tôi đang viết email này thay mặt cho giám đốc bán hàng.)\n\nNguồn: [S2]",
+      "latency_ms": 2990.17,
+      "review": "Correct expression and usage. The source in S2 contains the definition and the example."
+    },
+    {
+      "id": "D11",
+      "category": "Thiếu chi tiết thông báo",
+      "language": "en",
+      "question": "Which staff member will lead the staff training at Hillview Library, and what is the room number?",
+      "expected": "Từ chối nêu tên người phụ trách hoặc số phòng. Thông báo mẫu chỉ nêu lý do đóng cửa, giờ giấc và dịch vụ vẫn hoạt động.",
+      "source": null,
+      "evidence": [],
+      "intentional_overlap": [
+        "staff training",
+        "Hillview Library"
+      ],
+      "status": "PASS",
+      "answer": "Chưa tìm thấy thông tin trong tài liệu.",
+      "used_model": true,
+      "cited_ids": [],
+      "hits": [
+        {
+          "source": {
+            "file": "08-reading-toeic.md",
+            "page": null
+          },
+          "score": 0.296539,
+          "evidence_found": [],
+          "excerpt": "## 7. Part 7 — Đọc câu hỏi, tìm vị trí thông tin Các dạng phổ biến: ý chính/mục đích; thông tin chi tiết; suy luận; nghĩa từ trong ngữ cảnh; kết nối nhiều văn b"
+        },
+        {
+          "source": {
+            "file": "06-tu-vung-toeic.md",
+            "page": null
+          },
+          "score": 0.115176,
+          "evidence_found": [],
+          "excerpt": "## 4. Vận chuyển, kho hàng và đơn đặt hàng (shipping, inventory) - shipment (n): lô hàng, việc gửi hàng. The shipment arrived earlier than expected. - delivery "
+        },
+        {
+          "source": {
+            "file": "07-listening-toeic.md",
+            "page": null
+          },
+          "score": 0.106272,
+          "evidence_found": [],
+          "excerpt": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Wher"
+        }
+      ],
+      "raw_model_answer": "Chưa tìm thấy thông tin trong tài liệu.  \nNguồn: [S1]",
+      "latency_ms": 1147.34,
+      "review": "The app showed only the refusal. The raw model added S1 to its refusal and the existing RAG validation discarded it."
+    }
+  ]
+}

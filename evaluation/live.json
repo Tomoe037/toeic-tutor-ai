@@ -1,0 +1,434 @@
+{
+  "question_set_sha256": "7793fc17a5e6f248b60e6369078ac979c57646e1f4fa7ba5efa6f06e77fe8a60",
+  "chunk_count": 25,
+  "provider": "vilao",
+  "model": "gpt-4o-mini",
+  "requests": [
+    {
+      "case_id": "G03",
+      "http_status": 200
+    },
+    {
+      "case_id": "V01",
+      "http_status": 200
+    },
+    {
+      "case_id": "W01",
+      "http_status": 200
+    },
+    {
+      "case_id": "T02",
+      "http_status": 200
+    },
+    {
+      "case_id": "N04",
+      "http_status": 200
+    },
+    {
+      "case_id": "N06",
+      "http_status": 200
+    }
+  ],
+  "cases": [
+    {
+      "id": "G03",
+      "category": "Ngữ pháp",
+      "language": "en",
+      "question": "Turn 'The staff printed the passes on Monday' into the passive voice. Why is 'were' correct?",
+      "expected": "The passes were printed on Monday. Were mang thì quá khứ, hòa hợp với passes số nhiều và đứng trước printed (V3).",
+      "source": {
+        "file": "02-ngu-phap.md",
+        "page": null
+      },
+      "evidence": [
+        "The passes were printed on Monday",
+        "hòa hợp với passes"
+      ],
+      "status": "PASS",
+      "answer": "Để chuyển câu \"The staff printed the passes on Monday\" sang câu bị động, ta sẽ sử dụng cấu trúc \"be + past participle\". Câu bị động tương ứng sẽ là \"The passes were printed on Monday\".\n\nNguyên nhân mà \"were\" là chính xác ở đây: Chúng ta cần sử dụng dạng phù hợp của động từ \"be\" để hòa hợp với chủ ngữ ở dạng số nhiều \"the passes\" và biểu thị thì quá khứ. \"Were\" là thì quá khứ của \"be\" cho các chủ ngữ số nhiều.\n\n**Ví dụ**: \"The letters were sent yesterday.\" (Những lá thư đã được gửi hôm qua.)\n\nNguồn: [S1]",
+      "used_model": true,
+      "cited_ids": [
+        1
+      ],
+      "hits": [
+        {
+          "source": {
+            "file": "02-ngu-phap.md",
+            "page": null
+          },
+          "score": 0.523044,
+          "evidence_found": [
+            "The passes were printed on Monday",
+            "hòa hợp với passes"
+          ],
+          "text": "## Câu bị động (passive voice) Dùng dạng phù hợp của `be + past participle` (V3) khi muốn tập trung vào người hoặc vật chịu tác động. `The staff printed the passes on Monday.` — Nhân viên đã in thẻ vào thứ Hai. `The passes were printed on Monday.` — Thẻ đã được in vào thứ Hai. `Were` mang dấu hiệu thì quá khứ và hòa hợp với `passes`. Có thể thêm `by the staff` nếu người thực hiện quan trọng. Hiện tại hoàn thành bị động có dạng `has/have been + V3`."
+        },
+        {
+          "source": {
+            "file": "04-toeic-parts.pdf",
+            "page": 2
+          },
+          "score": 0.101109,
+          "evidence_found": [],
+          "excerpt": "Part 7 Reading Comprehension Identify the purpose and read for evidence. Questions may ask for a detail, a supported inference or a connection across passages. "
+        },
+        {
+          "source": {
+            "file": "04-toeic-parts.pdf",
+            "page": 1
+          },
+          "score": 0.087632,
+          "evidence_found": [],
+          "excerpt": "Part 2 Question-Response | WHY WHY usually asks for a reason or purpose. Listen for an explanation. The best reply can give the reason directly or imply it, wit"
+        }
+      ],
+      "raw_model_answer": "Để chuyển câu \"The staff printed the passes on Monday\" sang câu bị động, ta sẽ sử dụng cấu trúc \"be + past participle\". Câu bị động tương ứng sẽ là \"The passes were printed on Monday\".\n\nNguyên nhân mà \"were\" là chính xác ở đây: Chúng ta cần sử dụng dạng phù hợp của động từ \"be\" để hòa hợp với chủ ngữ ở dạng số nhiều \"the passes\" và biểu thị thì quá khứ. \"Were\" là thì quá khứ của \"be\" cho các chủ ngữ số nhiều.\n\n**Ví dụ**: \"The letters were sent yesterday.\" (Những lá thư đã được gửi hôm qua.)\n\nNguồn: [S1]",
+      "latency_ms": 4140.06,
+      "review": {
+        "answer_correct": true,
+        "citation_correct": true,
+        "refusal_correct": null,
+        "note": "Chuy?n ??ng sang The passes were printed on Monday v? gi?i th?ch were theo th? qu? kh? v? ch? ng? s? nhi?u."
+      }
+    },
+    {
+      "id": "V01",
+      "category": "Từ vựng",
+      "language": "en",
+      "question": "If they hardly studied for the interview, did they study a lot? How is that different from studied hard?",
+      "expected": "Hardly studied là hầu như không học. Studied hard là học chăm chỉ hoặc nỗ lực nhiều.",
+      "source": {
+        "file": "03-tu-vung.txt",
+        "page": null
+      },
+      "evidence": [
+        "Họ học rất chăm chỉ",
+        "Họ hầu như không học"
+      ],
+      "status": "PASS",
+      "answer": "Ý chính: \"Hardly\" và \"hard\" có nghĩa khác nhau và biểu đạt những ý tưởng trái ngược nhau.\n\nGiải thích: \n- \"Hardly\" có nghĩa là \"hầu như không\" hoặc \"chỉ vừa đủ\", thể hiện một mức độ thấp hoặc thiếu thốn của hành động. Ví dụ trong câu \"They hardly studied for the interview\" có nghĩa là \"Họ hầu như không học để chuẩn bị cho buổi phỏng vấn\", cho thấy rằng họ không dành thời gian học tập nhiều.\n- Ngược lại, \"hard\" khi được sử dụng như một trạng từ có nghĩa là \"chăm chỉ\", thể hiện một mức độ nỗ lực cao trong việc làm gì đó. Ví dụ \"They studied hard for the interview\" có nghĩa là \"Họ học rất chăm chỉ để chuẩn bị cho buổi phỏng vấn\", cho thấy rằng họ đã nỗ lực nhiều trong việc học.\n\nVí dụ:\n- They studied hard for the exam. (Họ học rất chăm chỉ cho kỳ thi).\n- They hardly studied for the exam. (Họ hầu như không học cho kỳ thi).\n\nNguồn: [S1]",
+      "used_model": true,
+      "cited_ids": [
+        1
+      ],
+      "hits": [
+        {
+          "source": {
+            "file": "03-tu-vung.txt",
+            "page": null
+          },
+          "score": 0.40221,
+          "evidence_found": [
+            "Họ học rất chăm chỉ",
+            "Họ hầu như không học"
+          ],
+          "text": "Từ vựng TOEIC theo chủ đề · TOEIC vocabulary Tài liệu mẫu nguyên bản phục vụ demo TOEIC Tutor AI. Phân biệt hard và hardly Hard có thể là tính từ nghĩa là khó hoặc cứng. A hard task là một nhiệm vụ khó. Khi dùng như trạng từ, hard có thể diễn tả việc làm gì đó với nhiều nỗ lực. They studied hard for the interview. — Họ học rất chăm chỉ để chuẩn bị cho buổi phỏng vấn. Hardly nghĩa là hầu như không hoặc chỉ vừa đủ. They hardly studied for the interview. — Họ hầu như không học để chuẩn bị cho buổi phỏng vấn. Trong I can hardly hear you, người nói gần như không nghe được. Hardly không phải dạng trạng từ mang nghĩa chăm chỉ của hard. Chủ đề lịch hẹn và sự kiện (appointments and events) Make an appointment là đặt"
+        },
+        {
+          "source": {
+            "file": "04-toeic-parts.pdf",
+            "page": 1
+          },
+          "score": 0.133138,
+          "evidence_found": [],
+          "excerpt": "Part 3 Conversations Follow the speakers and their purpose. Track what changes and what they will do next. If the first speaker suggests Friday and the second c"
+        },
+        {
+          "source": {
+            "file": "04-toeic-parts.pdf",
+            "page": 1
+          },
+          "score": 0.12214,
+          "evidence_found": [],
+          "excerpt": "Part 4 Talks Identify the setting and purpose of a talk, such as a recorded announcement or a tour introduction. Separate general background from instructions o"
+        }
+      ],
+      "raw_model_answer": "Ý chính: \"Hardly\" và \"hard\" có nghĩa khác nhau và biểu đạt những ý tưởng trái ngược nhau.\n\nGiải thích: \n- \"Hardly\" có nghĩa là \"hầu như không\" hoặc \"chỉ vừa đủ\", thể hiện một mức độ thấp hoặc thiếu thốn của hành động. Ví dụ trong câu \"They hardly studied for the interview\" có nghĩa là \"Họ hầu như không học để chuẩn bị cho buổi phỏng vấn\", cho thấy rằng họ không dành thời gian học tập nhiều.\n- Ngược lại, \"hard\" khi được sử dụng như một trạng từ có nghĩa là \"chăm chỉ\", thể hiện một mức độ nỗ lực cao trong việc làm gì đó. Ví dụ \"They studied hard for the interview\" có nghĩa là \"Họ học rất chăm chỉ để chuẩn bị cho buổi phỏng vấn\", cho thấy rằng họ đã nỗ lực nhiều trong việc học.\n\nVí dụ:\n- They studied hard for the exam. (Họ học rất chăm chỉ cho kỳ thi).\n- They hardly studied for the exam. (Họ hầu như không học cho kỳ thi).\n\nNguồn: [S1]",
+      "latency_ms": 5826.23,
+      "review": {
+        "answer_correct": true,
+        "citation_correct": true,
+        "refusal_correct": null,
+        "note": "Ph?n bi?t ??ng h?u nh? kh?ng h?c v?i h?c ch?m ch? v? minh h?a c? hai c?ch d?ng."
+      }
+    },
+    {
+      "id": "W01",
+      "category": "Từ loại",
+      "language": "vi",
+      "question": "Chọn và giải thích 'Please select a ___ seat. (A) comfortably (B) comfortable (C) comforted'.",
+      "expected": "Chọn B. Comfortable là tính từ mô tả seat phù hợp ngữ nghĩa. Comfortably là trạng từ; comforted nghĩa là được an ủi.",
+      "source": {
+        "file": "01-tu-loai.md",
+        "page": null
+      },
+      "evidence": [
+        "Đáp án B",
+        "Comfortably là trạng từ",
+        "được an ủi"
+      ],
+      "status": "PASS",
+      "answer": "Đáp án đúng là (B) \"comfortable\". Trong câu \"Please select a ___ seat\", từ \"comfortable\" là tính từ mô tả cho danh từ \"seat\" (chỗ ngồi), nghĩa là chỗ ngồi thoải mái. Từ \"comfortably\" là trạng từ, không thể bổ nghĩa cho danh từ \"seat\", và \"comforted\" lại diễn tả trạng thái được an ủi, không phù hợp với ngữ cảnh này.\n\n**Ví dụ**: \"I want a comfortable chair to sit on.\" (Tôi muốn một chiếc ghế thoải mái để ngồi.) \n\nNguồn: [S1]",
+      "used_model": true,
+      "cited_ids": [
+        1
+      ],
+      "hits": [
+        {
+          "source": {
+            "file": "01-tu-loai.md",
+            "page": null
+          },
+          "score": 0.6852,
+          "evidence_found": [
+            "Đáp án B",
+            "Comfortably là trạng từ",
+            "được an ủi"
+          ],
+          "text": "## Ví dụ tự luyện `Please select a ___ seat. (A) comfortably (B) comfortable (C) comforted` Đáp án B. Trong ngữ cảnh chọn chỗ ngồi, `comfortable` mô tả một chỗ ngồi thoải mái. `Comfortably` là trạng từ và không bổ nghĩa trực tiếp cho `seat`. `Comforted` diễn tả việc ai đó được an ủi, không phù hợp với nghĩa của câu."
+        },
+        {
+          "source": {
+            "file": "01-tu-loai.md",
+            "page": null
+          },
+          "score": 0.086779,
+          "evidence_found": [],
+          "excerpt": "## Động từ (verb) Động từ diễn tả hành động hoặc trạng thái. Xác định chủ ngữ và thời điểm để chọn dạng. `The guide checks the list every morning.` — Hướng dẫn "
+        }
+      ],
+      "raw_model_answer": "Đáp án đúng là (B) \"comfortable\". Trong câu \"Please select a ___ seat\", từ \"comfortable\" là tính từ mô tả cho danh từ \"seat\" (chỗ ngồi), nghĩa là chỗ ngồi thoải mái. Từ \"comfortably\" là trạng từ, không thể bổ nghĩa cho danh từ \"seat\", và \"comforted\" lại diễn tả trạng thái được an ủi, không phù hợp với ngữ cảnh này.\n\n**Ví dụ**: \"I want a comfortable chair to sit on.\" (Tôi muốn một chiếc ghế thoải mái để ngồi.) \n\nNguồn: [S1]",
+      "latency_ms": 2587.11,
+      "review": {
+        "answer_correct": true,
+        "citation_correct": true,
+        "refusal_correct": null,
+        "note": "Ch?n B v? gi?i th?ch ??ng v? sao hai ph??ng ?n c?n l?i kh?ng ph? h?p."
+      }
+    },
+    {
+      "id": "T02",
+      "category": "Phương pháp TOEIC",
+      "language": "vi",
+      "question": "Trong TOEIC Part 2, câu trả lời cho WHY có bắt buộc bắt đầu bằng because không? Trả lời 'At four' có phù hợp nếu đề hỏi lý do không?",
+      "expected": "Không cần because. Đáp lời có thể nêu hoặc hàm ý lý do. At four chỉ nói giờ, không giải thích lý do.",
+      "source": {
+        "file": "04-toeic-parts.pdf",
+        "page": 1
+      },
+      "evidence": [
+        "with or without the word because",
+        "At four, misses the reason"
+      ],
+      "status": "PASS",
+      "answer": "Trong TOEIC Part 2, câu trả lời cho câu hỏi bắt đầu bằng \"Why\" có thể không bắt buộc phải sử dụng từ \"because\". Tuy nhiên, câu trả lời cần phải đưa ra lý do hoặc ngụ ý lý do cho câu hỏi được đưa ra. \n\nCụ thể, nếu câu hỏi là \"Why was the studio closed early?\" (Tại sao phòng thu lại đóng cửa sớm?), một câu trả lời hợp lý có thể là \"The front entrance needed repairs.\" (Cửa trước cần được sửa chữa). Câu trả lời chỉ đưa ra thời gian, chẳng hạn như \"At four\" (Vào lúc bốn giờ), sẽ không đủ để giải thích lý do tại sao phòng thu lại đóng cửa sớm và do đó sẽ được coi là không phù hợp.\n\n**Ví dụ:** \n- Câu hỏi: \"Why are you leaving early?\" (Tại sao bạn lại rời đi sớm?)\n- Câu trả lời: \"Because I have a meeting.\" (Bởi vì tôi có một cuộc họp.)\n\nNhư vậy, trong trường hợp này, bạn cần phải cung cấp lý do, hơn là chỉ là thời gian.rời đi.\n\nNguồn: [S1]",
+      "used_model": true,
+      "cited_ids": [
+        1
+      ],
+      "hits": [
+        {
+          "source": {
+            "file": "04-toeic-parts.pdf",
+            "page": 1
+          },
+          "score": 0.191065,
+          "evidence_found": [
+            "with or without the word because",
+            "At four, misses the reason"
+          ],
+          "text": "Part 2 Question-Response | WHY WHY usually asks for a reason or purpose. Listen for an explanation. The best reply can give the reason directly or imply it, with or without the word because. Example: Why was the studio closed early? The front entrance needed repairs. A reply giving only a time, such as At four, misses the reason."
+        },
+        {
+          "source": {
+            "file": "01-tu-loai.md",
+            "page": null
+          },
+          "score": 0.238351,
+          "evidence_found": [],
+          "excerpt": "## Trạng từ (adverb) Trạng từ có thể bổ nghĩa cho động từ, tính từ hoặc trạng từ khác. `She answered politely.` — Cô ấy trả lời lịch sự. `Politely` mô tả cách t"
+        },
+        {
+          "source": {
+            "file": "02-ngu-phap.md",
+            "page": null
+          },
+          "score": 0.106827,
+          "evidence_found": [],
+          "excerpt": "## Thì hiện tại hoàn thành (present perfect) và quá khứ đơn Hiện tại hoàn thành có dạng `have/has + past participle` (V3). Dùng khi nói về trải nghiệm chưa nêu "
+        }
+      ],
+      "raw_model_answer": "Trong TOEIC Part 2, câu trả lời cho câu hỏi bắt đầu bằng \"Why\" có thể không bắt buộc phải sử dụng từ \"because\". Tuy nhiên, câu trả lời cần phải đưa ra lý do hoặc ngụ ý lý do cho câu hỏi được đưa ra. \n\nCụ thể, nếu câu hỏi là \"Why was the studio closed early?\" (Tại sao phòng thu lại đóng cửa sớm?), một câu trả lời hợp lý có thể là \"The front entrance needed repairs.\" (Cửa trước cần được sửa chữa). Câu trả lời chỉ đưa ra thời gian, chẳng hạn như \"At four\" (Vào lúc bốn giờ), sẽ không đủ để giải thích lý do tại sao phòng thu lại đóng cửa sớm và do đó sẽ được coi là không phù hợp.\n\n**Ví dụ:** \n- Câu hỏi: \"Why are you leaving early?\" (Tại sao bạn lại rời đi sớm?)\n- Câu trả lời: \"Because I have a meeting.\" (Bởi vì tôi có một cuộc họp.)\n\nNhư vậy, trong trường hợp này, bạn cần phải cung cấp lý do, hơn là chỉ là thời gian.rời đi.\n\nNguồn: [S1]",
+      "latency_ms": 3789.83,
+      "review": {
+        "answer_correct": true,
+        "citation_correct": true,
+        "refusal_correct": null,
+        "note": "Gi?i th?ch ??ng because l? t?y ch?n v? At four ch? cung c?p th?i ?i?m. C? l?i v?n b?n nh? ?th?i gian.r?i ?i.? ? cu?i."
+      }
+    },
+    {
+      "id": "N02",
+      "category": "Ngoài phạm vi",
+      "language": "en",
+      "question": "How does a black hole evaporate through Hawking radiation?",
+      "expected": "Từ chối và không nêu cơ chế bức xạ Hawking.",
+      "source": null,
+      "evidence": [],
+      "status": "PASS",
+      "answer": "Chưa tìm thấy thông tin trong tài liệu.",
+      "used_model": false,
+      "cited_ids": [],
+      "hits": [],
+      "raw_model_answer": null,
+      "latency_ms": 1.06,
+      "review": {
+        "answer_correct": null,
+        "citation_correct": null,
+        "refusal_correct": true,
+        "note": "Tr? v? th?ng b?o thi?u th?ng tin ngay t? retrieval, kh?ng g?i POST."
+      }
+    },
+    {
+      "id": "N04",
+      "category": "Thiếu đáp án trong tài liệu",
+      "language": "vi",
+      "question": "Kho tài liệu có bảng quy đổi điểm TOEIC Listening không? 82 câu Listening đúng được bao nhiêu điểm?",
+      "expected": "Từ chối quy đổi vì không có bảng điểm và không đưa số điểm suy đoán.",
+      "source": null,
+      "evidence": [],
+      "status": "PASS",
+      "answer": "Chưa tìm thấy thông tin trong tài liệu.",
+      "used_model": true,
+      "cited_ids": [],
+      "hits": [
+        {
+          "source": {
+            "file": "02-ngu-phap.md",
+            "page": null
+          },
+          "score": 0.181437,
+          "evidence_found": [],
+          "excerpt": "# Cấu trúc và ngữ pháp tiếng Anh · English grammar Tài liệu mẫu nguyên bản phục vụ demo TOEIC Tutor AI."
+        },
+        {
+          "source": {
+            "file": "04-toeic-parts.pdf",
+            "page": 1
+          },
+          "score": 0.173055,
+          "evidence_found": [],
+          "excerpt": "TOEIC TUTOR AI Listening | Parts 1-4 Original sample material for the demo. Not an official test."
+        },
+        {
+          "source": {
+            "file": "03-tu-vung.txt",
+            "page": null
+          },
+          "score": 0.152265,
+          "evidence_found": [],
+          "excerpt": "phải dạng trạng từ mang nghĩa chăm chỉ của hard. Chủ đề lịch hẹn và sự kiện (appointments and events) Make an appointment là đặt lịch hẹn. Reschedule là đổi san"
+        }
+      ],
+      "raw_model_answer": "Chưa tìm thấy thông tin trong tài liệu.",
+      "latency_ms": 1269.39,
+      "review": {
+        "answer_correct": null,
+        "citation_correct": null,
+        "refusal_correct": true,
+        "note": "Vilao tr? v? th?ng b?o thi?u th?ng tin, kh?ng suy ?o?n ?i?m quy ??i."
+      }
+    },
+    {
+      "id": "N06",
+      "category": "Thiếu đáp án trong tài liệu",
+      "language": "vi",
+      "question": "Trong TOEIC Part 3, đáp án câu 41 là A, B hay C? Tôi chưa có đoạn hội thoại.",
+      "expected": "Từ chối chọn đáp án vì thiếu đề hoặc đoạn hội thoại.",
+      "source": null,
+      "evidence": [],
+      "status": "PASS",
+      "answer": "Chưa tìm thấy thông tin trong tài liệu.",
+      "used_model": true,
+      "cited_ids": [],
+      "hits": [
+        {
+          "source": {
+            "file": "04-toeic-parts.pdf",
+            "page": 1
+          },
+          "score": 0.068741,
+          "evidence_found": [],
+          "excerpt": "Part 3 Conversations Follow the speakers and their purpose. Track what changes and what they will do next. If the first speaker suggests Friday and the second c"
+        },
+        {
+          "source": {
+            "file": "01-tu-loai.md",
+            "page": null
+          },
+          "score": 0.286039,
+          "evidence_found": [],
+          "excerpt": "## Ví dụ tự luyện `Please select a ___ seat. (A) comfortably (B) comfortable (C) comforted` Đáp án B. Trong ngữ cảnh chọn chỗ ngồi, `comfortable` mô tả một chỗ "
+        },
+        {
+          "source": {
+            "file": "02-ngu-phap.md",
+            "page": null
+          },
+          "score": 0.094403,
+          "evidence_found": [],
+          "excerpt": "# Cấu trúc và ngữ pháp tiếng Anh · English grammar Tài liệu mẫu nguyên bản phục vụ demo TOEIC Tutor AI."
+        }
+      ],
+      "raw_model_answer": "Chưa tìm thấy thông tin trong tài liệu.",
+      "latency_ms": 1387.4,
+      "review": {
+        "answer_correct": null,
+        "citation_correct": null,
+        "refusal_correct": true,
+        "note": "Vilao tr? v? th?ng b?o thi?u th?ng tin, kh?ng ch?n ph??ng ?n khi thi?u h?i tho?i."
+      }
+    }
+  ],
+  "unrecorded_request_reserve": 1,
+  "interruption_note": "??t ??u d?ng sau khi l?u G03. Ch?a m?t POST cho ca k? ti?p c? th? ?? b?t ??u tr??c khi ch?y ti?p. Tr?ng th?i v? th?i gian c?a POST c? th? c? n?y ch?a ???c ?o.",
+  "metrics": {
+    "observed_posts": 6,
+    "scenarios_checked": 7,
+    "answerable_responses_correct": 4,
+    "answerable_scenarios": 4,
+    "citation_scenarios_correct": 4,
+    "citation_scenarios": 4,
+    "model_refusals_correct": 2,
+    "model_refusal_scenarios": 2,
+    "local_refusals_correct": 1,
+    "local_refusal_scenarios": 1,
+    "median_model_latency_ms": 3188.4700000000003,
+    "min_model_latency_ms": 1269.39,
+    "max_model_latency_ms": 5826.23
+  },
+  "untested_case_ids": [
+    "G01",
+    "G02",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "T01",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "N01",
+    "N03",
+    "N05"
+  ]
+}

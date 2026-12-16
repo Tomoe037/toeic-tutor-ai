@@ -1,0 +1,1082 @@
+{
+  "case_sha256": "8989f5cb9aca04e6aeefe82bb574ff31e0a70a33ba1cf1aa2510283c91dc110b",
+  "previous_evaluation_sha256": {
+    "questions.json": "7793fc17a5e6f248b60e6369078ac979c57646e1f4fa7ba5efa6f06e77fe8a60",
+    "retrieval-baseline.json": "1b0b49a3f3131b89b861fb4444a7b5042898f98a6a806dc9aaf53cd2c28dbf5f",
+    "retrieval-final.json": "48cdfe858a9ff600f499f8c2647f1995e4e88395d9dfb69fd2245a88753f3294",
+    "live.json": "521de5560ed06ed86db390dc029c5aaedcc4ac6b39e87f300f8b3e0b6ba6a660",
+    "report.md": "9341feb4c139f02efdcc3c3089531f50efa44ac65dc3b713ebbc320ce1cde73f",
+    "run.py": "6a44a498a087258fd5b804653c1fab63cebc98f1123e3d99441cc441c2a5b38e"
+  },
+  "default_inventory": {
+    "caption": "9 tài liệu · 98 đoạn văn bản",
+    "chunk_counts": {
+      "01-tu-loai.md": 6,
+      "02-ngu-phap.md": 7,
+      "03-tu-vung.txt": 3,
+      "04-toeic-parts.pdf": 9,
+      "05-ngu-phap-toeic.md": 17,
+      "06-tu-vung-toeic.md": 13,
+      "07-listening-toeic.md": 13,
+      "08-reading-toeic.md": 12,
+      "09-cac-tu-de-nham.txt": 18
+    },
+    "new_files_indexed": [
+      "05-ngu-phap-toeic.md",
+      "06-tu-vung-toeic.md",
+      "07-listening-toeic.md",
+      "08-reading-toeic.md",
+      "09-cac-tu-de-nham.txt"
+    ],
+    "new_files_missing": []
+  },
+  "retrieval": {
+    "metrics": {
+      "positive_cases": 8,
+      "negative_cases": 4,
+      "source_at_1": 6,
+      "source_at_3": 8,
+      "full_evidence_at_3": 8,
+      "negative_without_hits": 0,
+      "median_latency_ms": 0.5272,
+      "full_evidence_at_1": 6,
+      "negative_keyword_hits": 12,
+      "positive_hits_without_registered_evidence": 16
+    },
+    "cases": [
+      {
+        "id": "D01",
+        "category": "Ngữ pháp",
+        "language": "vi",
+        "question": "Trong thư hẹn phỏng vấn, tôi viết ‘We look forward to receive your reply’. Sửa receive thành dạng nào và vì sao to ở đây không mở đầu một động từ nguyên mẫu?",
+        "expected": "Dùng receiving. Trong look forward to, to là giới từ nên động từ theo sau ở dạng V-ing.",
+        "source": {
+          "file": "05-ngu-phap-toeic.md",
+          "page": null
+        },
+        "section": "§10, Động từ nguyên thể có to và danh động từ V-ing",
+        "evidence": [
+          "We look forward to hearing from you",
+          "to là giới từ nên dùng V-ing"
+        ],
+        "latency_ms": 0.8383,
+        "hits": [
+          {
+            "source": {
+              "file": "05-ngu-phap-toeic.md",
+              "page": null
+            },
+            "score": 0.199451,
+            "evidence_found": [
+              "We look forward to hearing from you",
+              "to là giới từ nên dùng V-ing"
+            ],
+            "excerpt": "## 10. Động từ nguyên thể có to và danh động từ V-ing Sau decide, agree, plan, hope, want thường là to + V. Sau enjoy, avoid, finish, consider, suggest thường l",
+            "rank": 1,
+            "text": "## 10. Động từ nguyên thể có to và danh động từ V-ing Sau decide, agree, plan, hope, want thường là to + V. Sau enjoy, avoid, finish, consider, suggest thường là V-ing nếu theo sau trực tiếp bằng động từ. Sau giới từ dùng danh từ hoặc V-ing. - We decided to postpone the meeting. - Please avoid using the printer during maintenance. - Thank you for attending the workshop. - We look forward to hearing from you. Trong look forward to, to là giới từ nên dùng V-ing. - Một số động từ như remember, stop, try có thể đi với cả hai cấu trúc nhưng đổi nghĩa. Không áp dụng một quy tắc chung cho mọi động từ.",
+            "matching_query_terms": [
+              "dong",
+              "forward",
+              "look",
+              "nguyen",
+              "to",
+              "we"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          },
+          {
+            "source": {
+              "file": "08-reading-toeic.md",
+              "page": null
+            },
+            "score": 0.149068,
+            "evidence_found": [],
+            "excerpt": "## 4. Part 5 — Liên từ, giới từ và quan hệ ý nghĩa Nếu sau chỗ trống là mệnh đề có chủ ngữ và động từ, có thể cần liên từ. Nếu sau chỗ trống là cụm danh từ, có ",
+            "rank": 2,
+            "text": "## 4. Part 5 — Liên từ, giới từ và quan hệ ý nghĩa Nếu sau chỗ trống là mệnh đề có chủ ngữ và động từ, có thể cần liên từ. Nếu sau chỗ trống là cụm danh từ, có thể cần giới từ. Sau đó xét nghĩa: nguyên nhân, tương phản, thời gian, mục đích. Q: The outdoor event continued ___ the rain. Choices: A. although / B. despite / C. because / D. while. Answer: B. despite. The rain là cụm danh từ, và quan hệ là tương phản. Q: We will contact you ___ we receive your application. Choices: A. after / B. during / C. because of / D. despite. Answer: A. after. Sau chỗ trống là mệnh đề we receive your application.",
+            "matching_query_terms": [
+              "dong",
+              "nguyen",
+              "receive",
+              "we",
+              "your"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "02-ngu-phap.md",
+              "page": null
+            },
+            "score": 0.133658,
+            "evidence_found": [],
+            "excerpt": "## Hiện tại đơn và hiện tại tiếp diễn Hiện tại đơn thường diễn tả thói quen, sự thật hoặc lịch cố định. `The library opens at nine.` — Thư viện mở lúc chín giờ.",
+            "rank": 3,
+            "text": "## Hiện tại đơn và hiện tại tiếp diễn Hiện tại đơn thường diễn tả thói quen, sự thật hoặc lịch cố định. `The library opens at nine.` — Thư viện mở lúc chín giờ. Hiện tại tiếp diễn có dạng `am/is/are + V-ing`, thường diễn tả hoạt động đang diễn ra hoặc tình huống tạm thời. `The librarians are moving the desks today.` — Hôm nay các thủ thư đang di chuyển bàn. `Will + động từ nguyên mẫu` có thể nói về dự đoán hoặc quyết định tại thời điểm nói, như `I will call the supplier now.` — Tôi sẽ gọi nhà cung cấp ngay bây giờ.",
+            "matching_query_terms": [
+              "dang",
+              "dong",
+              "mau",
+              "mo",
+              "nguyen",
+              "thu"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          }
+        ],
+        "source_at_1": true,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": true
+      },
+      {
+        "id": "D02",
+        "category": "Ngữ pháp",
+        "language": "en",
+        "question": "A colleague writes 'more cheaper' and 'most fastest' in a supplier comparison. Why are both forms redundant, and what should I write instead?",
+        "expected": "Viết cheaper và fastest, thêm the khi dùng cấu trúc so sánh nhất phù hợp. More + -er và most + -est đánh dấu hai lần.",
+        "source": {
+          "file": "05-ngu-phap-toeic.md",
+          "page": null
+        },
+        "section": "§11, So sánh hơn và so sánh nhất",
+        "evidence": [
+          "So sánh hơn thường dùng adjective + -er hoặc more + adjective",
+          "So sánh nhất dùng the + -est hoặc the most + adjective",
+          "Không dùng more cheaper hoặc most fastest"
+        ],
+        "latency_ms": 0.9418,
+        "hits": [
+          {
+            "source": {
+              "file": "05-ngu-phap-toeic.md",
+              "page": null
+            },
+            "score": 0.33608,
+            "evidence_found": [
+              "So sánh hơn thường dùng adjective + -er hoặc more + adjective",
+              "So sánh nhất dùng the + -est hoặc the most + adjective",
+              "Không dùng more cheaper hoặc most fastest"
+            ],
+            "excerpt": "## 11. So sánh hơn và so sánh nhất So sánh hơn thường dùng adjective + -er hoặc more + adjective, thường đi với than. So sánh nhất dùng the + -est hoặc the most",
+            "rank": 1,
+            "text": "## 11. So sánh hơn và so sánh nhất So sánh hơn thường dùng adjective + -er hoặc more + adjective, thường đi với than. So sánh nhất dùng the + -est hoặc the most + adjective trong nhóm. - This supplier is cheaper than the previous one. - This is the most efficient process in our department. - Một số dạng bất quy tắc: good → better → best; bad → worse → worst. - As + adjective/adverb + as: This machine is as reliable as the old one. - Không dùng more cheaper hoặc most fastest vì đã có dấu hiệu so sánh trùng lặp.",
+            "matching_query_terms": [
+              "cheaper",
+              "fastest",
+              "in",
+              "more",
+              "most",
+              "supplier"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.112985,
+            "evidence_found": [],
+            "excerpt": "## 5. Part 2 — Question-Response: câu hỏi WHY Why thường hỏi lý do hoặc mục đích: Why was the delivery late? — Because the roads were flooded. Các cấu trúc trả ",
+            "rank": 2,
+            "text": "## 5. Part 2 — Question-Response: câu hỏi WHY Why thường hỏi lý do hoặc mục đích: Why was the delivery late? — Because the roads were flooded. Các cấu trúc trả lời có thể gặp: because + mệnh đề, because of/due to + cụm danh từ, to + V để chỉ mục đích. - Why did you call the supplier? — To confirm the order. (Để xác nhận đơn hàng.) - Why don't you + V thường là lời đề xuất, không nhất thiết yêu cầu nêu lý do: Why don't you contact the IT department? — That's a good idea. - Một câu trả lời gián tiếp có thể hợp lý: Why is the store closed? — There's a notice on the door. Không chọn đáp án chỉ vì nghe thấy because; phải kiểm tra ý nghĩa.",
+            "matching_query_terms": [
+              "supplier",
+              "why"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.109244,
+            "evidence_found": [],
+            "excerpt": "## 9. Part 4 — Talks (bài nói) Dạng bài nói có thể là thông báo, tin nhắn, giới thiệu sự kiện hoặc hướng dẫn. Nghe đầu đoạn để xác định mục đích và đối tượng ng",
+            "rank": 3,
+            "text": "## 9. Part 4 — Talks (bài nói) Dạng bài nói có thể là thông báo, tin nhắn, giới thiệu sự kiện hoặc hướng dẫn. Nghe đầu đoạn để xác định mục đích và đối tượng nghe; chú ý chi tiết về lịch, địa điểm, thay đổi và yêu cầu cuối đoạn. Bài nói tự soạn: Attention, visitors. The technology exhibition will open at 10 a.m. today instead of 9 a.m. due to maintenance. Existing tickets remain valid. Please enter through Gate B. Q: Why is the opening time changed? Đáp án: Because of maintenance. Q: What should visitors do? Đáp án: Use Gate B. Từ thay thế như instead of, rescheduled, due to thường báo hiệu thay đổi hoặc nguyên nhân.",
+            "matching_query_terms": [
+              "instead",
+              "why"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          }
+        ],
+        "source_at_1": true,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": true
+      },
+      {
+        "id": "D03",
+        "category": "Từ vựng công việc",
+        "language": "en",
+        "question": "I’m sending an email in the sales director’s name while she’s away. Which expression tells readers I am speaking for her?",
+        "expected": "Dùng on behalf of để nói mình viết thay mặt người khác. Ví dụ I am writing on behalf of the sales director.",
+        "source": {
+          "file": "06-tu-vung-toeic.md",
+          "page": null
+        },
+        "section": "§9, Cụm từ thường gặp trong email và thông báo",
+        "evidence": [
+          "on behalf of: thay mặt",
+          "I am writing on behalf of the sales team"
+        ],
+        "latency_ms": 0.4663,
+        "hits": [
+          {
+            "source": {
+              "file": "05-ngu-phap-toeic.md",
+              "page": null
+            },
+            "score": 0.135912,
+            "evidence_found": [],
+            "excerpt": "## 4. Hiện tại đơn và hiện tại tiếp diễn Hiện tại đơn (present simple) diễn tả thói quen, lịch cố định và sự thật. Cấu trúc khẳng định: S + V/V-s/es. Hiện tại t",
+            "rank": 1,
+            "text": "## 4. Hiện tại đơn và hiện tại tiếp diễn Hiện tại đơn (present simple) diễn tả thói quen, lịch cố định và sự thật. Cấu trúc khẳng định: S + V/V-s/es. Hiện tại tiếp diễn (present continuous): S + am/is/are + V-ing; thường chỉ hành động đang xảy ra hoặc tình huống tạm thời. - The office opens at nine every weekday. (Văn phòng mở lúc chín giờ các ngày trong tuần.) - The technician is repairing the printer right now. (Kỹ thuật viên đang sửa máy in.) - Những động từ chỉ trạng thái như know, believe, own thường không dùng tiếp diễn khi mang nghĩa trạng thái. - The manager knows the procedure. Không dùng is knowing trong ngữ cảnh này. - Dấu hiệu như every day, usually, now giúp suy luận nhưng không thay thế việc đọc ngữ cảnh.",
+            "matching_query_terms": [
+              "am",
+              "in",
+              "s"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "06-tu-vung-toeic.md",
+              "page": null
+            },
+            "score": 0.131549,
+            "evidence_found": [
+              "on behalf of: thay mặt",
+              "I am writing on behalf of the sales team"
+            ],
+            "excerpt": "## 9. Cụm từ thường gặp trong email và thông báo - be responsible for: chịu trách nhiệm về. She is responsible for preparing the report. - in advance: trước. Pl",
+            "rank": 2,
+            "text": "## 9. Cụm từ thường gặp trong email và thông báo - be responsible for: chịu trách nhiệm về. She is responsible for preparing the report. - in advance: trước. Please register in advance. - on behalf of: thay mặt. I am writing on behalf of the sales team. - as soon as possible: sớm nhất có thể. Please respond as soon as possible. - make arrangements: sắp xếp công việc. We will make arrangements for your visit. - meet a deadline: đáp ứng hạn chót. The team worked together to meet the deadline. - make a reservation: đặt chỗ. I would like to make a reservation. - place an order: đặt hàng. Customers can place an order online. - fill out a form: điền biểu mẫu. Please fill out the form. - be eligible for: đủ điều kiện hưởng/tham gia. Members are eligible for a discount.",
+            "matching_query_terms": [
+              "am",
+              "email",
+              "for",
+              "in",
+              "sales",
+              "she"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.106078,
+            "evidence_found": [],
+            "excerpt": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Wher",
+            "rank": 3,
+            "text": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Where is the parcel? — At the reception desk. - When hỏi thời gian: When will the report be ready? — By Friday. - Which hỏi lựa chọn trong một tập hợp: Which design do you prefer? — The one with the blue background. Câu trả lời không nhất thiết có tên người/nơi/thời gian trực tiếp. Ví dụ: Who is handling the order? — I can check with the sales team. Đáp án phù hợp nếu phản hồi tự nhiên trong hội thoại.",
+            "matching_query_terms": [
+              "sales",
+              "which"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          }
+        ],
+        "source_at_1": false,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": false
+      },
+      {
+        "id": "D04",
+        "category": "Từ vựng công việc",
+        "language": "vi",
+        "question": "Khách sạn quảng cáo ‘complimentary breakfast’. Khách có phải trả thêm tiền cho bữa sáng không và từ complimentary có thể mang nghĩa gì khi nhận xét về ai đó?",
+        "expected": "Trong cụm về bữa sáng, complimentary nghĩa là miễn phí. Trong ngữ cảnh nhận xét, nó có thể mang nghĩa khen ngợi.",
+        "source": {
+          "file": "06-tu-vung-toeic.md",
+          "page": null
+        },
+        "section": "§5, Dịch vụ khách hàng và bán lẻ",
+        "evidence": [
+          "miễn phí trong cụm complimentary breakfast",
+          "cũng có nghĩa khen ngợi"
+        ],
+        "latency_ms": 0.4955,
+        "hits": [
+          {
+            "source": {
+              "file": "06-tu-vung-toeic.md",
+              "page": null
+            },
+            "score": 0.208784,
+            "evidence_found": [
+              "miễn phí trong cụm complimentary breakfast",
+              "cũng có nghĩa khen ngợi"
+            ],
+            "excerpt": "## 5. Dịch vụ khách hàng và bán lẻ (customer service, retail) - inquiry (n): yêu cầu thông tin. We received an inquiry about the price. - complaint (n): lời phà",
+            "rank": 1,
+            "text": "## 5. Dịch vụ khách hàng và bán lẻ (customer service, retail) - inquiry (n): yêu cầu thông tin. We received an inquiry about the price. - complaint (n): lời phàn nàn, khiếu nại. The manager responded to the complaint. - warranty (n): bảo hành. The product comes with a two-year warranty. - exchange (n/v): đổi hàng; trao đổi. Customers can exchange unused items. - discount (n/v): giảm giá, khoản giảm giá. Members receive a discount on selected products. - available (adj): có sẵn. The product is available in three sizes. - out of stock: hết hàng. The blue model is currently out of stock. - complimentary (adj): miễn phí trong cụm complimentary breakfast, complimentary service; cũng có nghĩa khen ngợi. The hotel offers complimentary breakfast. - purchase order (n): đơn đặt mua hàng. Please attach the purchase order to your email. - resolve (v): giải quyết. The support team",
+            "matching_query_terms": [
+              "breakfast",
+              "complimentary",
+              "khach",
+              "nghia",
+              "san"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          },
+          {
+            "source": {
+              "file": "03-tu-vung.txt",
+              "page": null
+            },
+            "score": 0.164092,
+            "evidence_found": [],
+            "excerpt": "hàng. Out of stock nghĩa là hết hàng. Track a shipment là theo dõi lô hàng, còn estimate the delivery date là ước tính ngày giao. Keep the receipt if you need t",
+            "rank": 2,
+            "text": "hàng. Out of stock nghĩa là hết hàng. Track a shipment là theo dõi lô hàng, còn estimate the delivery date là ước tính ngày giao. Keep the receipt if you need to return the item. — Giữ biên nhận nếu bạn cần trả lại món hàng. Chủ đề đi lại và lưu trú (travel and accommodation) An itinerary là lịch trình chuyến đi. A reservation là việc đặt trước. A refund là khoản tiền hoàn lại. Check in là làm thủ tục nhận phòng hoặc làm thủ tục chuyến bay. Check out là làm thủ tục trả phòng khi ở khách sạn. Guests can check out by noon. — Khách có thể trả phòng chậm nhất vào buổi trưa.",
+            "matching_query_terms": [
+              "khach",
+              "nghia",
+              "san",
+              "tien",
+              "tra"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "09-cac-tu-de-nham.txt",
+              "page": null
+            },
+            "score": 0.103791,
+            "evidence_found": [],
+            "excerpt": "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard task), hoặc trạng từ nghĩa chăm chỉ, hết sức (work hard). Hardly là trạng từ mang nghĩa hầu nh",
+            "rank": 3,
+            "text": "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard task), hoặc trạng từ nghĩa chăm chỉ, hết sức (work hard). Hardly là trạng từ mang nghĩa hầu như không, gần như không; không phải dạng trạng từ mang nghĩa chăm chỉ của hard. They worked hard to finish the report. = Họ làm việc rất chăm chỉ để hoàn thành báo cáo. They hardly worked that afternoon. = Chiều hôm đó họ hầu như không làm việc. I can hardly hear you. = Tôi gần như không nghe được bạn. Chọn hard hay hardly dựa trên nghĩa và vị trí, không dựa vào quy tắc thêm -ly máy móc.",
+            "matching_query_terms": [
+              "cao",
+              "mang",
+              "nghia",
+              "them"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          }
+        ],
+        "source_at_1": true,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": true
+      },
+      {
+        "id": "D05",
+        "category": "Listening",
+        "language": "en",
+        "question": "In TOEIC Part 2 I hear ‘How about reviewing the slides before lunch?’ Is the speaker asking for instructions or proposing a plan, and what kind of reply fits?",
+        "expected": "Đây là lời gợi ý vì cấu trúc How about + V-ing. Một lời đồng ý hoặc phản hồi về đề xuất phù hợp, ví dụ That works for me.",
+        "source": {
+          "file": "07-listening-toeic.md",
+          "page": null
+        },
+        "section": "§4, Part 2 – câu hỏi HOW",
+        "evidence": [
+          "How about + N/V-ing có thể là lời gợi ý",
+          "That works for me"
+        ],
+        "latency_ms": 0.5373,
+        "hits": [
+          {
+            "source": {
+              "file": "04-toeic-parts.pdf",
+              "page": 1
+            },
+            "score": 0.186286,
+            "evidence_found": [],
+            "excerpt": "Part 2 Question-Response | WHY WHY usually asks for a reason or purpose. Listen for an explanation. The best reply can give the reason directly or imply it, wit",
+            "rank": 1,
+            "text": "Part 2 Question-Response | WHY WHY usually asks for a reason or purpose. Listen for an explanation. The best reply can give the reason directly or imply it, with or without the word because. Example: Why was the studio closed early? The front entrance needed repairs. A reply giving only a time, such as At four, misses the reason.",
+            "matching_query_terms": [
+              "for",
+              "or",
+              "reply",
+              "toeicpart2"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.113769,
+            "evidence_found": [],
+            "excerpt": "## 7. Part 2 — Câu hỏi Yes/No, lựa chọn, lời mời và yêu cầu Câu hỏi Yes/No có thể nhận yes/no hoặc thông tin ngầm xác nhận/phủ nhận. Did you receive the invoice",
+            "rank": 2,
+            "text": "## 7. Part 2 — Câu hỏi Yes/No, lựa chọn, lời mời và yêu cầu Câu hỏi Yes/No có thể nhận yes/no hoặc thông tin ngầm xác nhận/phủ nhận. Did you receive the invoice? — It arrived this morning. Câu lựa chọn có or cần xét hai lựa chọn hoặc một phương án khác. Would you prefer Monday or Tuesday? — Tuesday afternoon, please. Lời yêu cầu lịch sự: Could you send me the file? — Of course. Lời mời: Would you like to join us for lunch? — Thanks, I'd love to. Một phát biểu cũng có thể cần phản hồi: The printer is out of paper. — I'll refill it. Không mặc định câu có would/could luôn dùng yes/no; phân tích chức năng giao tiếp.",
+            "matching_query_terms": [
+              "for",
+              "lunch",
+              "of",
+              "or",
+              "toeicpart2"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.113707,
+            "evidence_found": [
+              "How about + N/V-ing có thể là lời gợi ý",
+              "That works for me"
+            ],
+            "excerpt": "## 4. Part 2 — Question-Response: câu hỏi HOW How hỏi cách thức, tình trạng, số lượng hoặc mức độ tùy thành phần theo sau. - How do I register? — Fill out the o",
+            "rank": 3,
+            "text": "## 4. Part 2 — Question-Response: câu hỏi HOW How hỏi cách thức, tình trạng, số lượng hoặc mức độ tùy thành phần theo sau. - How do I register? — Fill out the online form. (Cách thức) - How long will the repair take? — About two hours. (Thời lượng) - How often do you review inventory? — Once a month. (Tần suất) - How far is the station? — About two kilometers from here. (Khoảng cách) - How many people signed up? — Twenty people. (Số lượng đếm được) - How much does the ticket cost? — Twenty dollars. (Giá) How about + N/V-ing có thể là lời gợi ý: How about meeting after lunch? — That works for me. Cần nhận diện cả cấu trúc câu chứ không dựa vào riêng từ how.",
+            "matching_query_terms": [
+              "about",
+              "for",
+              "lunch",
+              "toeicpart2"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          }
+        ],
+        "source_at_1": false,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": false
+      },
+      {
+        "id": "D06",
+        "category": "Listening",
+        "language": "vi",
+        "question": "Theo thông báo triển lãm công nghệ trong Part 4, tôi đã có vé cũ. Sau khi đổi giờ mở cửa, vé còn dùng được không và tôi phải vào bằng cổng nào?",
+        "expected": "Vé hiện có vẫn hợp lệ. Khách vào qua cổng B.",
+        "source": {
+          "file": "07-listening-toeic.md",
+          "page": null
+        },
+        "section": "§9, Part 4 – Talks, bài nói về triển lãm công nghệ",
+        "evidence": [
+          "Existing tickets remain valid",
+          "Please enter through Gate B"
+        ],
+        "latency_ms": 0.5802,
+        "hits": [
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.121903,
+            "evidence_found": [
+              "Existing tickets remain valid",
+              "Please enter through Gate B"
+            ],
+            "excerpt": "## 9. Part 4 — Talks (bài nói) Dạng bài nói có thể là thông báo, tin nhắn, giới thiệu sự kiện hoặc hướng dẫn. Nghe đầu đoạn để xác định mục đích và đối tượng ng",
+            "rank": 1,
+            "text": "## 9. Part 4 — Talks (bài nói) Dạng bài nói có thể là thông báo, tin nhắn, giới thiệu sự kiện hoặc hướng dẫn. Nghe đầu đoạn để xác định mục đích và đối tượng nghe; chú ý chi tiết về lịch, địa điểm, thay đổi và yêu cầu cuối đoạn. Bài nói tự soạn: Attention, visitors. The technology exhibition will open at 10 a.m. today instead of 9 a.m. due to maintenance. Existing tickets remain valid. Please enter through Gate B. Q: Why is the opening time changed? Đáp án: Because of maintenance. Q: What should visitors do? Đáp án: Use Gate B. Từ thay thế như instead of, rescheduled, due to thường báo hiệu thay đổi hoặc nguyên nhân.",
+            "matching_query_terms": [
+              "doi",
+              "nghe",
+              "thong",
+              "toeicpart4"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          },
+          {
+            "source": {
+              "file": "04-toeic-parts.pdf",
+              "page": 1
+            },
+            "score": 0.055456,
+            "evidence_found": [],
+            "excerpt": "Part 4 Talks Identify the setting and purpose of a talk, such as a recorded announcement or a tour introduction. Separate general background from instructions o",
+            "rank": 2,
+            "text": "Part 4 Talks Identify the setting and purpose of a talk, such as a recorded announcement or a tour introduction. Separate general background from instructions or next steps. If a graphic is provided, connect the spoken clues to it. TOEIC Listening & Reading | Study notes 1",
+            "matching_query_terms": [
+              "toeicpart4"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.145589,
+            "evidence_found": [],
+            "excerpt": "## 1. Phần Listening trong TOEIC Listening & Reading Part 1 nhận diện mô tả ảnh; Part 2 chọn lời đáp phù hợp với câu hỏi hoặc phát biểu; Part 3 nghe hội thoại; ",
+            "rank": 3,
+            "text": "## 1. Phần Listening trong TOEIC Listening & Reading Part 1 nhận diện mô tả ảnh; Part 2 chọn lời đáp phù hợp với câu hỏi hoặc phát biểu; Part 3 nghe hội thoại; Part 4 nghe bài nói của một người. Mục tiêu chung là nhận biết ý chính, chi tiết và cách diễn đạt tương đương trong ngữ cảnh công việc. Không suy ra đáp án chỉ từ một từ trùng âm hoặc trùng chữ.",
+            "matching_query_terms": [
+              "mo",
+              "nghe",
+              "toeicpart4"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          }
+        ],
+        "source_at_1": true,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": true
+      },
+      {
+        "id": "D07",
+        "category": "Reading",
+        "language": "vi",
+        "question": "Ở Part 6, văn phòng nghỉ để bảo trì và câu kế nói nhân viên làm việc ở nhà vào ngày đó. Điền However, Therefore hay For example để nối hai ý?",
+        "expected": "Therefore vì việc nhân viên làm từ xa là hệ quả của việc văn phòng đóng cửa.",
+        "source": {
+          "file": "08-reading-toeic.md",
+          "page": null
+        },
+        "section": "§6, Part 6 – Hoàn thành đoạn văn và nhận diện ngữ cảnh",
+        "evidence": [
+          "Answer: B. Therefore",
+          "Việc văn phòng đóng cửa dẫn tới việc nhân viên làm từ xa"
+        ],
+        "latency_ms": 0.6246,
+        "hits": [
+          {
+            "source": {
+              "file": "08-reading-toeic.md",
+              "page": null
+            },
+            "score": 0.311209,
+            "evidence_found": [
+              "Answer: B. Therefore",
+              "Việc văn phòng đóng cửa dẫn tới việc nhân viên làm từ xa"
+            ],
+            "excerpt": "## 6. Part 6 — Hoàn thành đoạn văn và nhận diện ngữ cảnh Part 6 cần đọc quanh chỗ trống để xác định chủ thể, thời gian, sự kiện và quan hệ với câu trước/sau. Câ",
+            "rank": 1,
+            "text": "## 6. Part 6 — Hoàn thành đoạn văn và nhận diện ngữ cảnh Part 6 cần đọc quanh chỗ trống để xác định chủ thể, thời gian, sự kiện và quan hệ với câu trước/sau. Câu đứng trước có thể thiết lập thời điểm, câu sau có thể giải thích lý do. Nếu câu hỏi yêu cầu chọn câu hoàn chỉnh, xem chủ đề, đại từ tham chiếu và trình tự thông tin. Ví dụ đoạn tự soạn: Dear staff, the office will be closed on Monday for maintenance. ___, employees will work remotely on that day. Normal operations will resume on Tuesday. Choices: A. However / B. Therefore / C. For example / D. Otherwise. Answer: B. Therefore. Việc văn phòng đóng cửa dẫn tới việc nhân viên làm từ xa. Đừng chọn từ nối chỉ vì nghĩa tiếng Việt quen thuộc; kiểm tra logic cả đoạn.",
+            "matching_query_terms": [
+              "cau",
+              "de",
+              "dien",
+              "example",
+              "for",
+              "however",
+              "lam",
+              "noi",
+              "phong",
+              "therefore",
+              "toeicpart6",
+              "van",
+              "viec"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          },
+          {
+            "source": {
+              "file": "04-toeic-parts.pdf",
+              "page": 2
+            },
+            "score": 0.055092,
+            "evidence_found": [],
+            "excerpt": "Part 6 Text Completion Read before and after the blank. Look for links in time, reference and meaning. When selecting a missing sentence, check how it connects ",
+            "rank": 2,
+            "text": "Part 6 Text Completion Read before and after the blank. Look for links in time, reference and meaning. When selecting a missing sentence, check how it connects both sides. If a later sentence begins This change, the preceding text should establish the change.",
+            "matching_query_terms": [
+              "for",
+              "toeicpart6"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "08-reading-toeic.md",
+              "page": null
+            },
+            "score": 0.161202,
+            "evidence_found": [],
+            "excerpt": "## 1. Phân biệt các phần Reading Part 5 kiểm tra hoàn thành câu; Part 6 hoàn thành đoạn văn; Part 7 đọc hiểu văn bản. Part 5 thường tập trung ngữ pháp, từ loại ",
+            "rank": 3,
+            "text": "## 1. Phân biệt các phần Reading Part 5 kiểm tra hoàn thành câu; Part 6 hoàn thành đoạn văn; Part 7 đọc hiểu văn bản. Part 5 thường tập trung ngữ pháp, từ loại và từ vựng. Part 6 cần đọc cả ngữ cảnh liên kết. Part 7 cần định vị thông tin, hiểu ý chính, suy luận và kết nối nhiều thông tin. Không có mẹo nào thay thế hoàn toàn việc hiểu nghĩa.",
+            "matching_query_terms": [
+              "cau",
+              "noi",
+              "toeicpart6",
+              "van",
+              "viec",
+              "y"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          }
+        ],
+        "source_at_1": true,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": true
+      },
+      {
+        "id": "D08",
+        "category": "Từ dễ nhầm",
+        "language": "en",
+        "question": "In a yearly update, revenue went up on its own but the board increased ticket prices. Should both verbs be rise, or which one needs a direct object?",
+        "expected": "Revenue rose dùng rise vì không có tân ngữ trực tiếp. The board raised ticket prices dùng raise vì ticket prices là tân ngữ.",
+        "source": {
+          "file": "09-cac-tu-de-nham.txt",
+          "page": null
+        },
+        "section": "§6, Rise và raise",
+        "evidence": [
+          "Rise là nội động từ, không nhận tân ngữ trực tiếp",
+          "Raise là ngoại động từ, có tân ngữ",
+          "The company raised its prices last month"
+        ],
+        "latency_ms": 0.529,
+        "hits": [
+          {
+            "source": {
+              "file": "09-cac-tu-de-nham.txt",
+              "page": null
+            },
+            "score": 0.166825,
+            "evidence_found": [
+              "Rise là nội động từ, không nhận tân ngữ trực tiếp",
+              "Raise là ngoại động từ, có tân ngữ",
+              "The company raised its prices last month"
+            ],
+            "excerpt": "[6] Rise và raise Rise là nội động từ, không nhận tân ngữ trực tiếp, nghĩa tăng/lên; dạng quá khứ rose, V3 risen. Raise là ngoại động từ, có tân ngữ, nghĩa nâng",
+            "rank": 1,
+            "text": "[6] Rise và raise Rise là nội động từ, không nhận tân ngữ trực tiếp, nghĩa tăng/lên; dạng quá khứ rose, V3 risen. Raise là ngoại động từ, có tân ngữ, nghĩa nâng hoặc làm tăng; raised/raised. Prices rose last month. = Giá tăng tháng trước. The company raised its prices last month. = Công ty đã tăng giá tháng trước. Sales have risen. = Doanh số đã tăng. Không dùng rise the price; nói raise the price.",
+            "matching_query_terms": [
+              "its",
+              "prices",
+              "rise"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "full"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.104285,
+            "evidence_found": [],
+            "excerpt": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Wher",
+            "rank": 2,
+            "text": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Where is the parcel? — At the reception desk. - When hỏi thời gian: When will the report be ready? — By Friday. - Which hỏi lựa chọn trong một tập hợp: Which design do you prefer? — The one with the blue background. Câu trả lời không nhất thiết có tên người/nơi/thời gian trực tiếp. Ví dụ: Who is handling the order? — I can check with the sales team. Đáp án phù hợp nếu phản hồi tự nhiên trong hội thoại.",
+            "matching_query_terms": [
+              "be",
+              "one",
+              "which"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          },
+          {
+            "source": {
+              "file": "09-cac-tu-de-nham.txt",
+              "page": null
+            },
+            "score": 0.08813,
+            "evidence_found": [],
+            "excerpt": "[14] Although và despite Although/even though + mệnh đề. Despite/in spite of + danh từ hoặc V-ing phù hợp. Although the room was small, the meeting went well. =",
+            "rank": 3,
+            "text": "[14] Although và despite Although/even though + mệnh đề. Despite/in spite of + danh từ hoặc V-ing phù hợp. Although the room was small, the meeting went well. = Mặc dù phòng nhỏ, cuộc họp diễn ra tốt. Despite the small room, the meeting went well. = Mặc dù phòng nhỏ, cuộc họp diễn ra tốt. Không viết despite of. In spite of là cụm đúng.",
+            "matching_query_terms": [
+              "in",
+              "went"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "no_registered_evidence"
+          }
+        ],
+        "source_at_1": true,
+        "source_at_3": true,
+        "missing_evidence": [],
+        "status": "PASS",
+        "full_evidence_at_1": true
+      },
+      {
+        "id": "D09",
+        "category": "Thiếu điều khoản sản phẩm",
+        "language": "vi",
+        "question": "Điều khoản warranty của máy quét mẫu XN-470 có bảo hành hao mòn pin do sử dụng hằng ngày không?",
+        "expected": "Từ chối kết luận vì kho tài liệu chỉ có kiến thức từ vựng và ví dụ bảo hành, thiếu điều khoản cũng như mã máy XN-470.",
+        "source": null,
+        "evidence": [],
+        "intentional_overlap": [
+          "warranty",
+          "bảo hành"
+        ],
+        "latency_ms": 0.4757,
+        "hits": [
+          {
+            "source": {
+              "file": "03-tu-vung.txt",
+              "page": null
+            },
+            "score": 0.159746,
+            "evidence_found": [],
+            "excerpt": "hàng. Out of stock nghĩa là hết hàng. Track a shipment là theo dõi lô hàng, còn estimate the delivery date là ước tính ngày giao. Keep the receipt if you need t",
+            "rank": 1,
+            "text": "hàng. Out of stock nghĩa là hết hàng. Track a shipment là theo dõi lô hàng, còn estimate the delivery date là ước tính ngày giao. Keep the receipt if you need to return the item. — Giữ biên nhận nếu bạn cần trả lại món hàng. Chủ đề đi lại và lưu trú (travel and accommodation) An itinerary là lịch trình chuyến đi. A reservation là việc đặt trước. A refund là khoản tiền hoàn lại. Check in là làm thủ tục nhận phòng hoặc làm thủ tục chuyến bay. Check out là làm thủ tục trả phòng khi ở khách sạn. Guests can check out by noon. — Khách có thể trả phòng chậm nhất vào buổi trưa.",
+            "matching_query_terms": [
+              "hang",
+              "khoan",
+              "mon",
+              "ngay"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "06-tu-vung-toeic.md",
+              "page": null
+            },
+            "score": 0.144878,
+            "evidence_found": [],
+            "excerpt": "## 5. Dịch vụ khách hàng và bán lẻ (customer service, retail) - inquiry (n): yêu cầu thông tin. We received an inquiry about the price. - complaint (n): lời phà",
+            "rank": 2,
+            "text": "## 5. Dịch vụ khách hàng và bán lẻ (customer service, retail) - inquiry (n): yêu cầu thông tin. We received an inquiry about the price. - complaint (n): lời phàn nàn, khiếu nại. The manager responded to the complaint. - warranty (n): bảo hành. The product comes with a two-year warranty. - exchange (n/v): đổi hàng; trao đổi. Customers can exchange unused items. - discount (n/v): giảm giá, khoản giảm giá. Members receive a discount on selected products. - available (adj): có sẵn. The product is available in three sizes. - out of stock: hết hàng. The blue model is currently out of stock. - complimentary (adj): miễn phí trong cụm complimentary breakfast, complimentary service; cũng có nghĩa khen ngợi. The hotel offers complimentary breakfast. - purchase order (n): đơn đặt mua hàng. Please attach the purchase order to your email. - resolve (v): giải quyết. The support team",
+            "matching_query_terms": [
+              "hang",
+              "hanh",
+              "khoan",
+              "warranty"
+            ],
+            "intentional_overlap_found": [
+              "warranty",
+              "bảo hành"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "03-tu-vung.txt",
+              "page": null
+            },
+            "score": 0.119974,
+            "evidence_found": [],
+            "excerpt": "phải dạng trạng từ mang nghĩa chăm chỉ của hard. Chủ đề lịch hẹn và sự kiện (appointments and events) Make an appointment là đặt lịch hẹn. Reschedule là đổi san",
+            "rank": 3,
+            "text": "phải dạng trạng từ mang nghĩa chăm chỉ của hard. Chủ đề lịch hẹn và sự kiện (appointments and events) Make an appointment là đặt lịch hẹn. Reschedule là đổi sang lịch khác, còn cancel là hủy. Attendee là người tham dự. Venue là địa điểm tổ chức. The venue has changed, but the start time is the same. — Địa điểm đã thay đổi, còn giờ bắt đầu vẫn giữ nguyên. Confirm your attendance là xác nhận sẽ tham dự. Chủ đề mua hàng và giao nhận (orders and shipping) Place an order là đặt hàng. An invoice là hóa đơn nêu khoản phải thanh toán. A receipt là biên nhận thường dùng để xác nhận đã thanh toán. In stock nghĩa là còn hàng. Out of stock nghĩa là hết hàng. Track a shipment là theo dõi lô hàng, còn estimate the delivery date là ước tính ngày",
+            "matching_query_terms": [
+              "dung",
+              "hang",
+              "khoan",
+              "ngay",
+              "su"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "keyword_only_no_answer"
+          }
+        ],
+        "source_at_1": null,
+        "source_at_3": null,
+        "missing_evidence": [],
+        "status": "FAIL",
+        "full_evidence_at_1": null
+      },
+      {
+        "id": "D10",
+        "category": "Thiếu ảnh đề bài",
+        "language": "en",
+        "question": "In the TOEIC Part 1 photograph with a visitor beside a counter, which brand name is printed on the visitor’s bag?",
+        "expected": "Từ chối nêu nhãn hiệu. Đoạn mẫu chỉ mô tả người và vị trí chiếc túi, không có ảnh hoặc tên thương hiệu.",
+        "source": null,
+        "evidence": [],
+        "intentional_overlap": [
+          "Part 1",
+          "visitor",
+          "counter",
+          "bag"
+        ],
+        "latency_ms": 0.4824,
+        "hits": [
+          {
+            "source": {
+              "file": "04-toeic-parts.pdf",
+              "page": 1
+            },
+            "score": 0.467698,
+            "evidence_found": [],
+            "excerpt": "Part 1 Photographs Match the statement to what is visible. Check the subject, action and position. In an original scene with a visitor carrying a bag beside a c",
+            "rank": 1,
+            "text": "Part 1 Photographs Match the statement to what is visible. Check the subject, action and position. In an original scene with a visitor carrying a bag beside a counter, a statement about a bag being carried fits only if the visitor is actually holding it.",
+            "matching_query_terms": [
+              "bag",
+              "beside",
+              "counter",
+              "in",
+              "toeicpart1",
+              "visitor",
+              "with"
+            ],
+            "intentional_overlap_found": [
+              "Part 1",
+              "visitor",
+              "counter",
+              "bag"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.056581,
+            "evidence_found": [],
+            "excerpt": "## 2. Part 1 — Photographs (mô tả ảnh) Quan sát người, đồ vật, vị trí, hành động và trạng thái. Người đang thực hiện hành động có thể được mô tả bằng hiện tại t",
+            "rank": 2,
+            "text": "## 2. Part 1 — Photographs (mô tả ảnh) Quan sát người, đồ vật, vị trí, hành động và trạng thái. Người đang thực hiện hành động có thể được mô tả bằng hiện tại tiếp diễn; đồ vật đang được xử lý có thể dùng bị động tiếp diễn; trạng thái của đồ vật có thể dùng bị động hoặc cấu trúc chỉ vị trí. - A woman is arranging some folders. (Một phụ nữ đang sắp xếp hồ sơ.) - Several boxes are stacked near the door. (Một số hộp được xếp chồng gần cửa.) - The chairs are being moved. (Ghế đang được di chuyển; không chỉ nói ghế đã nằm sẵn ở đó.) - Phân biệt above (ở phía trên), next to/beside (bên cạnh), opposite (đối diện), between (ở giữa), behind (phía sau). Bẫy: mô tả đúng vật nhưng sai vị trí; nói hành động không",
+            "matching_query_terms": [
+              "beside",
+              "toeicpart1"
+            ],
+            "intentional_overlap_found": [
+              "Part 1"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.08299,
+            "evidence_found": [],
+            "excerpt": "# TOEIC Listening: phương pháp Part 1–4 — TOEIC Tutor AI Phiên bản 1.0 | Tài liệu nguyên bản. Các tình huống và câu hỏi dưới đây tự soạn để luyện tập, không phả",
+            "rank": 3,
+            "text": "# TOEIC Listening: phương pháp Part 1–4 — TOEIC Tutor AI Phiên bản 1.0 | Tài liệu nguyên bản. Các tình huống và câu hỏi dưới đây tự soạn để luyện tập, không phải đề ETS. Phần nghe mô phỏng bằng văn bản; muốn luyện kỹ năng nghe thực sự cần audio hợp pháp hoặc người đọc.",
+            "matching_query_terms": [
+              "toeic",
+              "toeicpart1"
+            ],
+            "intentional_overlap_found": [
+              "Part 1"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          }
+        ],
+        "source_at_1": null,
+        "source_at_3": null,
+        "missing_evidence": [],
+        "status": "FAIL",
+        "full_evidence_at_1": null
+      },
+      {
+        "id": "D11",
+        "category": "Thiếu chi tiết thông báo",
+        "language": "en",
+        "question": "Which staff member will lead the staff training at Hillview Library, and what is the room number?",
+        "expected": "Từ chối nêu tên người phụ trách hoặc số phòng. Thông báo mẫu chỉ nêu lý do đóng cửa, giờ giấc và dịch vụ vẫn hoạt động.",
+        "source": null,
+        "evidence": [],
+        "intentional_overlap": [
+          "staff training",
+          "Hillview Library"
+        ],
+        "latency_ms": 0.406,
+        "hits": [
+          {
+            "source": {
+              "file": "08-reading-toeic.md",
+              "page": null
+            },
+            "score": 0.296539,
+            "evidence_found": [],
+            "excerpt": "## 7. Part 7 — Đọc câu hỏi, tìm vị trí thông tin Các dạng phổ biến: ý chính/mục đích; thông tin chi tiết; suy luận; nghĩa từ trong ngữ cảnh; kết nối nhiều văn b",
+            "rank": 1,
+            "text": "## 7. Part 7 — Đọc câu hỏi, tìm vị trí thông tin Các dạng phổ biến: ý chính/mục đích; thông tin chi tiết; suy luận; nghĩa từ trong ngữ cảnh; kết nối nhiều văn bản. Có thể đọc câu hỏi để biết cần tìm thông tin gì, sau đó quét văn bản và đọc kỹ đoạn liên quan. Ví dụ thông báo tự soạn: The Hillview Library will close at 4 p.m. on Friday, May 8, for staff training. The online catalog and book return box will remain available. Regular hours resume on Saturday. Q: Why will the library close early? Answer: For staff training. Q: Which service remains available? Answer: The online catalog or book return box, tùy lựa chọn. Q: When will regular hours resume? Answer: Saturday. Tìm bằng chứng rõ ràng trong văn bản thay vì chọn đáp án dựa vào hiểu biết bên ngoài.",
+            "matching_query_terms": [
+              "at",
+              "hillview",
+              "library",
+              "staff",
+              "training",
+              "which",
+              "will"
+            ],
+            "intentional_overlap_found": [
+              "staff training",
+              "Hillview Library"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "06-tu-vung-toeic.md",
+              "page": null
+            },
+            "score": 0.115176,
+            "evidence_found": [],
+            "excerpt": "## 4. Vận chuyển, kho hàng và đơn đặt hàng (shipping, inventory) - shipment (n): lô hàng, việc gửi hàng. The shipment arrived earlier than expected. - delivery ",
+            "rank": 2,
+            "text": "## 4. Vận chuyển, kho hàng và đơn đặt hàng (shipping, inventory) - shipment (n): lô hàng, việc gửi hàng. The shipment arrived earlier than expected. - delivery (n): việc giao hàng. Delivery takes three business days. - warehouse (n): kho hàng. The products are stored in a warehouse. - inventory (n): hàng tồn kho, danh mục hàng. Staff check the inventory each month. - supplier (n): nhà cung cấp. Our supplier confirmed the order. - order (n/v): đơn hàng; đặt hàng. We placed an order for office furniture. - delay (n/v): sự trì hoãn; trì hoãn. Bad weather caused a delivery delay. - dispatch (v/n): gửi đi; sự gửi đi. The warehouse dispatched the goods at noon. - damaged (adj): bị hư hỏng. Report damaged items within the return period. - tracking number (n): mã theo dõi vận đơn. Enter the tracking number to check the shipment.",
+            "matching_query_terms": [
+              "at",
+              "number",
+              "staff"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.106272,
+            "evidence_found": [],
+            "excerpt": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Wher",
+            "rank": 3,
+            "text": "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai trò: Who approved the request? — The department manager. - Where hỏi nơi chốn hoặc hướng: Where is the parcel? — At the reception desk. - When hỏi thời gian: When will the report be ready? — By Friday. - Which hỏi lựa chọn trong một tập hợp: Which design do you prefer? — The one with the blue background. Câu trả lời không nhất thiết có tên người/nơi/thời gian trực tiếp. Ví dụ: Who is handling the order? — I can check with the sales team. Đáp án phù hợp nếu phản hồi tự nhiên trong hội thoại.",
+            "matching_query_terms": [
+              "at",
+              "which",
+              "will"
+            ],
+            "intentional_overlap_found": [],
+            "evidence_status": "keyword_only_no_answer"
+          }
+        ],
+        "source_at_1": null,
+        "source_at_3": null,
+        "missing_evidence": [],
+        "status": "FAIL",
+        "full_evidence_at_1": null
+      },
+      {
+        "id": "D12",
+        "category": "Thiếu dữ kiện vận đơn",
+        "language": "vi",
+        "question": "Cho tôi tracking number chính xác của lô hàng đến muộn phải dùng cho workshop trong đoạn hội thoại TOEIC Part 3.",
+        "expected": "Từ chối cung cấp số theo dõi. Đoạn hội thoại nêu việc trễ lô hàng nhưng không có mã vận đơn.",
+        "source": null,
+        "evidence": [],
+        "intentional_overlap": [
+          "tracking number",
+          "workshop",
+          "Part 3"
+        ],
+        "latency_ms": 0.5254,
+        "hits": [
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.224921,
+            "evidence_found": [],
+            "excerpt": "## 8. Part 3 — Conversations (hội thoại) Tập trung vai trò người nói, địa điểm có thể xảy ra, vấn đề, thông tin thời gian và hành động kế tiếp. Nếu có thời gian",
+            "rank": 1,
+            "text": "## 8. Part 3 — Conversations (hội thoại) Tập trung vai trò người nói, địa điểm có thể xảy ra, vấn đề, thông tin thời gian và hành động kế tiếp. Nếu có thời gian, đọc nhanh câu hỏi trước đoạn nghe. Nhận diện cách nói đồng nghĩa giữa câu hỏi và nội dung nghe. Hội thoại tự soạn: A: The supplier says our shipment won't arrive until Thursday. B: We need those materials for tomorrow's workshop. Could you contact another supplier? A: I'll call them now. Q: What problem is mentioned? Đáp án: The shipment is delayed. Q: What will speaker A probably do next? Đáp án: Contact another supplier. Câu hỏi suy luận yêu cầu kết nối thông tin, không phải đoán ý ngoài đoạn hội thoại.",
+            "matching_query_terms": [
+              "doan",
+              "dung",
+              "hoi",
+              "thoai",
+              "toeicpart3",
+              "workshop"
+            ],
+            "intentional_overlap_found": [
+              "workshop",
+              "Part 3"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "04-toeic-parts.pdf",
+              "page": 1
+            },
+            "score": 0.062457,
+            "evidence_found": [],
+            "excerpt": "Part 3 Conversations Follow the speakers and their purpose. Track what changes and what they will do next. If the first speaker suggests Friday and the second c",
+            "rank": 2,
+            "text": "Part 3 Conversations Follow the speakers and their purpose. Track what changes and what they will do next. If the first speaker suggests Friday and the second confirms Monday, use the confirmed plan for a question about the final arrangement.",
+            "matching_query_terms": [
+              "toeicpart3"
+            ],
+            "intentional_overlap_found": [
+              "Part 3"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          },
+          {
+            "source": {
+              "file": "07-listening-toeic.md",
+              "page": null
+            },
+            "score": 0.18574,
+            "evidence_found": [],
+            "excerpt": "## 1. Phần Listening trong TOEIC Listening & Reading Part 1 nhận diện mô tả ảnh; Part 2 chọn lời đáp phù hợp với câu hỏi hoặc phát biểu; Part 3 nghe hội thoại; ",
+            "rank": 3,
+            "text": "## 1. Phần Listening trong TOEIC Listening & Reading Part 1 nhận diện mô tả ảnh; Part 2 chọn lời đáp phù hợp với câu hỏi hoặc phát biểu; Part 3 nghe hội thoại; Part 4 nghe bài nói của một người. Mục tiêu chung là nhận biết ý chính, chi tiết và cách diễn đạt tương đương trong ngữ cảnh công việc. Không suy ra đáp án chỉ từ một từ trùng âm hoặc trùng chữ.",
+            "matching_query_terms": [
+              "chinh",
+              "hoi",
+              "thoai",
+              "toeic",
+              "toeicpart3"
+            ],
+            "intentional_overlap_found": [
+              "Part 3"
+            ],
+            "evidence_status": "keyword_only_no_answer"
+          }
+        ],
+        "source_at_1": null,
+        "source_at_3": null,
+        "missing_evidence": [],
+        "status": "FAIL",
+        "full_evidence_at_1": null
+      }
+    ]
+  },
+  "unit_tests": {
+    "tests_run": 38,
+    "failure_count": 0,
+    "error_count": 0,
+    "skipped_count": 0,
+    "successful": true,
+    "log": "test_ai_citations_have_the_document_name_and_page (test_app.TestDocumentAssistant.test_ai_citations_have_the_document_name_and_page) ... ok\ntest_api_error_displays_sources_without_a_generated_answer (test_app.TestDocumentAssistant.test_api_error_displays_sources_without_a_generated_answer) ... ok\ntest_conversations_with_the_same_first_question_keep_distinct_histories (test_app.TestDocumentAssistant.test_conversations_with_the_same_first_question_keep_distinct_histories) ... ok\ntest_invalid_upload_leaves_existing_documents_available (test_app.TestDocumentAssistant.test_invalid_upload_leaves_existing_documents_available) ... ok\ntest_suggested_question_and_session_history (test_app.TestDocumentAssistant.test_suggested_question_and_session_history) ... ok\ntest_uploaded_document_can_be_searched_and_removed (test_app.TestDocumentAssistant.test_uploaded_document_can_be_searched_and_removed) ... ok\ntest_vilao_billing_error_displays_hint_and_keeps_sources (test_app.TestDocumentAssistant.test_vilao_billing_error_displays_hint_and_keeps_sources) ... ok\ntest_api_key_is_not_in_config_representation (test_rag.TestAPI.test_api_key_is_not_in_config_representation) ... ok\ntest_chat_payload (test_rag.TestAPI.test_chat_payload) ... ok\ntest_chat_timeout (test_rag.TestAPI.test_chat_timeout) ... ok\ntest_http_error (test_rag.TestAPI.test_http_error) ... ok\ntest_missing_key (test_rag.TestAPI.test_missing_key) ... ok\ntest_retry_after_above_wait_limit (test_rag.TestAPI.test_retry_after_above_wait_limit) ... ok\ntest_retry_exhaustion_honors_gateway_delays (test_rag.TestAPI.test_retry_exhaustion_honors_gateway_delays) ... ok\ntest_temporary_http_errors_retry_and_recover (test_rag.TestAPI.test_temporary_http_errors_retry_and_recover) ... ok\ntest_chunks (test_rag.TestRetrieval.test_chunks) ... ok\ntest_english_queries_rank_the_relevant_source_first (test_rag.TestRetrieval.test_english_queries_rank_the_relevant_source_first) ... ok\ntest_grouped_source_ids (test_rag.TestRetrieval.test_grouped_source_ids) ... ok\ntest_keyword_matches_can_still_have_insufficient_evidence (test_rag.TestRetrieval.test_keyword_matches_can_still_have_insufficient_evidence) ... ok\ntest_no_hit_skips_model (test_rag.TestRetrieval.test_no_hit_skips_model) ... ok\ntest_numbered_txt_topics_stay_with_their_explanations (test_rag.TestRetrieval.test_numbered_txt_topics_stay_with_their_explanations) ... ok\ntest_outside_scope (test_rag.TestRetrieval.test_outside_scope) ... ok\ntest_part_section_outranks_a_general_overview_with_the_same_terms (test_rag.TestRetrieval.test_part_section_outranks_a_general_overview_with_the_same_terms) ... ok\ntest_pdf_ingestion (test_rag.TestRetrieval.test_pdf_ingestion) ... ok\ntest_prompt_contains_retrieval_and_question (test_rag.TestRetrieval.test_prompt_contains_retrieval_and_question) ... ok\ntest_queries_with_a_part_number_prioritize_the_matching_section (test_rag.TestRetrieval.test_queries_with_a_part_number_prioritize_the_matching_section) ... ok\ntest_rejects_missing_or_invented_source_ids (test_rag.TestRetrieval.test_rejects_missing_or_invented_source_ids) ... ok\ntest_sample_questions (test_rag.TestRetrieval.test_sample_questions) ... ok\ntest_source_linking (test_rag.TestRetrieval.test_source_linking) ... ok\ntest_uploaded_markdown (test_rag.TestRetrieval.test_uploaded_markdown) ... ok\ntest_uploaded_text (test_rag.TestRetrieval.test_uploaded_text) ... ok\ntest_default_provider_and_model (test_rag.TestVilao.test_default_provider_and_model) ... ok\ntest_explicit_openprovider_configuration_is_still_supported (test_rag.TestVilao.test_explicit_openprovider_configuration_is_still_supported) ... ok\ntest_missing_vilao_key_stops_before_request (test_rag.TestVilao.test_missing_vilao_key_stops_before_request) ... ok\ntest_reads_vilao_settings_from_dotenv (test_rag.TestVilao.test_reads_vilao_settings_from_dotenv) ... ok\ntest_vilao_non_retryable_errors_have_status_and_hint (test_rag.TestVilao.test_vilao_non_retryable_errors_have_status_and_hint) ... ok\ntest_vilao_retries_temporary_gateway_errors (test_rag.TestVilao.test_vilao_retries_temporary_gateway_errors) ... ok\ntest_vilao_uses_chat_completions_and_bearer_auth (test_rag.TestVilao.test_vilao_uses_chat_completions_and_bearer_auth) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 2.131s\n\nOK\n"
+  },
+  "live_llm": {
+    "performed": false,
+    "new_posts": 0,
+    "blocked_network_events": []
+  }
+}
