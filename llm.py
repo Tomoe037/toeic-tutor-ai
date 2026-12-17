@@ -62,7 +62,7 @@ def _retry_delay(response: requests.Response, fallback: int) -> float:
                 if retry_at.tzinfo is None:
                     retry_at = retry_at.replace(tzinfo=timezone.utc)
                 return max(0, (retry_at - datetime.now(timezone.utc)).total_seconds())
-            except (ValueError, OverflowError):
+            except (TypeError, ValueError, OverflowError):
                 pass
 
     # Cloudflare can include a retry delay in its JSON error body.
@@ -77,7 +77,7 @@ def _retry_delay(response: requests.Response, fallback: int) -> float:
     return fallback
 
 
-def chat(messages: list[dict], config: LLMConfig) -> str:
+def chat(messages: list[dict], config: LLMConfig, *, max_tokens: int = 1024) -> str:
     if config.provider in {"vilao", "openprovider"} and not config.api_key:
         key_name = f"{config.provider.upper()}_API_KEY"
         raise ValueError(f"Chưa có {key_name}. Điền key vào .env rồi chạy lại.")
@@ -93,7 +93,7 @@ def chat(messages: list[dict], config: LLMConfig) -> str:
     payload = {
         "model": config.model,
         "messages": messages,
-        "max_tokens": 1024,
+        "max_tokens": max_tokens,
         "stream": False,
     }
     for attempt in range(MAX_RETRIES + 1):
@@ -113,13 +113,27 @@ def chat(messages: list[dict], config: LLMConfig) -> str:
         if response.status_code not in RETRYABLE_STATUS_CODES or attempt == MAX_RETRIES:
             break
 
-        delay = _retry_delay(response, fallback=2 ** attempt)
+        # A gateway timeout can follow a paid generation. Only retry Vilao
+        # when the server explicitly indicates temporary unavailability.
+        if config.provider == "vilao":
+            if response.status_code != 503 or not response.headers.get("Retry-After"):
+                break
+            reason = str(response.text).casefold()
+            if any(term in reason for term in ("billing", "balance", "credit", "payment",
+                                               "auth", "api key", "api_key", "quota", "forbidden",
+                                               "choices", "usage", "unauthorized", "insufficient")):
+                break
+            delay = _retry_delay(response, fallback=MAX_RETRY_DELAY + 1)
+        else:
+            delay = _retry_delay(response, fallback=2 ** attempt)
         if delay > MAX_RETRY_DELAY:
             raise RuntimeError(f"HTTP {response.status_code}. Gateway yêu cầu chờ lâu hơn giới hạn của ứng dụng. Thử lại sau.")
         time.sleep(delay)
 
     if response.status_code != 200:
         hints = {
+            400: "Yêu cầu không hợp lệ.",
+            423: "Dịch vụ đang bị khóa.",
             401: "Xác thực API thất bại. Kiểm tra API key của nhà cung cấp.",
             402: "Kiểm tra số dư hoặc trạng thái thanh toán của tài khoản API.",
             403: "Tài khoản API không có quyền truy cập. Kiểm tra quyền sử dụng model.",
@@ -135,7 +149,10 @@ def chat(messages: list[dict], config: LLMConfig) -> str:
         raise RuntimeError(f"HTTP {response.status_code}. {hints.get(response.status_code, default_hint)}")
 
     try:
-        answer = response.json()["choices"][0]["message"]["content"]
+        choice = response.json()["choices"][0]
+        if not isinstance(choice, dict) or choice.get("finish_reason") in ("length", "content_filter"):
+            raise RuntimeError("Phản hồi chưa hoàn tất.")
+        answer = choice["message"]["content"]
     except (ValueError, KeyError, IndexError, TypeError):
         raise RuntimeError("API trả về dữ liệu ngoài định dạng Chat Completions.") from None
     if not isinstance(answer, str) or not answer.strip():

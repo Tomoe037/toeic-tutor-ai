@@ -1,4 +1,7 @@
 pypdf>=5,<7
 python-dotenv>=1,<2
 requests>=2.32,<3
-streamlit>=1.40,<2
+streamlit>=1.68,<2
+PyMuPDF>=1.26.5,<2
+Pillow>=11,<14
+tesserocr>=2.13,<3; platform_system == "Windows" and python_version == "3.13"

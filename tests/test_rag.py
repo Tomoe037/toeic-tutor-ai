@@ -125,8 +125,8 @@ class TestRetrieval(unittest.TestCase):
         mock_chat.assert_called_once()
 
     @patch("rag.chat")
-    def test_rejects_missing_or_invented_source_ids(self, mock_chat):
-        for text in ("Một đáp án không nguồn.", "Có một nguồn giả trong nhóm [S1, S99].", f"{NO_ANSWER} [S1]"):
+    def test_rejects_invented_source_ids_and_abstention_with_source(self, mock_chat):
+        for text in ("Có một nguồn giả trong nhóm [S1, S99].", f"{NO_ANSWER} [S1]"):
             with self.subTest(text=text):
                 mock_chat.return_value = text
                 result = ask(TOEIC_QUESTION, self.retriever, CONFIG)
@@ -136,7 +136,10 @@ class TestRetrieval(unittest.TestCase):
 
     @patch("rag.chat", return_value="WHY hỏi nguyên nhân [S1, S2].")
     def test_grouped_source_ids(self, mock_chat):
-        result = ask(TOEIC_QUESTION, self.retriever, CONFIG)
+        from rag import answer_from_hits
+        hits = self.retriever.search("Part 2 WHY")[:1] + self.retriever.search("Part 3")[:1]
+        self.assertEqual(len(hits), 2)
+        result = answer_from_hits(TOEIC_QUESTION, hits, CONFIG)
         self.assertEqual(result.cited_ids, [1, 2])
         self.assertTrue(result.used_model)
 

@@ -294,7 +294,6 @@
     font-weight: 700;
 }
 
-.desk-source-section,
 .desk-source-page {
     margin: 0.3rem 0 0;
     color: #4c5d7e;
@@ -315,6 +314,27 @@
 
 .desk-source-details p {
     margin: 0.35rem 0 0;
+}
+
+.desk-source-preview {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #40516f;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+[class*="st-key-source_entry_"]:has([data-testid="stExpander"] details[open]) .desk-source-preview {
+    display: none;
+}
+
+[class*="st-key-source_entry_"] [data-testid="stExpander"] summary {
+    color: #2c50a1;
 }
 
 [class*="st-key-source_entry_"] [data-testid="stText"],
@@ -397,4 +417,121 @@
     .st-key-suggestions button {
         min-height: 2.75rem;
     }
+}
+
+.st-key-conversation a.desk-search-result {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.75rem 0.9rem;
+    color: #192744;
+    border: 1px solid #dbe3f1;
+    border-radius: 0.65rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.st-key-conversation a.desk-search-result:is(:hover, :focus-visible) {
+    border-color: #2c50a1;
+    background: #f5f8ff;
+}
+.desk-search-result strong { color: #214182; }
+.desk-result-location { color: #4c5d7e; font-size: 0.875rem; }
+.desk-result-preview { line-height: 1.5; }
+
+
+/* Keep the native uploader beside the input so files arrive before chat submit. */
+.st-key-composer {
+    align-items: center;
+    flex-wrap: nowrap !important;
+}
+
+.st-key-paperclip [data-testid="stFileUploaderDropzone"] {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.st-key-paperclip :is([data-testid="stFileUploaderDropzoneInstructions"], [data-testid="stFileChip"]) {
+    display: none;
+}
+
+.st-key-paperclip section button {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 14px;
+    border: 1px solid #cddbf2;
+    background: #edf3ff;
+    color: #274e99;
+}
+
+.st-key-paperclip section button > * {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.st-key-paperclip section button::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M20 11L11 20a6 6 0 0 1-8-9L13 2a4 4 0 0 1 6 6L9 17a2 2 0 1 1-3-3l9-8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.st-key-paperclip section button:hover {
+    background: #dce9ff;
+}
+
+.st-key-attachment {
+    padding: .8rem 1rem;
+    border: 1px solid #dbe3f1;
+    border-radius: 1rem;
+    background: #f1f5ff;
+    flex-wrap: nowrap !important;
+}
+
+.st-key-attachment > :first-child {
+    min-width: 0;
+    flex: 1;
+}
+
+.st-key-attachment > :last-child {
+    flex-shrink: 0;
+}
+
+.desk-file {
+    display: grid;
+    gap: .2rem;
+    color: #192744;
+    overflow-wrap: anywhere;
+}
+
+.desk-file span {
+    color: #405477;
+    font-size: .84rem;
+}
+
+.st-key-remove_attachment button {
+    color: #405477;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .st-key-attachment { padding: .6rem .75rem; }
+    .st-key-remove_attachment button p { display: none; }
+    .st-key-composer > :last-child { min-width: 0; }
+}
+
+.st-key-conversation:has(.st-key-attachment) [data-testid="stCaptionContainer"] {
+    opacity: 1;
+    color: #50617e;
 }

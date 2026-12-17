@@ -4,11 +4,18 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from contextlib import ExitStack
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
 
 from pypdf import PdfReader
+
+from pdf_ocr import OcrError, open_ocr
+
+
+class EmptyDocumentError(ValueError):
+    """The file was readable but contained no indexable text."""
 
 
 @dataclass(frozen=True)
@@ -46,15 +53,16 @@ PART_SECTION = re.compile(r"^(?:#{1,6}\s+(?:\d+\.\s+)?)?part\s+([1-7])\b", re.IG
 TEXT_TOPIC = re.compile(r"\n[ \t]*\n([^\n.!?]{3,95})\n(?=\S[^\n]{23})")
 
 
-def tokenize(text: str) -> list[str]:
+def normalized_words(text: str) -> list[str]:
     """Make matching work even when Vietnamese questions omit accents."""
     normalized = unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
     plain = "".join(ch for ch in normalized if unicodedata.category(ch) != "Mn")
     plain = PART_NUMBER.sub(r"toeicpart\1", plain)
-    return [
-        token for token in re.findall(r"[^\W_]+", plain)
-        if token not in STOPWORDS
-    ]
+    return re.findall(r"[^\W_]+", plain)
+
+
+def tokenize(text: str) -> list[str]:
+    return [token for token in normalized_words(text) if token not in STOPWORDS]
 
 
 def split_text(text: str, size: int = 150, overlap: int = 25) -> list[str]:
@@ -86,10 +94,50 @@ def _section_heading(section: str, extension: str) -> str | None:
     return match[1] if match else None
 
 
-def read_document(filename: str, content: bytes) -> list[Chunk]:
+def pdf_pages(content, on_progress):
+    reader = PdfReader(BytesIO(content))
+    total = len(reader.pages)
+    with ExitStack() as resources:
+        recognize = None
+        for number, page in enumerate(reader.pages, 1):
+            if on_progress:
+                on_progress(number, total, "Đang đọc")
+            text = page.extract_text() or ""
+            if not text.strip() and page.get("/Contents"):
+                if on_progress:
+                    on_progress(number, total, "Đang OCR")
+                if recognize is None:
+                    recognize = resources.enter_context(open_ocr(content))
+                try:
+                    text = recognize(number)
+                except OcrError as exc:
+                    raise OcrError(f"Trang {number}/{total}. {exc}") from exc
+            yield text
+
+
+def text_sections(text):
+    """Keep unnumbered topic lines and their following paragraph together."""
+    if NUMBERED_TEXT_HEADING.search(text):
+        return [(section, None) for section in NUMBERED_TEXT_HEADING.split(text)]
+    topics = list(TEXT_TOPIC.finditer(text))
+    if len(topics) < 2:
+        return [(text, None)]
+    # The introductory lines belong to the first section.
+    starts = [0] + [m.start(1) for m in topics[1:]] + [len(text)]
+    return [(text[starts[i]:starts[i+1]], match[1]) for i, match in enumerate(topics)]
+
+
+def section_passages(section, heading):
+    # A short tail often contains the answer or a limit on the rule above it.
+    if heading and len(section.split()) <= 180:
+        return [section.strip()]
+    return _split_passages(section)
+
+
+def read_document(filename: str, content: bytes, on_progress=None) -> list[Chunk]:
     extension = Path(filename).suffix.lower()
     if extension == ".pdf":
-        pages = [page.extract_text() or "" for page in PdfReader(BytesIO(content)).pages]
+        pages = pdf_pages(content, on_progress)
     elif extension in {".txt", ".md"}:
         pages = [content.decode("utf-8-sig")]
     else:
@@ -99,20 +147,20 @@ def read_document(filename: str, content: bytes) -> list[Chunk]:
     for page_number, text in enumerate(pages, start=1):
         page = page_number if extension == ".pdf" else None
         if extension == ".md":
-            sections = MARKDOWN_HEADING.split(text)
+            sections = [(s, None) for s in MARKDOWN_HEADING.split(text)]
         elif extension == ".pdf":
-            sections = PART_HEADING.split(text)
+            sections = [(s, None) for s in PART_HEADING.split(text)]
         else:
-            sections = NUMBERED_TEXT_HEADING.split(text)
-        for section in sections:
-            heading = _section_heading(section, extension)
-            for excerpt in _split_passages(section):
+            sections = text_sections(text)
+        for section, label in sections:
+            heading = label or _section_heading(section, extension)
+            for excerpt in section_passages(section, heading):
                 topic = TEXT_TOPIC.search(excerpt) if extension == ".txt" and heading is None else None
                 title = heading or (topic[1] if topic else None)
                 chunks.append(Chunk(filename, page, " ".join(excerpt.split()), excerpt, title))
 
     if not chunks:
-        raise ValueError(f"{filename}: chưa đọc được văn bản. PDF scan cần OCR.")
+        raise EmptyDocumentError(f"{filename}: không tìm thấy văn bản có thể lập chỉ mục.")
     return chunks
 
 
@@ -124,6 +172,21 @@ def load_directory(directory: Path) -> list[Chunk]:
     return chunks
 
 
+def phrases(words):
+    """Keep function words in phrases such as 'do you mind' and 'used to'."""
+    return {tuple(words[i:i+n]) for n in (2, 3, 4) for i in range(len(words)-n+1)}
+
+
+def topic_terms(words):
+    # Common query framing is weak evidence for a particular lesson.
+    generic = {"cach", "dung", "hay", "phan", "biet", "giai", "thich", "cau", "hoi",
+               "nghia", "giup", "em", "nao", "tieng", "anh", "toi", "or", "of",
+               "in", "on", "to", "for", "at", "with", "from", "vs", "can", "please"}
+    generic.update({"quy", "tac", "cau", "truc", "ngu", "toeic", "huong", "dan",
+                    "loai", "which", "this", "how", "sao", "compare", "directly", "form"})
+    return {w for w in words if w not in STOPWORDS and w not in generic and len(w) > 1}
+
+
 class Retriever:
     """Term-based retrieval using TF-IDF and cosine similarity."""
 
@@ -131,7 +194,12 @@ class Retriever:
         self.chunks = chunks
         headings = (PART_SECTION.match(chunk.text) for chunk in chunks)
         self.section_parts = [f"toeicpart{heading[1]}" if heading else None for heading in headings]
-        counts = [Counter(tokenize(chunk.text)) for chunk in chunks]
+        words = [normalized_words(c.text) for c in chunks]
+        counts = [Counter(w for w in line if w not in STOPWORDS) for line in words]
+        self.topics = [topic_terms(line) for line in words]
+        titles = [normalized_words(c.heading or "") for c in chunks]
+        self.title_terms = [topic_terms(title) for title in titles]
+        self.title_phrases = [phrases(title) for title in titles]
         frequencies = Counter()
         for counter in counts:
             frequencies.update(counter.keys())
@@ -158,16 +226,35 @@ class Retriever:
         return sum(v * right.get(k, 0.0) for k, v in left.items()) / norm
 
     def search(self, question: str, top_k: int = 3) -> list[SearchHit]:
-        tokens = tokenize(question)
+        words = normalized_words(question)
+        tokens = [word for word in words if word not in STOPWORDS]
         vector = self._vector(Counter(tokens))
         requested_parts = {token for token in tokens if token.startswith("toeicpart")}
+        terms = topic_terms(words)
+        spans = phrases(words)
         hits = []
-        for chunk, chunk_vector, section_part in zip(self.chunks, self.vectors, self.section_parts):
-            score = self._similarity(vector, chunk_vector)
-            if score > 0:
-                matches_part = not requested_parts.isdisjoint(chunk_vector)
-                # A section heading supplies stronger context than an overview mention.
-                part_priority = 2 if section_part in requested_parts else int(matches_part)
-                hits.append((part_priority, SearchHit(chunk, score)))
+        seen = set()
+        for i, (chunk, chunk_vector, section_part) in enumerate(zip(self.chunks, self.vectors, self.section_parts)):
+            if chunk.text in seen:
+                continue
+            cosine = self._similarity(vector, chunk_vector)
+            if not cosine:
+                continue
+            shared = terms & self.topics[i]
+            titles = terms & self.title_terms[i]
+            longest = max((len(s) for s in spans & self.title_phrases[i]
+                           if topic_terms(s)), default=0)
+            bonus = .05 * min(3, len(titles)) + .09 * max(0, longest - 1)
+            # Cosine ignores terms outside the vocabulary. Do not let generic
+            # words alone match a question whose subject is unknown.
+            if terms and not shared and not longest and section_part not in requested_parts:
+                continue
+            if len(terms) >= 4 and len(shared) < min(3, math.ceil(len(terms) / 3)) and not longest and not requested_parts:
+                continue
+            if not titles and not longest and len(shared) < 2 and len(terms) >= 3 and cosine < .15:
+                continue
+            priority = 2 if section_part in requested_parts else int(not requested_parts.isdisjoint(chunk_vector))
+            hits.append((priority, SearchHit(chunk, cosine + bonus)))
+            seen.add(chunk.text)
         hits.sort(key=lambda ranked: (ranked[0], ranked[1].score), reverse=True)
         return [hit for _, hit in hits[:top_k]]

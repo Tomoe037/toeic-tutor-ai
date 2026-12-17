@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6.1-sol",
+  "posts": 1,
+  "http": 200,
+  "content_type": "text/event-stream",
+  "returned": "gpt-6.1-sol",
+  "ttft": 4.279,
+  "usage": {
+    "prompt_tokens": 1043,
+    "completion_tokens": 401,
+    "total_tokens": 1444
+  },
+  "finish": "stop",
+  "raw": "**Remember to call** là **nhớ thực hiện việc gọi điện**; **remember calling** là **nhớ lại việc đã gọi điện**. Dấu hiệu quyết định là bạn đang nói về **việc cần làm** hay **ký ức về việc đã xảy ra**. [S1]\n\n- **Remember + to V** (*to* + động từ nguyên mẫu): nhớ thực hiện việc cần làm. Vì vậy, **remember to call** dùng khi nói đến việc nhớ gọi điện, không phải nhớ lại cuộc gọi. [S1]\n  - Ví dụ tự đặt: “Remember to call Mai.” → Nhớ gọi cho Mai nhé.\n  - Ví dụ tự đặt: “I remembered to call Mai.” → Tôi đã nhớ gọi cho Mai và đã gọi. Cấu trúc này ở quá khứ có thể diễn tả việc đã nhớ và thực hiện, nên không phải lúc nào *remember to call* cũng nói về tương lai. [S1]\n\n- **Remember + V-ing** (động từ thêm *-ing*): nhớ lại một việc đã xảy ra. Vì vậy, **remember calling** nghĩa là nhớ mình đã gọi điện. Không dùng cách này để nhắc bản thân phải gọi. [S1]\n  - Ví dụ tự đặt: “I remember calling Mai yesterday.” → Tôi nhớ mình đã gọi cho Mai hôm qua.\n\n**Cách chọn:** Muốn nói “nhớ phải gọi” → **remember to call**; muốn nói “nhớ đã gọi” → **remember calling**. [S1]",
+  "seconds": 9.002
+}

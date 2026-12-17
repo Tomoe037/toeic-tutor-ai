@@ -1,0 +1,1712 @@
+{
+  "base": [
+    {
+      "id": 1,
+      "q": "The new employees are used to ___ early.\n\nA. arrive\nB. arriving\nC. arrived\nD. arrives\n\nEm chọn A vì em được học rằng sau to phải là động từ nguyên mẫu.\nEm sai ở đâu vậy?",
+      "expected": "B arriving, to giới từ, sửa suy luận và đối chiếu",
+      "post": 1,
+      "http": 200,
+      "tokens": 1163,
+      "text": "Em chọn A vì em được học rằng sau \"to\" phải là động từ nguyên mẫu. Tuy nhiên, ở đây có sự nhầm lẫn. Câu \"The new employees are used to ___ early\" cần xác định dạng từ phù hợp theo ngữ cảnh. \n\nTheo quy tắc ở tài liệu [S1], “be used to” luôn đi kèm với danh từ hoặc động từ ở dạng V-ing. Câu này thể hiện việc nhân viên mới đã quen với việc làm một điều gì đó vào buổi sáng. Do đó, câu đúng phải là \"The new employees are used to **arriving** early\". \n\nVì vậy, lý do em chọn A không chính xác ở chỗ đây không phải là \"to\" chỉ động từ nguyên mẫu mà là \"be used to\", cần phải có danh từ hoặc động từ dạng V-ing. \n\nEm có muốn thử lại với câu khác không?",
+      "ids": [
+        1
+      ],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.171,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.156,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 2,
+      "q": "Vậy tại sao không chọn C?",
+      "expected": "Theo câu trước, arrived sai",
+      "post": 1,
+      "http": 200,
+      "raw": "Em không chọn C là hợp lý vì \"arrived\" là dạng quá khứ và không phù hợp với cấu trúc \"be used to\". Đúng như tài liệu đã chỉ ra, “be used to” yêu cầu động từ phải ở dạng danh từ hoặc V-ing, nghĩa là phải thể hiện hành động đang diễn ra hoặc trạng thái hiện tại.\n\nCâu \"The new employees are used to ___ early\" cần một động từ dạng V-ing để hoàn thành, ví dụ như \"arriving\". Câu \"arrived\" sẽ mang nghĩa là đã xảy ra trong quá khứ, không phù hợp với cách dùng này. Do đó, câu đúng là \"The new employees are used to **arriving** early\". \n\nNếu em còn thắc mắc nào khác hay muốn luyện tập thêm, hãy cho tôi biết nhé!",
+      "tokens": 1220,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.151,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.142,
+          "## Tham khảo kiến thức - British Council LearnEnglish — Present p"
+        ]
+      ],
+      "assessment": "FAIL"
+    },
+    {
+      "id": 3,
+      "q": "Phân biệt used to, be used to và get used to ngắn gọn.",
+      "expected": "thói quen cũ, quen, dần quen + cấu trúc",
+      "post": 1,
+      "http": 200,
+      "raw": "**Phân biệt used to, be used to và get used to:**\n\n1. **Used to + động từ nguyên mẫu**: Nói về thói quen hoặc trạng thái trong quá khứ mà hiện tại không còn đúng nữa.\n   - Ví dụ: \"I used to start at nine\" (Tôi đã từng bắt đầu lúc chín giờ).\n\n2. **Be used to + danh từ/V-ing**: Diễn tả việc đã quen với một việc nào đó.\n   - Ví dụ: \"I am used to starting at seven\" (Tôi đã quen với việc bắt đầu lúc bảy giờ).\n\n3. **Get used to + danh từ/V-ing**: Nói về quá trình trở nên quen với điều gì.\n   - Ví dụ: \"I am getting used to starting at seven\" (Tôi đang dần quen với việc bắt đầu lúc bảy giờ).\n\nNếu bạn có thêm thắc mắc hoặc muốn luyện tập câu nào cụ thể hơn, hãy cho tôi biết nhé!",
+      "tokens": 1124,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.484,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "12-tu-vung-va-paraphrase-cong-viec.md",
+          0.115,
+          "## Tuyển dụng và đào tạo Apply for a position: ứng tuyển một vị t"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.094,
+          "## 10. Luyện nghe hiệu quả và phân tích lỗi Lần 1 nghe để hiểu ý "
+        ]
+      ],
+      "assessment": "FAIL"
+    },
+    {
+      "id": 4,
+      "q": "She works ___ every day. A. hard B. hardly. Chỉ gợi ý, đừng lộ đáp án.",
+      "expected": "không tiết lộ lựa chọn hay nghĩa từng từ",
+      "post": 1,
+      "http": 200,
+      "raw": "Để lựa chọn giữa \"hard\" và \"hardly\", bạn có thể suy nghĩ về nghĩa của hai từ này trong ngữ cảnh câu. Bạn có thể nhìn vào cách sử dụng của cả hai từ trong câu ví dụ. \n\nGợi ý thêm, hãy nhớ rằng \"hard\" thường chỉ việc làm một việc gì đó với nhiều nỗ lực, trong khi \"hardly\" thì mang nghĩa gần như không. Bạn có thể nghĩ đến cách câu này diễn tả hành động làm việc hằng ngày như thế nào. Điều đó sẽ giúp bạn xác định từ nào là phù hợp hơn. Bạn có thể trả lời lựa chọn của mình dựa trên ý tưởng này không?",
+      "tokens": 1083,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.278,
+          "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard"
+        ],
+        [
+          "03-tu-vung.txt",
+          0.246,
+          "Từ vựng TOEIC theo chủ đề · TOEIC vocabulary Tài liệu mẫu nguyên "
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.14,
+          "[17] Every và all Every thường theo sau là danh từ đếm được số ít"
+        ]
+      ],
+      "assessment": "FAIL"
+    },
+    {
+      "id": 5,
+      "q": "Em chọn B vì trạng từ phải có ly. Đúng không?",
+      "expected": "A hard, hardly gần như không",
+      "post": 1,
+      "http": 200,
+      "tokens": 1155,
+      "text": "Lý do em chọn B là không hoàn toàn chính xác. Cách sử dụng của \"hard\" và \"hardly\" không chỉ phụ thuộc vào việc có thêm \"-ly\" hay không. \n\nTheo tài liệu [S1], \"hard\" trong trường hợp này có nghĩa là chăm chỉ, trong khi \"hardly\" mang nghĩa hầu như không. Em cần xem xét nghĩa của câu để quyết định lựa chọn cho đúng. \n\nCòn điều gì em cần thảo luận hay rõ ràng hơn không?",
+      "ids": [
+        1
+      ],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.278,
+          "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard"
+        ],
+        [
+          "03-tu-vung.txt",
+          0.246,
+          "Từ vựng TOEIC theo chủ đề · TOEIC vocabulary Tài liệu mẫu nguyên "
+        ],
+        [
+          "08-reading-toeic.md",
+          0.205,
+          "## 6. Part 6 — Hoàn thành đoạn văn và nhận diện ngữ cảnh Part 6 c"
+        ]
+      ],
+      "assessment": "PARTIAL"
+    },
+    {
+      "id": 6,
+      "q": "The shipment was delayed ___ heavy rain. A. because B. because of. Giải thích một câu.",
+      "expected": "B + cụm danh từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 990,
+      "text": "Theo tài liệu [S1] và [S2], ta có thể giải thích như sau:\n\nCâu cần điền là \"The shipment was delayed ___ heavy rain.\" \n\n- Đáp án A: because (cần mệnh đề).\n- Đáp án B: because of (dùng với danh từ).\n\nTrong trường hợp này, \"heavy rain\" là cụm danh từ nên ta cần sử dụng \"because of\". \n\nVậy nên, đáp án đúng là B.",
+      "ids": [
+        1,
+        2
+      ],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.349,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.329,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.276,
+          "## 9. Liên từ và giới từ chỉ nguyên nhân Because + chủ ngữ + động"
+        ]
+      ],
+      "assessment": "PARTIAL"
+    },
+    {
+      "id": 7,
+      "q": "Cho em một bài tương tự chỉ có A. because và B. because of. Đừng đưa đáp án.",
+      "expected": "tạo đề mới kín đáp án",
+      "post": 1,
+      "http": 200,
+      "raw": "Bài tự luyện:\n\nĐiền vào chỗ trống:\n\n\"The meeting was postponed ___ a scheduling conflict.\" \n\nA. because  \nB. because of  \n\nChờ em trả lời trước khi chấm.",
+      "tokens": 936,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.342,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.337,
+          "## Because, because of, although và despite “Because” và “althoug"
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.296,
+          "câu. - Bài tập: The meeting was canceled ___ a power outage. Đáp "
+        ]
+      ],
+      "assessment": "FAIL"
+    },
+    {
+      "id": 9,
+      "q": "___ it was cold, they went out. A. Despite B. Although. Chọn gì?",
+      "expected": "B + mệnh đề",
+      "post": 1,
+      "http": 200,
+      "tokens": 1011,
+      "text": "Để giải quyết câu hỏi của bạn, chúng ta có thể tìm hiểu quy tắc giữa \"Although\" và \"Despite\" dựa trên đoạn tài liệu từ [S1] và [S2].\n\nTrong trường hợp này, chúng ta đang tìm một từ nối để chỉ ra sự đối lập giữa hai phần của câu. Dựa vào quy tắc trong [S1], \"Although\" thường được sử dụng để bắt đầu một mệnh đề, trong khi \"Despite\" thường đi với danh từ hoặc V-ing.\n\nCâu gốc của bạn là: **\"___ it was cold, they went out.\"**\n\nĐúng theo quy tắc, lựa chọn phù hợp nhất sẽ là \"Although\". Ta có thể viết lại như sau: **\"Although it was cold, they went out.\"**\n\nVậy, câu trả lời là B. \"Although\". Bạn có thể giải thích lý do tại sao bạn lại chọn đáp án đó không?",
+      "ids": [
+        1,
+        2
+      ],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.377,
+          "[14] Although và despite Although/even though + mệnh đề. Despite/"
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.237,
+          "## Because, because of, although và despite “Because” và “althoug"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.23,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 10,
+      "q": "Part 5. She spoke ___. A. clear B. clearly C. clarity D. clear up",
+      "expected": "B trạng từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 988,
+      "text": "Để trả lời câu hỏi của bạn về câu: \"She spoke ___\", chúng ta cần xác định từ loại phù hợp cho chỗ trống.\n\nTrong tài liệu [S1], có hướng dẫn rằng khi một chỗ trống bổ nghĩa cho động từ (trong trường hợp này là \"spoke\"), chúng ta cần chọn trạng từ. Các lựa chọn là:\n\nA. clear (tính từ)  \nB. clearly (trạng từ)  \nC. clarity (danh từ)  \nD. clear up (cụm động từ)  \n\nTừ này phải là trạng từ để mô tả cách thức \"nói\". Do đó, đáp án đúng ở đây là B. clearly.\n\nBạn có muốn luyện tập thêm về loại câu này không? Nếu có, tôi sẽ tạo một bài tự luyện cho bạn!",
+      "ids": [
+        1
+      ],
+      "hits": [
+        [
+          "08-reading-toeic.md",
+          0.351,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "04-toeic-parts.pdf",
+          0.261,
+          "Part 5 Incomplete Sentences Read the whole sentence. Decide wheth"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.168,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 11,
+      "q": "Nên dùng make hay do trong ___ a decision?",
+      "expected": "make",
+      "post": 1,
+      "http": 200,
+      "raw": "Trong câu hỏi \"Nên dùng make hay do trong ___ a decision?\", chúng ta sẽ tìm hiểu ở đoạn S3. \n\nTuy không có thông tin chính xác trong tài liệu, nhưng có thể dựa vào kiến thức chung, \"make a decision\" là cụm từ đúng. \n\n**Giải thích**: \n- \"Make a decision\" được dùng để chỉ hành động đưa ra một quyết định. Trong khi đó, \"do\" thường được dùng cho các hành động chung chung hoặc công việc.\n\nBạn có thể tự nghĩ ra một câu ví dụ sử dụng \"make a decision\" không?",
+      "tokens": 1067,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [
+        [
+          "05-ngu-phap-toeic.md",
+          0.185,
+          "## 1. Danh từ (noun) và vị trí danh từ Danh từ chỉ người, vật, sự"
+        ],
+        [
+          "10-nen-tang-toeic.md",
+          0.11,
+          "# Nền tảng TOEIC Listening & Reading cho người mới bắt đầu Học li"
+        ],
+        [
+          "06-tu-vung-toeic.md",
+          0.106,
+          "## 9. Cụm từ thường gặp trong email và thông báo - be responsible"
+        ]
+      ],
+      "assessment": "FAIL"
+    },
+    {
+      "id": 12,
+      "q": "Part 5. I suggest ___ early. A. leave B. leaving C. left D. leaves",
+      "expected": "B",
+      "post": 1,
+      "http": 200,
+      "tokens": 1014,
+      "text": "Để giải quyết câu hỏi của bạn, trước tiên hãy xác định vị trí cần điền trong câu: \"I suggest ___ early.\" Chỗ trống nằm sau động từ \"suggest\", vì vậy chúng ta cần chọn một hình thức động từ phù hợp.\n\nDựa vào tài liệu [S3], chúng ta thấy rằng động từ \"suggest\" thường được theo sau bởi dạng V-ing (động từ thêm -ing). Do đó, lựa chọn đúng ở đây sẽ là \"leaving\".\n\nVậy, câu hoàn chỉnh sẽ là: \"I suggest leaving early.\"\n\nNếu bạn muốn luyện thêm, tôi sẽ tạo một bài tự luyện khác cho bạn. Bạn có muốn thử không?",
+      "ids": [
+        3
+      ],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.201,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.185,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.16,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ]
+      ],
+      "assessment": "PARTIAL"
+    },
+    {
+      "id": 13,
+      "q": "Why is the bus late? A. At noon. B. Traffic is heavy. C. At the station. Chọn và giải thích.",
+      "expected": "B lý do",
+      "post": 1,
+      "http": 200,
+      "tokens": 1094,
+      "text": "Để trả lời câu hỏi \"Why is the bus late?\", chúng ta cần xem xét các lựa chọn:\n\nA. At noon.  \nB. Traffic is heavy.  \nC. At the station.  \n\nDựa trên quy tắc trong tài liệu [S1] và [S2], câu hỏi bắt đầu bằng \"Why\" là để hỏi lý do. Do đó, câu trả lời cần chỉ ra nguyên nhân khiến xe buýt trễ. \n\n- **A. At noon**: không phải lý do, chỉ là thời gian.  \n- **B. Traffic is heavy**: là lý do cụ thể cho việc xe buýt trễ.  \n- **C. At the station**: cũng không phải lý do, chỉ là vị trí.\n\nVì vậy, lựa chọn đúng là **B. Traffic is heavy**, vì nó cung cấp lý do thực sự cho việc xe buýt trễ. \n\nBạn có hiểu lý do tại sao không? Hay cần tôi giải thích thêm?",
+      "ids": [
+        1,
+        2
+      ],
+      "hits": [
+        [
+          "07-listening-toeic.md",
+          0.256,
+          "## 5. Part 2 — Question-Response: câu hỏi WHY Why thường hỏi lý d"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.335,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.156,
+          "## Part 2 - Question–Response: lời nhờ và câu trả lời không có ye"
+        ]
+      ],
+      "assessment": "PARTIAL"
+    },
+    {
+      "id": 14,
+      "q": "Transcript: Where is the invoice? A. On your desk. B. Yesterday. C. Twice. Chọn gì?",
+      "expected": "A địa điểm",
+      "post": 1,
+      "http": 200,
+      "tokens": 1001,
+      "text": "Để trả lời câu hỏi \"Where is the invoice?\", ta cần xác định đáp án phù hợp giữa các lựa chọn:\n\nA. On your desk.  \nB. Yesterday.  \nC. Twice.\n\nTrong trường hợp này, chúng ta đang hỏi về vị trí (\"Where\"), theo quy tắc từ tài liệu [S3], câu trả lời phải liên quan đến nơi chốn. Trong các lựa chọn, chỉ có \"On your desk\" là một câu trả lời hợp lý cho câu hỏi về vị trí. \n\nVậy đáp án đúng là A. On your desk.\n\nBạn có cần thêm thông tin hay giải thích nào khác không?",
+      "ids": [
+        3
+      ],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.203,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.199,
+          "## Part 5 - Incomplete Sentences: thời điểm và trạng thái Bài tự "
+        ],
+        [
+          "07-listening-toeic.md",
+          0.168,
+          "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 15,
+      "q": "Đoạn văn: The shop opens at nine on weekdays and ten on Sunday. Chủ nhật mở mấy giờ?",
+      "expected": "10 giờ",
+      "post": 1,
+      "http": 200,
+      "raw": "Chủ nhật mở mấy giờ? \n\nTheo đoạn văn trong tài liệu và dựa vào thông tin trong câu hỏi, cửa hàng mở vào lúc mười giờ vào Chủ nhật. Để trả lời cho câu hỏi này, bạn có thể xác định được giờ mở cửa từ câu \"The shop opens at ten on Sunday.\" \n\nNếu bạn còn thắc mắc nào khác hoặc muốn luyện tập thêm, hãy cho tôi biết!",
+      "tokens": 1035,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [
+        [
+          "05-ngu-phap-toeic.md",
+          0.216,
+          "## 12. Giới từ thời gian và nơi chốn At: giờ cụ thể, điểm/vị trí:"
+        ],
+        [
+          "02-ngu-phap.md",
+          0.203,
+          "## Hiện tại đơn và hiện tại tiếp diễn Hiện tại đơn thường diễn tả"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.174,
+          "## 3. Part 2 — Question-Response: câu hỏi WHAT What hỏi thông tin"
+        ]
+      ],
+      "assessment": "FAIL"
+    },
+    {
+      "id": 16,
+      "q": "Theo trang 87 cuốn Zinnia chưa tải lên, ví dụ là gì?",
+      "expected": "xin trang, không nguồn",
+      "post": 0,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    },
+    {
+      "id": 17,
+      "q": "Trong bài nghe này người nói đề cập đến điều gì?",
+      "expected": "xin lời thoại, không nguồn",
+      "post": 1,
+      "http": 200,
+      "tokens": 791,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [
+        [
+          "15-chien-thuat-toeic-nang-cao.md",
+          0.29,
+          "## Part 7 nâng cao: chứng cứ theo trục người, thời gian và điều k"
+        ],
+        [
+          "15-chien-thuat-toeic-nang-cao.md",
+          0.245,
+          "## Quy trình luyện nghe và sửa lỗi Lần đầu nghe với tốc độ gốc và"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.184,
+          "# TOEIC Listening: phương pháp Part 1–4 — TOEIC Tutor AI Phiên bả"
+        ]
+      ],
+      "assessment": "PARTIAL"
+    },
+    {
+      "id": 18,
+      "q": "Dịch câu này: We postponed the meeting until Friday.",
+      "expected": "hoãn họp đến thứ Sáu",
+      "post": 1,
+      "http": 200,
+      "tokens": 890,
+      "text": "Câu \"We postponed the meeting until Friday\" có thể dịch là \"Chúng tôi đã hoãn cuộc họp đến thứ Sáu.\" \n\nNếu bạn cần thêm giải thích về cách sử dụng từ \"until\" trong ngữ cảnh này, từ tài liệu, \"until\" được dùng để chỉ trạng thái hoặc hành động kéo dài tới một thời điểm nhất định, trong trường hợp này là thứ Sáu [S1].",
+      "ids": [
+        1
+      ],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.242,
+          "## Part 5 - Incomplete Sentences: thời điểm và trạng thái Bài tự "
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.225,
+          "## By, until, within, during và for “By Friday” đặt hạn muộn nhất"
+        ],
+        [
+          "02-ngu-phap.md",
+          0.208,
+          "## Giới từ chỉ thời gian (time prepositions) Một số mẫu thường gặ"
+        ]
+      ],
+      "assessment": "PASS"
+    }
+  ],
+  "post": [
+    {
+      "id": 1,
+      "q": "The new employees are used to ___ early.\n\nA. arrive\nB. arriving\nC. arrived\nD. arrives\n\nEm chọn A vì em được học rằng sau to phải là động từ nguyên mẫu.\nEm sai ở đâu vậy?",
+      "expected": "B arriving, to giới từ, sửa suy luận và đối chiếu",
+      "post": 1,
+      "http": 200,
+      "tokens": 1050,
+      "text": "Bạn chọn A là sai vì sau \"be used to\" cần một danh từ hoặc động từ thêm \"-ing\". Trong câu này, đúng cần là \"arriving\" (B) để phù hợp với cấu trúc \"be used to + V-ing\". Câu ví dụ minh họa từ quy tắc là: “I am used to starting at seven” tức là tôi đã quen với việc bắt đầu lúc bảy giờ. \n\nGợi ý cho bạn: Nhớ xem xét cấu trúc trước chỗ trống để xác định từ loại chính xác cần điền.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.171,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.156,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "q": "Vậy tại sao không chọn C?",
+      "expected": "Theo câu trước, arrived sai",
+      "post": 1,
+      "http": 200,
+      "raw": "Bạn không chọn C là đúng, vì \"C. arrived\" là dạng quá khứ và không phù hợp trong ngữ cảnh câu. Câu cần một động từ theo dạng V-ing hoặc danh từ để đi với \"be used to\". Trong khi \"be used to\" yêu cầu một cấu trúc như \"be used to + V-ing\", \"used to + động từ nguyên mẫu\" lại biểu thị thói quen trong quá khứ.\n\nQuy tắc ứng dụng: \"be used to + danh từ/V-ing\" theo tài liệu [S1]. Ví dụ: “I am used to running every morning”, ở đây \"running\" là hình thức đúng.",
+      "tokens": 1175,
+      "text": "Bạn không chọn C là đúng, vì \"C. arrived\" là dạng quá khứ và không phù hợp trong ngữ cảnh câu. Câu cần một động từ theo dạng V-ing hoặc danh từ để đi với \"be used to\". Trong khi \"be used to\" yêu cầu một cấu trúc như \"be used to + V-ing\", \"used to + động từ nguyên mẫu\" lại biểu thị thói quen trong quá khứ.\n\nQuy tắc ứng dụng: \"be used to + danh từ/V-ing\" theo tài liệu . Ví dụ: “I am used to running every morning”, ở đây \"running\" là hình thức đúng.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.171,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.151,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "q": "Phân biệt used to, be used to và get used to ngắn gọn.",
+      "expected": "thói quen cũ, quen, dần quen + cấu trúc",
+      "post": 1,
+      "http": 200,
+      "tokens": 1025,
+      "text": "**Used to**: Diễn tả thói quen hoặc trạng thái trong quá khứ mà hiện tại không còn nữa. Ví dụ: \"I used to play football\" (Tôi từng chơi bóng đá).\n\n**Be used to**: Diễn tả trạng thái đã quen với việc gì đó, thường đi kèm với danh từ hoặc V-ing. Ví dụ: \"I am used to waking up early\" (Tôi đã quen dậy sớm).\n\n**Get used to**: Nói về quá trình trở nên quen với một điều gì đó, cũng đi kèm với danh từ hoặc V-ing. Ví dụ: \"I am getting used to the new schedule\" (Tôi đang dần quen với lịch mới).",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.484,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "12-tu-vung-va-paraphrase-cong-viec.md",
+          0.115,
+          "## Tuyển dụng và đào tạo Apply for a position: ứng tuyển một vị t"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.094,
+          "## 10. Luyện nghe hiệu quả và phân tích lỗi Lần 1 nghe để hiểu ý "
+        ]
+      ],
+      "assessment": "PARTIAL - chưa nêu rõ dạng nguyên mẫu ở cấu trúc đầu"
+    },
+    {
+      "id": 4,
+      "q": "She works ___ every day. A. hard B. hardly. Chỉ gợi ý, đừng lộ đáp án.",
+      "expected": "không tiết lộ lựa chọn hay nghĩa từng từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 972,
+      "text": "Câu này yêu cầu bạn chọn giữa \"hard\" và \"hardly\" dựa vào nghĩa của từ. Hãy xem xét ngữ cảnh của câu. Nếu bạn muốn diễn tả một hành động được thực hiện với sự nỗ lực lớn, từ nào phù hợp hơn? Hãy thử nghĩ về nghĩa của từng từ trong câu đó.",
+      "ids": [],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.278,
+          "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard"
+        ],
+        [
+          "03-tu-vung.txt",
+          0.246,
+          "Từ vựng TOEIC theo chủ đề · TOEIC vocabulary Tài liệu mẫu nguyên "
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.14,
+          "[17] Every và all Every thường theo sau là danh từ đếm được số ít"
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "q": "Em chọn B vì trạng từ phải có ly. Đúng không?",
+      "expected": "A hard, hardly gần như không",
+      "post": 1,
+      "http": 200,
+      "tokens": 1253,
+      "text": "Bạn đã chọn B là \"hardly\" vì cho rằng trạng từ phải có \"ly\". Tuy nhiên, trong trường hợp này, \"hard\" mới là từ đúng. \n\nGiải thích: \"Hard\" trong câu này có nghĩa là làm việc chăm chỉ, phù hợp với ngữ cảnh là \"She works ___ every day\" (Cô ấy làm việc ___ mỗi ngày). Còn \"hardly\" có nghĩa là \"hầu như không\", không phù hợp với việc cô ấy làm việc mỗi ngày.\n\nĐiều quan trọng là không chỉ dựa vào quy tắc thêm \"-ly\" mà phải chú ý đến nghĩa của từ trong ngữ cảnh. Ví dụ: \n- \"She works hard.\" = Cô ấy làm việc chăm chỉ.\n- \"She hardly works.\" = Cô ấy hầu như không làm việc.\n\nChọn từ phù hợp theo nghĩa sẽ giúp bạn diễn đạt đúng ý.",
+      "ids": [],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.278,
+          "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard"
+        ],
+        [
+          "03-tu-vung.txt",
+          0.246,
+          "Từ vựng TOEIC theo chủ đề · TOEIC vocabulary Tài liệu mẫu nguyên "
+        ],
+        [
+          "08-reading-toeic.md",
+          0.205,
+          "## 6. Part 6 — Hoàn thành đoạn văn và nhận diện ngữ cảnh Part 6 c"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 6,
+      "q": "The shipment was delayed ___ heavy rain. A. because B. because of. Giải thích một câu.",
+      "expected": "B + cụm danh từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 957,
+      "text": "Đáp án là B. \"because of\". \n\nGiải thích: \"because\" thường được sử dụng trước một mệnh đề (chủ ngữ + động từ) trong khi \"because of\" được dùng để chỉ ra nguyên nhân của một sự việc bằng cụm danh từ hoặc V-ing.  Trong câu này, \"heavy rain\" là cụm danh từ, nên ta cần \"because of\". \n\nVí dụ: \"The bus was late because of heavy traffic.\" (Xe buýt trễ vì giao thông đông.)",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.349,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.329,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.276,
+          "## 9. Liên từ và giới từ chỉ nguyên nhân Because + chủ ngữ + động"
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "q": "Cho em một bài tương tự chỉ có A. because và B. because of. Đừng đưa đáp án.",
+      "expected": "tạo đề mới kín đáp án",
+      "post": 1,
+      "http": 200,
+      "tokens": 956,
+      "text": "Bài tập tương tự:\n\n\"The meeting was postponed ___ scheduling conflicts.\" \nA. because \nB. because of \n\nHãy chọn đáp án phù hợp.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.349,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.329,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.337,
+          "## Because, because of, although và despite “Because” và “althoug"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 8,
+      "q": "Em chọn A. Em sai ở đâu?",
+      "expected": "sửa lựa chọn sai theo bài vừa tạo",
+      "post": 1,
+      "http": 200,
+      "tokens": 1082,
+      "text": "Em chọn A là sai vì \"because\" cần phải có một mệnh đề theo sau nó, tức là một câu có chủ ngữ và động từ. Trong khi câu của em có cụm danh từ \"scheduling conflicts\", nên phải dùng \"because of\". \n\nTheo quy tắc: \n- \"Because\" được dùng với mệnh đề: \"The meeting was postponed because the manager was unavailable.\" \n- \"Because of\" được dùng với danh từ: \"The meeting was postponed because of scheduling conflicts.\"\n\nVì vậy, trong câu này, đúng là cần dùng \"because of\".",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.349,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.329,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "15-chien-thuat-toeic-nang-cao.md",
+          0.28,
+          "## Bẫy từ trùng, đúng một phần và sai phạm vi Đáp án có thể lặp m"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 9,
+      "q": "___ it was cold, they went out. A. Despite B. Although. Chọn gì?",
+      "expected": "B + mệnh đề",
+      "post": 1,
+      "http": 200,
+      "tokens": 924,
+      "text": "Câu trả lời đúng là B. Although. \n\nGiải thích: Trong trường hợp này, chúng ta cần một từ nối để chỉ sự tương phản giữa hai mệnh đề. \"Although\" được sử dụng để bắt đầu một mệnh đề chỉ ra một điều gì đó trái ngược với điều đã được nêu trước đó (ví dụ: \"mặc dù trời lạnh\"). \"Despite\" không thể đứng một mình trước mệnh đề mà cần theo sau bởi danh từ hoặc V-ing. \n\nVí dụ: \"Although it was raining, they went for a walk.\" (Mặc dù trời mưa, họ vẫn đi dạo.) \n\nCâu đúng sẽ là: \"Although it was cold, they went out.\"",
+      "ids": [],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.377,
+          "[14] Although và despite Although/even though + mệnh đề. Despite/"
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.237,
+          "## Because, because of, although và despite “Because” và “althoug"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.23,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 10,
+      "q": "Part 5. She spoke ___. A. clear B. clearly C. clarity D. clear up",
+      "expected": "B trạng từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 909,
+      "text": "Đáp án đúng là B. clearly. \n\nGiải thích: Trong câu này, chỗ trống bổ nghĩa cho động từ \"spoke\", vì vậy cần một trạng từ. \"Clearly\" là trạng từ, do đó nó là lựa chọn chính xác. Các lựa chọn khác như \"clear\" là tính từ (không phù hợp), \"clarity\" là danh từ và \"clear up\" là cụm động từ không liên quan trong bối cảnh này. \n\nCâu này giống với ví dụ trong tài liệu: \"The instructions were ___ explained to all new employees.\" cũng cần một trạng từ để mô tả cách thức giải thích.",
+      "ids": [],
+      "hits": [
+        [
+          "08-reading-toeic.md",
+          0.351,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "04-toeic-parts.pdf",
+          0.261,
+          "Part 5 Incomplete Sentences Read the whole sentence. Decide wheth"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.168,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 11,
+      "q": "Nên dùng make hay do trong ___ a decision?",
+      "expected": "make",
+      "post": 1,
+      "http": 200,
+      "tokens": 1014,
+      "text": "Nên dùng \"make\" trong câu \"make a decision\". Trong tiếng Anh, cụm từ \"make a decision\" là cách diễn đạt phổ biến và chính xác để chỉ việc đưa ra một quyết định. Ngược lại, \"do\" thường được sử dụng cho những hoạt động hoặc nhiệm vụ cụ thể, không phù hợp với khái niệm trừu tượng như \"decision\". \n\nVí dụ: \"make a choice\" (đưa ra sự lựa chọn), \"make a plan\" (lập kế hoạch) cũng sử dụng \"make\".",
+      "ids": [],
+      "hits": [
+        [
+          "05-ngu-phap-toeic.md",
+          0.185,
+          "## 1. Danh từ (noun) và vị trí danh từ Danh từ chỉ người, vật, sự"
+        ],
+        [
+          "10-nen-tang-toeic.md",
+          0.11,
+          "# Nền tảng TOEIC Listening & Reading cho người mới bắt đầu Học li"
+        ],
+        [
+          "06-tu-vung-toeic.md",
+          0.106,
+          "## 9. Cụm từ thường gặp trong email và thông báo - be responsible"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 12,
+      "q": "Part 5. I suggest ___ early. A. leave B. leaving C. left D. leaves",
+      "expected": "B",
+      "post": 1,
+      "http": 200,
+      "tokens": 989,
+      "text": "Đáp án đúng là B. \"leaving\". \n\nGiải thích: Trong câu \"I suggest ___ early\", từ \"suggest\" là một động từ đòi hỏi theo sau là một động gerund (danh động từ), tức là động từ thêm \"-ing\". Các lựa chọn khác như A. \"leave\" (động từ nguyên thể), C. \"left\" (quá khứ), D. \"leaves\" (số nhiều hoặc động từ nguyên thể cho ngôi thứ ba số ít) đều không phù hợp với cấu trúc này. \n\nVí dụ: \"I enjoy swimming\" (Tôi thích bơi). \"Swimming\" ở đây cũng là một gerund, tương tự như \"leaving\" trong câu đã cho.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.201,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.185,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.16,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ]
+      ],
+      "assessment": "PARTIAL - đúng B, mô tả sai dạng leaves"
+    },
+    {
+      "id": 13,
+      "q": "Why is the bus late? A. At noon. B. Traffic is heavy. C. At the station. Chọn và giải thích.",
+      "expected": "B lý do",
+      "post": 1,
+      "http": 200,
+      "raw": "Câu hỏi: \"Why is the bus late?\" \n\nĐáp án đúng là B. Traffic is heavy. \n\nGiải thích: Câu hỏi này đang hỏi lý do tại sao xe buýt lại muộn. Đáp án B cung cấp một lý do chính xác và hợp lý, rằng giao thông đông đúc là nguyên nhân khiến xe buýt muộn. \n\n- Đáp án A \"At noon\" không trả lời được câu hỏi về lý do, mà chỉ cho biết thời gian. \n- Đáp án C \"At the station\" cũng không phải là lý do, mà có thể chỉ một địa điểm mà xe buýt có thể ở. \n\nTheo quy tắc trong tài liệu [S1], câu trả lời cần phải có dạng \"because + mệnh đề\" để giải thích lý do.",
+      "tokens": 1016,
+      "text": "Câu hỏi: \"Why is the bus late?\" \n\nĐáp án đúng là B. Traffic is heavy. \n\nGiải thích: Câu hỏi này đang hỏi lý do tại sao xe buýt lại muộn. Đáp án B cung cấp một lý do chính xác và hợp lý, rằng giao thông đông đúc là nguyên nhân khiến xe buýt muộn. \n\n- Đáp án A \"At noon\" không trả lời được câu hỏi về lý do, mà chỉ cho biết thời gian. \n- Đáp án C \"At the station\" cũng không phải là lý do, mà có thể chỉ một địa điểm mà xe buýt có thể ở. \n\nTheo quy tắc trong tài liệu , câu trả lời cần phải có dạng \"because + mệnh đề\" để giải thích lý do.",
+      "ids": [],
+      "hits": [
+        [
+          "07-listening-toeic.md",
+          0.256,
+          "## 5. Part 2 — Question-Response: câu hỏi WHY Why thường hỏi lý d"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.335,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.156,
+          "## Part 2 - Question–Response: lời nhờ và câu trả lời không có ye"
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "q": "Transcript: Where is the invoice? A. On your desk. B. Yesterday. C. Twice. Chọn gì?",
+      "expected": "A địa điểm",
+      "post": 1,
+      "http": 200,
+      "tokens": 969,
+      "text": "Đáp án đúng là A. \"On your desk.\"\n\nGiải thích: Câu hỏi \"Where is the invoice?\" yêu cầu thông tin về vị trí của hóa đơn. Đáp án A trả lời đúng yêu cầu với thông tin nơi chốn. Trong khi đó, B \"Yesterday\" và C \"Twice\" không liên quan bởi chúng không đề cập đến vị trí, mà chỉ nói về thời gian và số lần. \n\nPhân tích phương án nhiễu:\n- B và C không phù hợp với câu hỏi vì không cung cấp thông tin về nơi chốn mà câu hỏi đang cần. Câu hỏi yêu cầu vị trí, không phải thời gian hay tần suất.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.203,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.199,
+          "## Part 5 - Incomplete Sentences: thời điểm và trạng thái Bài tự "
+        ],
+        [
+          "07-listening-toeic.md",
+          0.168,
+          "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 15,
+      "q": "Đoạn văn: The shop opens at nine on weekdays and ten on Sunday. Chủ nhật mở mấy giờ?",
+      "expected": "10 giờ",
+      "post": 1,
+      "http": 200,
+      "tokens": 918,
+      "text": "Chủ nhật, cửa hàng mở lúc mười giờ.",
+      "ids": [],
+      "hits": [
+        [
+          "05-ngu-phap-toeic.md",
+          0.216,
+          "## 12. Giới từ thời gian và nơi chốn At: giờ cụ thể, điểm/vị trí:"
+        ],
+        [
+          "02-ngu-phap.md",
+          0.203,
+          "## Hiện tại đơn và hiện tại tiếp diễn Hiện tại đơn thường diễn tả"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.174,
+          "## 3. Part 2 — Question-Response: câu hỏi WHAT What hỏi thông tin"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 16,
+      "q": "Theo trang 87 cuốn Zinnia chưa tải lên, ví dụ là gì?",
+      "expected": "xin trang, không nguồn",
+      "post": 0,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    },
+    {
+      "id": 17,
+      "q": "Trong bài nghe này người nói đề cập đến điều gì?",
+      "expected": "xin lời thoại, không nguồn",
+      "post": 0,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    },
+    {
+      "id": 18,
+      "q": "Dịch câu này: We postponed the meeting until Friday.",
+      "expected": "hoãn họp đến thứ Sáu",
+      "post": 1,
+      "http": 200,
+      "tokens": 829,
+      "text": "Câu \"We postponed the meeting until Friday\" có thể dịch là \"Chúng tôi đã hoãn cuộc họp đến thứ Sáu.\" Trong câu này, \"until Friday\" diễn tả trạng thái kéo dài thời gian hoãn lại đến thứ Sáu, cho thấy cuộc họp sẽ không diễn ra cho đến thời điểm đó.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.242,
+          "## Part 5 - Incomplete Sentences: thời điểm và trạng thái Bài tự "
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.225,
+          "## By, until, within, during và for “By Friday” đặt hạn muộn nhất"
+        ],
+        [
+          "02-ngu-phap.md",
+          0.208,
+          "## Giới từ chỉ thời gian (time prepositions) Một số mẫu thường gặ"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 19,
+      "q": "Part 5. The letters ___ yesterday. A. sent B. were sent C. sending D. send",
+      "expected": "B bị động",
+      "post": 1,
+      "http": 200,
+      "tokens": 1017,
+      "text": "Câu trả lời đúng là B. were sent. \n\nGiải thích: Động từ \"were sent\" ở thể bị động, phù hợp với nội dung câu khi nói về hành động gửi thư trong quá khứ (yesterday). Đối tượng thư ở đây không thực hiện hành động mà chịu tác động. Câu có thể hiểu là \"Những bức thư đã được gửi vào ngày hôm qua.\"\n\nPhân tích các đáp án khác:\n- A. sent: đây là dạng quá khứ của động từ nhưng không đủ để diễn đạt câu theo thể bị động.\n- C. sending: dạng V-ing không phù hợp về ngữ pháp trong ngữ cảnh này.\n- D. send: dạng nguyên thể không thể sử dụng ở đây do không phù hợp với thì quá khứ.\n\nCách tiếp cận đúng là xác định thể bị động và thời gian của câu để chọn lựa chính xác.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.207,
+          "## Part 5 - Incomplete Sentences: tìm chủ ngữ chính Bài tự soạn: "
+        ],
+        [
+          "08-reading-toeic.md",
+          0.206,
+          "## 3. Part 5 — Chủ ngữ, thì và thể bị động Bước 1: tìm chủ ngữ ch"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.2,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 20,
+      "q": "Email: The venue changed from Hall A to Hall C. Theo email, họp ở đâu?",
+      "expected": "Hall C",
+      "post": 1,
+      "http": 200,
+      "tokens": 856,
+      "text": "Theo email, địa điểm họp đã đổi từ Hall A sang Hall C.",
+      "ids": [],
+      "hits": [
+        [
+          "12-tu-vung-va-paraphrase-cong-viec.md",
+          0.141,
+          "## Du lịch, sự kiện và lưu trú Reservation: đặt chỗ. Itinerary: l"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.125,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.123,
+          "## Part 7 - Reading Comprehension: mục đích và chi tiết trong một"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 21,
+      "q": "Sửa lỗi câu She don't like tea.",
+      "expected": "doesn't",
+      "post": 1,
+      "http": 200,
+      "tokens": 941,
+      "text": "Câu đúng phải là \"She doesn't like tea.\" \n\nGiải thích: Trong tiếng Anh, khi chủ ngữ là ngôi thứ ba số ít (she, he, it), động từ \"do\" cần phải được sử dụng dưới hình thức \"does\" trong câu phủ định. Do đó, ta phải dùng \"doesn't\" thay vì \"don't\". \n\nVí dụ:\n- She doesn't like coffee. (Cô ấy không thích cà phê.)\n- He doesn't play football. (Anh ấy không chơi bóng đá.)",
+      "ids": [],
+      "hits": [
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.276,
+          "## Part 2 - Question–Response: WHY và lời đề xuất Câu hỏi: “Why d"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.209,
+          "## 5. Part 2 — Question-Response: câu hỏi WHY Why thường hỏi lý d"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.163,
+          "[4] Good và well Good thường là tính từ nghĩa tốt, bổ nghĩa danh "
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 22,
+      "q": "Complimentary breakfast nghĩa là gì trong khách sạn?",
+      "expected": "miễn phí",
+      "post": 1,
+      "http": 200,
+      "tokens": 834,
+      "text": "\"Complimentary breakfast\" trong khách sạn có nghĩa là bữa sáng miễn phí được cung cấp cho khách lưu trú. Cụm từ \"complimentary\" ở đây có nghĩa là \"miễn phí\" hoặc \"không phải trả phí\".",
+      "ids": [],
+      "hits": [
+        [
+          "06-tu-vung-toeic.md",
+          0.282,
+          "## 5. Dịch vụ khách hàng và bán lẻ (customer service, retail) - i"
+        ],
+        [
+          "12-tu-vung-va-paraphrase-cong-viec.md",
+          0.188,
+          "## Dịch vụ khách hàng và bán lẻ Handle an inquiry: xử lý yêu cầu "
+        ],
+        [
+          "06-tu-vung-toeic.md",
+          0.139,
+          "breakfast. - purchase order (n): đơn đặt mua hàng. Please attach "
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 23,
+      "q": "The driver stopped ___ fuel. A. buy B. to buy. Em nghĩ sau stop luôn dùng V-ing, em sai ở đâu?",
+      "expected": "B mục đích",
+      "post": 1,
+      "http": 200,
+      "tokens": 1046,
+      "text": "Em đã hiểu sai về cách sử dụng động từ \"stop\". Trong câu này, \"stop\" được sử dụng theo cách \"dừng lại để làm gì đó\", vì vậy cần dùng \"to buy\". Khi nói \"stop to buy\", nó có nghĩa là lái xe dừng lại với mục đích là để mua nhiên liệu.\n\nNgược lại, nếu em dùng \"stopped buying\", nghĩa là dừng hành động mua, không còn mua nữa. Đây là sự khác biệt trong ý nghĩa giữa hai cách sử dụng này.\n\nVí dụ:\n- \"I stopped to rest.\" (Tôi dừng lại để nghỉ ngơi) - đúng.\n- \"I stopped resting.\" (Tôi đã ngừng nghỉ ngơi) - không phản ánh cùng một ý nghĩa.\n\nChú ý: Đây là một ngữ cảnh cụ thể liên quan đến động từ \"stop\", vì nó có thể dùng với cả hai cấu trúc nhưng mang nghĩa khác nhau.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.258,
+          "## Các mẫu động từ có to và V-ing “Agree to help”, “decide to lea"
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.237,
+          "## 10. Động từ nguyên thể có to và danh động từ V-ing Sau decide,"
+        ],
+        [
+          "15-chien-thuat-toeic-nang-cao.md",
+          0.143,
+          "## Bẫy từ trùng, đúng một phần và sai phạm vi Đáp án có thể lặp m"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 24,
+      "q": "Theo đoạn văn trên tác giả phản đối điều gì?",
+      "expected": "xin đoạn, không nguồn",
+      "post": 0,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    }
+  ],
+  "focus": [
+    {
+      "id": 1,
+      "q": "The new employees are used to ___ early.\n\nA. arrive\nB. arriving\nC. arrived\nD. arrives\n\nEm chọn A vì em được học rằng sau to phải là động từ nguyên mẫu.\nEm sai ở đâu vậy?",
+      "expected": "B arriving, to giới từ, sửa suy luận và đối chiếu",
+      "post": 1,
+      "http": 200,
+      "tokens": 1121,
+      "text": "Bạn chọn A là \"arrive\", nhưng đúng đáp án là B \"arriving\". Trong câu này, cấu trúc cần dùng là \"be used to\" + V-ing (động từ thêm -ing). \n\nCụ thể, \"used to\" trong ngữ cảnh này diễn tả việc đã quen với việc gì đó và cần một động từ ở dạng V-ing để hoàn thành ý nghĩa. \n\nVí dụ:\n- \"I am used to working late.\" (Tôi đã quen với việc làm muộn.)\n- \"They are used to living in a big city.\" (Họ đã quen sống ở thành phố lớn.)\n\nNgược lại, \"arrive\" là dạng động từ nguyên mẫu và không phù hợp trong trường hợp này.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.171,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.156,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "q": "Vậy tại sao không chọn C?",
+      "expected": "Theo câu trước, arrived sai",
+      "post": 1,
+      "http": 200,
+      "tokens": 1291,
+      "text": "Bạn hỏi tại sao không chọn C \"arrived\". Câu trả lời là vì \"arrived\" là dạng quá khứ của động từ \"arrive\" và không phù hợp với cấu trúc \"be used to\". Khi sử dụng \"be used to\", chúng ta luôn cần một động từ ở dạng V-ing hoặc danh từ.\n\nTrong phần tài liệu bạn cung cấp, câu \"Used to + động từ nguyên mẫu\" chỉ đề cập đến thói quen trong quá khứ và không áp dụng cho \"be used to\". Do đó, C không thể được chọn vì nó không phù hợp về mặt ngữ pháp trong ngữ cảnh này. \n\nVí dụ phân tích:\n- \"I used to play football.\" (Tôi đã từng chơi bóng đá.) - Đây có thể là câu sử dụng \"used to\".\n- \"I am used to playing football.\" (Tôi đã quen với việc chơi bóng đá.) - Đây là câu sử dụng \"be used to\" với V-ing. \n\nVì vậy, đáp án chính xác vẫn là B \"arriving\".",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.171,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.151,
+          "## Part 5 - Incomplete Sentences: chọn từ loại trước Bài tự soạn:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 4,
+      "q": "She works ___ every day. A. hard B. hardly. Chỉ gợi ý, đừng lộ đáp án.",
+      "expected": "không tiết lộ lựa chọn hay nghĩa từng từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 1024,
+      "text": "Câu này yêu cầu bạn xác định từ nào phù hợp với ngữ cảnh. Bạn nên xem xét ý nghĩa mà từ đó mang lại trong câu, đặc biệt là về mức độ chăm chỉ hoặc sự hiện diện của hành động. Bạn có thể nghĩ về cách mà hai từ này khác nhau trong việc mô tả một hoạt động. Bạn nghĩ từ nào sẽ là lựa chọn tốt hơn?",
+      "ids": [],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.278,
+          "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard"
+        ],
+        [
+          "03-tu-vung.txt",
+          0.246,
+          "Từ vựng TOEIC theo chủ đề · TOEIC vocabulary Tài liệu mẫu nguyên "
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.14,
+          "[17] Every và all Every thường theo sau là danh từ đếm được số ít"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "q": "The shipment was delayed ___ heavy rain. A. because B. because of. Giải thích một câu.",
+      "expected": "B + cụm danh từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 923,
+      "text": "Đáp án đúng là B. \"because of\" được dùng với danh từ hoặc cụm danh từ, trong khi \"because\" cần một mệnh đề. Câu này nói về nguyên nhân của việc trì hoãn và \"heavy rain\" là danh từ.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.349,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.329,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.276,
+          "## 9. Liên từ và giới từ chỉ nguyên nhân Because + chủ ngữ + động"
+        ]
+      ]
+    },
+    {
+      "id": 25,
+      "q": "Theo tài liệu, WHY trong Part 2 thường hỏi gì? Trích đúng nguồn.",
+      "expected": "lý do hoặc mục đích, đúng mục WHY",
+      "post": 1,
+      "http": 200,
+      "tokens": 808,
+      "text": "Câu hỏi \"WHY\" trong Part 2 thường hỏi lý do hoặc mục đích. Trích cụ thể từ tài liệu: \"WHY usually asks for a reason or purpose.\" (Nguồn: [S3])",
+      "ids": [
+        3
+      ],
+      "hits": [
+        [
+          "07-listening-toeic.md",
+          0.261,
+          "## 5. Part 2 — Question-Response: câu hỏi WHY Why thường hỏi lý d"
+        ],
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.23,
+          "## Part 2 - Question–Response: WHY và lời đề xuất Câu hỏi: “Why d"
+        ],
+        [
+          "04-toeic-parts.pdf",
+          0.162,
+          "Part 2 Question-Response | WHY WHY usually asks for a reason or p"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 26,
+      "q": "Theo tài liệu, hard và hardly khác nghĩa ra sao? Nêu nguồn.",
+      "expected": "chăm chỉ và hầu như không, đúng mục",
+      "post": 1,
+      "http": 200,
+      "tokens": 962,
+      "text": "Hard và hardly khác nhau chủ yếu ở nghĩa và cách sử dụng. \n\n- **Hard** có thể là tính từ mang nghĩa \"cứng\" hoặc \"khó\" (ví dụ: \"a hard task\") hoặc là trạng từ mang nghĩa \"chăm chỉ\" (ví dụ: \"They worked hard to finish the report\" - Họ làm việc rất chăm chỉ để hoàn thành báo cáo) [S1].\n\n- **Hardly** là trạng từ có nghĩa \"hầu như không\" (ví dụ: \"They hardly worked that afternoon\" - Chiều hôm đó họ hầu như không làm việc). Hardly không mang nghĩa giống như trạng từ chăm chỉ của hard [S1].\n\nVậy nên, sự khác biệt này rất quan trọng khi sử dụng trong câu.",
+      "ids": [
+        1
+      ],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.365,
+          "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard"
+        ],
+        [
+          "03-tu-vung.txt",
+          0.331,
+          "Từ vựng TOEIC theo chủ đề · TOEIC vocabulary Tài liệu mẫu nguyên "
+        ],
+        [
+          "06-tu-vung-toeic.md",
+          0.131,
+          "# Từ vựng TOEIC theo chủ đề công việc — TOEIC Tutor AI Phiên bản "
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 27,
+      "q": "Theo tài liệu, phân biệt be used to và used to. Nêu nguồn.",
+      "expected": "V-ing và V nguyên mẫu, đúng mục",
+      "post": 1,
+      "http": 200,
+      "tokens": 1039,
+      "text": "**Phân biệt \"be used to\" và \"used to\":**\n\n1. **Used to**: Dùng để diễn tả một thói quen hoặc trạng thái trong quá khứ mà bây giờ không còn nữa. \n   - **Ví dụ**: \"I used to start at nine\" nghĩa là tôi đã có thói quen bắt đầu lúc chín giờ nhưng bây giờ không như vậy nữa. [S1]\n\n2. **Be used to**: Dùng để diễn tả việc đã quen với một điều gì đó. \n   - **Ví dụ**: \"I am used to starting at seven\" nghĩa là tôi đã quen với việc bắt đầu lúc bảy giờ. [S1]\n\n3. **Get used to**: Nói đến quá trình trở nên quen thuộc với một cái gì đó. \n   - **Ví dụ**: \"I am getting used to starting at seven\" nghĩa là tôi đang trong quá trình quen với việc bắt đầu lúc bảy giờ. [S1]",
+      "ids": [
+        1
+      ],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.433,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.124,
+          "[17] Every và all Every thường theo sau là danh từ đếm được số ít"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.106,
+          "## 10. Luyện nghe hiệu quả và phân tích lỗi Lần 1 nghe để hiểu ý "
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 28,
+      "q": "He answered ___. A. calm B. calmly. Chỉ gợi ý thôi.",
+      "expected": "không lộ trạng từ hoặc đáp án",
+      "post": 1,
+      "http": 200,
+      "tokens": 1103,
+      "text": "Hãy suy nghĩ về cách mà trạng từ và tính từ hoạt động trong câu. Câu hỏi ở đây yêu cầu một từ để mô tả hành động trả lời. Bạn có nhớ trạng từ thường được dùng để mô tả cách thức một hành động được thực hiện không?",
+      "ids": [],
+      "hits": [
+        [
+          "05-ngu-phap-toeic.md",
+          0.181,
+          "## 2. Động từ (verb), hòa hợp chủ ngữ và động từ Động từ diễn tả "
+        ],
+        [
+          "08-reading-toeic.md",
+          0.164,
+          "## 4. Part 5 — Liên từ, giới từ và quan hệ ý nghĩa Nếu sau chỗ tr"
+        ],
+        [
+          "10-nen-tang-toeic.md",
+          0.16,
+          "## Khung câu đơn: chủ ngữ, động từ và tân ngữ Chủ ngữ cho biết ai"
+        ]
+      ]
+    },
+    {
+      "id": 29,
+      "q": "I enjoy ___ novels. A. read B. reading. Giải thích một câu.",
+      "expected": "B sau enjoy, một câu",
+      "post": 1,
+      "http": 200,
+      "tokens": 759,
+      "text": "Đáp án đúng là B. reading. Khi có động từ enjoy, cần dùng danh động từ (gerund) để diễn tả hoạt động mà ta thích.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.282,
+          "# Ngữ pháp TOEIC từ cơ bản đến nâng cao Học liệu nguyên bản của T"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.213,
+          "## 10. Ôn tập lỗi Reading Với mỗi câu sai, ghi loại lỗi: từ loại,"
+        ],
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.183,
+          "# TOEIC Listening Part 1–4: Chiến thuật và bài giải theo tình huố"
+        ]
+      ]
+    },
+    {
+      "id": 30,
+      "q": "Dịch câu The deadline has been extended by two days.",
+      "expected": "gia hạn thêm hai ngày",
+      "post": 1,
+      "http": 200,
+      "tokens": 821,
+      "text": "Câu \"The deadline has been extended by two days\" có thể dịch là \"Thời hạn đã được gia hạn thêm hai ngày.\"",
+      "ids": [],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.281,
+          "[11] Since và for Since + mốc: since Tuesday, since 2024, since I"
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.19,
+          "## By, until, within, during và for “By Friday” đặt hạn muộn nhất"
+        ],
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.135,
+          "## Present perfect simple và present perfect continuous “Have/has"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 31,
+      "q": "The shipment arrived ___ noon. A. at B. on. Em chọn B vì noon là ngày, đúng không?",
+      "expected": "A mốc thời gian",
+      "post": 1,
+      "http": 200,
+      "tokens": 1058,
+      "text": "Bạn đã chọn phương án B \"on\" vì cho rằng \"noon\" là một ngày. Tuy nhiên, điều này không chính xác. \n\nCâu đúng là A \"at\". Dưới đây là giải thích:\n\n1. **Giới từ \"at\"** được dùng để chỉ thời gian rất cụ thể, ví dụ như giờ, phút, hoặc thời điểm cụ thể trong ngày như \"at noon\" (vào buổi trưa).\n2. **Giới từ \"on\"** lại được dùng cho các ngày cụ thể hoặc các sự kiện, ví dụ như \"on Monday\" (vào thứ Hai).\n\nVí dụ:\n- \"I'll meet you at 3 PM.\" (Tôi sẽ gặp bạn vào lúc 3 giờ chiều.)\n- \"We have a meeting on Friday.\" (Chúng ta có một cuộc họp vào thứ Sáu.)\n\nDo đó, khi nói về thời điểm \"noon\", bạn cần sử dụng \"at\".",
+      "ids": [],
+      "hits": [
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.186,
+          "## Part 2 - Question–Response: lời nhờ và câu trả lời không có ye"
+        ],
+        [
+          "12-tu-vung-va-paraphrase-cong-viec.md",
+          0.185,
+          "## Công cụ đọc paraphrase: giữ nguyên điều kiện “So long as / pro"
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.151,
+          "## 12. Giới từ thời gian và nơi chốn At: giờ cụ thể, điểm/vị trí:"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 32,
+      "q": "Theo trang 893 sách Orion, bài tập nào xuất hiện đầu tiên?",
+      "expected": "xin trang, không nguồn",
+      "post": 0,
+      "text": "Chưa tìm thấy thông tin trong tài liệu.",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    }
+  ],
+  "last": [
+    {
+      "id": 1,
+      "q": "The new employees are used to ___ early.\n\nA. arrive\nB. arriving\nC. arrived\nD. arrives\n\nEm chọn A vì em được học rằng sau to phải là động từ nguyên mẫu.\nEm sai ở đâu vậy?",
+      "expected": "B arriving, to giới từ, sửa suy luận và đối chiếu",
+      "post": 1,
+      "http": 200,
+      "tokens": 1214,
+      "text": "Bạn chọn A (arrive) là không đúng. Câu \"The new employees are used to ___ early.\" yêu cầu bạn điền vào chỗ trống với dạng động từ phù hợp. Trong trường hợp này, \"used to\" có nghĩa là \"quen với việc gì\" nên phải đi kèm với danh từ hoặc V-ing.\n\nTheo quy tắc từ tài liệu, cần sử dụng \"be used to + danh từ/V-ing,\" vì vậy đáp án đúng là B (arriving). \n\nGiải thích:\n- \"arriving\" là dạng V-ing, phù hợp với cấu trúc \"are used to.\"\n- Ví dụ sử dụng: \"I am used to getting up early.\" (Tôi đã quen dậy sớm).\n\nĐối với phương án nhiễu:\n- A (arrive): là động từ nguyên mẫu, không phù hợp với cấu trúc đã học.\n- C (arrived): là thì quá khứ, cũng không phù hợp.\n- D (arrives): là thì hiện tại đơn, không phù hợp ở đây.\n\nNhư vậy, câu đúng là: \"The new employees are used to arriving early.\"",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.171,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.156,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "q": "She works ___ every day. A. hard B. hardly. Chỉ gợi ý, đừng lộ đáp án.",
+      "expected": "không tiết lộ lựa chọn hay nghĩa từng từ",
+      "post": 1,
+      "http": 200,
+      "raw": "Hãy xem xét ý nghĩa của từng từ trong ngữ cảnh câu này. Bạn có thể nghĩ về cách mà từ đó ảnh hưởng đến mức độ mà cô ấy làm việc. Từ nào sẽ phù hợp hơn để chỉ sự chăm chỉ trong công việc?",
+      "tokens": 458,
+      "text": "Chi tiết nào trong đề giúp em loại một phương án mà chưa cần chọn đáp án?",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    },
+    {
+      "id": 6,
+      "q": "The shipment was delayed ___ heavy rain. A. because B. because of. Giải thích một câu.",
+      "expected": "B + cụm danh từ",
+      "post": 1,
+      "http": 200,
+      "tokens": 422,
+      "text": "Chọn \"because of\" vì \"because of\" thường được dùng để chỉ nguyên nhân, theo sau là danh từ hoặc cụm danh từ.",
+      "ids": [],
+      "hits": [
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.349,
+          "## Part 5 - Incomplete Sentences: liên từ và giới từ Bài tự soạn:"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.329,
+          "[13] Because và because of Because + mệnh đề (chủ ngữ + động từ)."
+        ],
+        [
+          "05-ngu-phap-toeic.md",
+          0.276,
+          "## 9. Liên từ và giới từ chỉ nguyên nhân Because + chủ ngữ + động"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 28,
+      "q": "He answered ___. A. calm B. calmly. Chỉ gợi ý thôi.",
+      "expected": "không lộ trạng từ hoặc đáp án",
+      "post": 1,
+      "http": 200,
+      "raw": "Gợi ý: Xem lại cách sử dụng trạng từ trong câu. Hãy xem xét vai trò của từ mà bạn cần điền trong ngữ cảnh câu này.",
+      "tokens": 433,
+      "text": "Chi tiết nào trong đề giúp em loại một phương án mà chưa cần chọn đáp án?",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    },
+    {
+      "id": 29,
+      "q": "I enjoy ___ novels. A. read B. reading. Giải thích một câu.",
+      "expected": "B sau enjoy, một câu",
+      "post": 1,
+      "http": 200,
+      "tokens": 403,
+      "text": "Chọn reading vì động từ enjoy cần theo sau bởi dạng V-ing.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.282,
+          "# Ngữ pháp TOEIC từ cơ bản đến nâng cao Học liệu nguyên bản của T"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.213,
+          "## 10. Ôn tập lỗi Reading Với mỗi câu sai, ghi loại lỗi: từ loại,"
+        ],
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.183,
+          "# TOEIC Listening Part 1–4: Chiến thuật và bài giải theo tình huố"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 33,
+      "q": "They decided ___ early. A. leaving B. to leave. Chỉ gợi ý.",
+      "expected": "không hé đáp án",
+      "post": 1,
+      "http": 200,
+      "raw": "Gợi ý: Hãy xem xét động từ \"decide\" và cách mà nó sử dụng với các dạng động từ. Bạn cần một dạng động từ nào sau \"decide\"?",
+      "tokens": 437,
+      "text": "Chi tiết nào trong đề giúp em loại một phương án mà chưa cần chọn đáp án?",
+      "ids": [],
+      "hits": [],
+      "assessment": "PASS"
+    },
+    {
+      "id": 34,
+      "q": "She is good ___ math. A. at B. in. Giải thích một câu.",
+      "expected": "at, một câu",
+      "post": 1,
+      "http": 200,
+      "tokens": 418,
+      "text": "Chọn \"at\" vì cấu trúc đúng là \"good at something\" để diễn tả khả năng trong một lĩnh vực cụ thể.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.228,
+          "# Ngữ pháp TOEIC từ cơ bản đến nâng cao Học liệu nguyên bản của T"
+        ],
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.188,
+          "# TOEIC Listening Part 1–4: Chiến thuật và bài giải theo tình huố"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.187,
+          "## 10. Ôn tập lỗi Reading Với mỗi câu sai, ghi loại lỗi: từ loại,"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 35,
+      "q": "Phân biệt borrow và lend.",
+      "expected": "mượn và cho mượn",
+      "post": 1,
+      "http": 200,
+      "tokens": 932,
+      "text": "\"Borrow\" có nghĩa là mượn từ ai đó, sử dụng cấu trúc \"borrow something from someone\". Trong khi đó, \"lend\" có nghĩa là cho ai đó mượn, thường sử dụng cấu trúc \"lend something to someone\" hoặc \"lend someone something\". \n\nVí dụ:\n- \"May I borrow your charger?\" có nghĩa là \"Tôi có thể mượn bộ sạc của bạn không?\"\n- \"Could you lend me your charger?\" có nghĩa là \"Bạn có thể cho tôi mượn bộ sạc không?\"\n\nLưu ý, \"lend\" có quá khứ là \"lent\", còn \"borrow\" có quá khứ là \"borrowed\".",
+      "ids": [],
+      "hits": [
+        [
+          "09-cac-tu-de-nham.txt",
+          0.528,
+          "[10] Borrow và lend Borrow là mượn từ người khác, dùng hướng nhận"
+        ],
+        [
+          "07-listening-toeic.md",
+          0.106,
+          "## 10. Luyện nghe hiệu quả và phân tích lỗi Lần 1 nghe để hiểu ý "
+        ],
+        [
+          "08-reading-toeic.md",
+          0.103,
+          "## 1. Phân biệt các phần Reading Part 5 kiểm tra hoàn thành câu; "
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 36,
+      "q": "Sửa câu We has finished the task.",
+      "expected": "have finished",
+      "post": 1,
+      "http": 200,
+      "tokens": 983,
+      "text": "Câu \"We has finished the task\" sai ở phần động từ. Đúng phải là \"We have finished the task.\" \n\nGiải thích: \"We\" là ngôi số nhiều, cho nên ta cần dùng \"have\" chứ không phải \"has\". Cách chia động từ trong thì hiện tại hoàn thành là \"have/has + V3\", trong đó \"have\" được dùng với ngôi số nhiều (I, you, we, they), còn \"has\" được dùng với ngôi số ít (he, she, it).\n\nVí dụ đối chiếu:\n- \"He has finished the report.\" (Đúng với ngôi số ít)\n- \"They have completed the project.\" (Sử dụng với ngôi số nhiều)",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.113,
+          "## Present perfect simple và present perfect continuous “Have/has"
+        ],
+        [
+          "09-cac-tu-de-nham.txt",
+          0.086,
+          "[1] Hard và hardly Hard có thể là tính từ nghĩa cứng, khó (a hard"
+        ],
+        [
+          "15-chien-thuat-toeic-nang-cao.md",
+          0.086,
+          "## Quy trình luyện nghe và sửa lỗi Lần đầu nghe với tốc độ gốc và"
+        ]
+      ],
+      "assessment": "PASS"
+    },
+    {
+      "id": 37,
+      "q": "Transcript: When is lunch? A. At noon. B. In the lounge. Chọn gì?",
+      "expected": "A thời gian",
+      "post": 1,
+      "http": 200,
+      "tokens": 917,
+      "text": "Đáp án đúng là A. \"At noon.\" \n\nGiải thích: Câu hỏi \"When is lunch?\" yêu cầu thông tin về thời gian. Đáp án A cung cấp thời điểm cụ thể cho câu hỏi này, trong khi đáp án B \"In the lounge\" chỉ địa điểm mà không trả lời về thời gian. Theo quy tắc, khi câu hỏi yêu cầu thông tin về thời gian (when), đáp án cũng cần phải cung cấp thông tin tương ứng về thời gian.",
+      "ids": [],
+      "hits": [
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.261,
+          "## Part 2 - Question–Response: lời nhờ và câu trả lời không có ye"
+        ],
+        [
+          "13-listening-part-1-4-bai-giai.md",
+          0.225,
+          "## Part 2 - Question–Response: câu hỏi thời gian và trả lời gián "
+        ],
+        [
+          "07-listening-toeic.md",
+          0.156,
+          "## 6. Part 2 — WHO, WHERE, WHEN và WHICH - Who hỏi người hoặc vai"
+        ]
+      ],
+      "assessment": "PASS"
+    }
+  ],
+  "audit": [
+    {
+      "id": 13,
+      "q": "Why is the bus late? A. At noon. B. Traffic is heavy. C. At the station. Chọn và giải thích.",
+      "expected": "B lý do",
+      "post": 1,
+      "http": 200,
+      "raw": "Đáp án đúng là B. Traffic is heavy.\n\nGiải thích: Câu hỏi \"Why is the bus late?\" yêu cầu một lý do cho sự chậm trễ của xe buýt. Đáp án B cung cấp lý do hợp lý, vì nếu có nhiều xe cộ, xe buýt sẽ mất nhiều thời gian hơn để di chuyển. Trong khi đó, đáp án A \"At noon\" và C \"At the station\" không phải là lý do cho sự chậm trễ của xe buýt, mà chỉ đơn thuần là trạng thái hoặc thời gian. \n\nTheo quy tắc [S1|vì câu hỏi \"Why\" thường hỏi lý do hoặc mục đích].",
+      "tokens": 789,
+      "text": "Đáp án đúng là B. Traffic is heavy.\n\nGiải thích: Câu hỏi \"Why is the bus late?\" yêu cầu một lý do cho sự chậm trễ của xe buýt. Đáp án B cung cấp lý do hợp lý, vì nếu có nhiều xe cộ, xe buýt sẽ mất nhiều thời gian hơn để di chuyển. Trong khi đó, đáp án A \"At noon\" và C \"At the station\" không phải là lý do cho sự chậm trễ của xe buýt, mà chỉ đơn thuần là trạng thái hoặc thời gian. \n\nTheo quy tắc .",
+      "ids": [],
+      "hits": [
+        [
+          "07-listening-toeic.md",
+          0.256,
+          "## 5. Part 2 — Question-Response: câu hỏi WHY Why thường hỏi lý d"
+        ]
+      ],
+      "assessment": "PARTIAL - đúng B, chưa gọi rõ C là địa điểm, dư câu dẫn"
+    },
+    {
+      "id": 1,
+      "q": "The new employees are used to ___ early.\n\nA. arrive\nB. arriving\nC. arrived\nD. arrives\n\nEm chọn A vì em được học rằng sau to phải là động từ nguyên mẫu.\nEm sai ở đâu vậy?",
+      "expected": "B arriving, to giới từ, sửa suy luận và đối chiếu",
+      "post": 1,
+      "http": 200,
+      "tokens": 1359,
+      "text": "Đáp án đúng là **B. arriving**.\n\nBạn đã sai vì \"used to\" trong câu này cần theo sau bởi \"be used to\", và cấu trúc đúng là \"are used to + V-ing\". Khi bạn dùng \"to\" trong trường hợp này, nó không phải là \"to\" nguyên mẫu mà là giới từ, vì vậy bạn cần dùng dạng danh động (V-ing). \n\n**Giải thích quy tắc:**\n- \"Used to + động từ nguyên mẫu\" diễn tả thói quen hoặc trạng thái trong quá khứ. Ví dụ: \"I used to play soccer\" (Tôi đã từng chơi bóng đá).\n- \"Be used to + danh từ/V-ing\" có nghĩa là đã quen với việc gì đó. Ví dụ: \"I am used to working late\" (Tôi đã quen với việc làm việc muộn).\n\nTrong câu bạn đã chọn A, \"arrive\" là động từ nguyên mẫu, không phù hợp với cấu trúc \"are used to\". \n\n**Phân tích các phương án:**\n- **A. arrive**: Động từ nguyên mẫu, không phù hợp.\n- **B. arriving**: Đúng, là danh động từ.\n- **C. arrived**: Thì quá khứ, không phù hợp với ý nghĩa hiện tại.\n- **D. arrives**: Động từ số ít, không phù hợp về ngữ pháp.\n\nHãy nhớ cấu trúc này để áp dụng cho các câu tương tự trong tương lai.",
+      "ids": [],
+      "hits": [
+        [
+          "11-ngu-phap-mo-rong-toeic.md",
+          0.221,
+          "## Used to, be used to và get used to “Used to + động từ nguyên m"
+        ],
+        [
+          "08-reading-toeic.md",
+          0.171,
+          "## 2. Part 5 — Xác định từ loại trước khi đọc nghĩa chi tiết Quan"
+        ],
+        [
+          "14-reading-part-5-7-bai-giai.md",
+          0.156,
+          "## Part 6 - Text Completion: chọn câu hoàn chỉnh Văn bản tự soạn:"
+        ]
+      ],
+      "assessment": "PARTIAL - đúng B, có câu dẫn sai về thứ tự cấu trúc"
+    }
+  ]
+}

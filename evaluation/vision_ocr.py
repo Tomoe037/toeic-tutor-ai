@@ -1,0 +1,38 @@
+"""Evaluation re-export shim pointing to production vision_ocr and hybrid_ocr modules."""
+
+from hybrid_ocr import (  # noqa: F401
+    STATUS_NEEDS_CONFIRMATION,
+    STATUS_PROCESSING_ERROR,
+    STATUS_READY,
+    STATUS_UNREADABLE,
+    SessionVisionCache,
+    apply_vision_to_question,
+    check_numeric_consistency,
+    extract_structured_tokens,
+    make_vision_cache_key,
+    merge_tesseract_and_vision,
+    validate_underlined_spans,
+)
+from vision_ocr import (  # noqa: F401
+    BudgetExceededError,
+    CountedHTTPAdapter,
+    DEFAULT_BUDGET,
+    FATAL_STATUS_CODES,
+    FatalVisionAPIError,
+    PREPROCESS_VERSION,
+    VISION_PROMPT_VERSION,
+    VISION_SYSTEM_PROMPT,
+    VisionClient,
+    build_question_crops,
+    build_synthetic_probe_image,
+    check_image_clarity,
+    crop_pdf_regions,
+    encode_image_data_url,
+    estimate_cost_vnd,
+    find_passage_regions,
+    needs_passage_visual,
+    optimize_image_for_vision,
+    segment_passage_paragraphs,
+    trim_whitespace,
+    validate_vision_json,
+)

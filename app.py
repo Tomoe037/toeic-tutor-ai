@@ -2,6 +2,7 @@
 
 import re
 from collections import Counter
+from contextlib import nullcontext
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -9,14 +10,19 @@ from textwrap import shorten
 
 import streamlit as st
 
+from pdf_ocr import OcrError
+from grading import Grade
+from solver import Solution, intent
+from worksheet_ui import AI_UNAVAILABLE, composer, follow_up, practice_request, log_ai_error, render_grades, worksheet_form
 from llm import get_config
-from rag import CITATION, NO_ANSWER, Answer, ask
-from retriever import Retriever, load_directory, read_document
+from rag import CITATION, NO_ANSWER, PAGE_REFERENCE, Answer, answer_from_hits, tutor_hits, task_kind
+from retriever import Chunk, EmptyDocumentError, Retriever, load_directory, read_document
 
 
 APP_DIR = Path(__file__).parent
 SEARCH_MODE = "Tra cứu tài liệu"
 AI_MODE = "Hỏi đáp AI"
+MODE_LABELS = {AI_MODE: "Giải thích bằng AI", SEARCH_MODE: "Tìm trong tài liệu"}
 DOCUMENT_TITLES = {
     "01-tu-loai.md": "Từ loại tiếng Anh",
     "02-ngu-phap.md": "Cấu trúc và ngữ pháp tiếng Anh",
@@ -27,6 +33,17 @@ DOCUMENT_TITLES = {
     "07-listening-toeic.md": "TOEIC Listening · Part 1–4",
     "08-reading-toeic.md": "TOEIC Reading · Part 5–7",
     "09-cac-tu-de-nham.txt": "Các từ và cấu trúc dễ nhầm trong TOEIC",
+    "10-nen-tang-toeic.md": "Nền tảng TOEIC",
+    "11-ngu-phap-mo-rong-toeic.md": "Ngữ pháp TOEIC mở rộng",
+    "12-tu-vung-va-paraphrase-cong-viec.md": "Từ vựng và diễn đạt trong công việc",
+    "13-listening-part-1-4-bai-giai.md": "Bài giải Listening",
+    "14-reading-part-5-7-bai-giai.md": "Bài giải Reading",
+    "15-chien-thuat-toeic-nang-cao.md": "Chiến thuật TOEIC nâng cao",
+    "16-mau-dong-tu.md": "Các mẫu động từ dễ nhầm",
+    "17-giao-tiep.md": "Giao tiếp và lời đáp",
+    "18-thoi-gian.md": "Thời gian và hạn chót",
+    "19-cau-da-nghia.md": "Phân tích câu đa nghĩa",
+    "20-loi-nguoi-hoc.md": "Lỗi tiếng Anh thường gặp",
 }
 SUGGESTIONS = (
     ("Phân biệt hard và hardly như thế nào?", ":material/translate:"),
@@ -65,6 +82,14 @@ class Turn:
     answer: Answer
     error: str = ""
     mode: str = AI_MODE
+    grades: list[Grade] | None = None
+    grading: bool = False
+    solution: Solution | None = None
+
+
+def worksheet_turn(question, result):
+    return Turn(question, Answer("", [], [], False), AI_UNAVAILABLE if result.error else "",
+                grades=result.grades, grading=result.grading, solution=result)
 
 
 def new_conversation():
@@ -86,34 +111,88 @@ def prefill_question(question):
     st.session_state.question = question
 
 
-def document_chunks(uploaded_files):
-    chunks = load_directory(APP_DIR / "data")
-    filenames = {chunk.filename.casefold() for chunk in chunks}
+@dataclass(frozen=True)
+class ParsedUpload:
+    chunks: list[Chunk]
+    error: str = ""
 
-    # Reuse parsed uploads across reruns, keeping only files attached to this session.
-    previous = st.session_state.get("parsed_uploads", {})
+
+def parse_upload(file, limit_mb, on_progress):
+    if file.size > limit_mb * 1024 * 1024:
+        return ParsedUpload([], f"Tệp vượt giới hạn {limit_mb} MB. Hãy chia nhỏ rồi tải lại.")
+    try:
+        return ParsedUpload(read_document(file.name, file.getvalue(), on_progress=on_progress))
+    except OcrError as exc:
+        return ParsedUpload([], str(exc))
+    except EmptyDocumentError:
+        if Path(file.name).suffix.lower() == ".pdf":
+            return ParsedUpload([], "PDF không có lớp văn bản đọc được. Không nhận diện được chữ. Hãy kiểm tra trang trắng, độ nét và chiều xoay của bản scan.")
+        return ParsedUpload([], "Tệp không có nội dung văn bản.")
+    except UnicodeDecodeError:
+        return ParsedUpload([], "Hãy lưu tệp dưới dạng UTF-8 rồi tải lại.")
+    except Exception:
+        return ParsedUpload([], "Tệp có thể bị hỏng hoặc bị khóa. Hãy mở thử trên máy hoặc xuất lại tệp.")
+
+
+def document_index(uploaded_files, limit_mb):
+    state = st.session_state
+    directory = APP_DIR / "data"
+    files = []
+    for path in sorted(directory.iterdir()):
+        if path.is_file() and path.suffix.lower() in {".pdf", ".md", ".txt"}:
+            info = path.stat()
+            files.append((path.name, info.st_size, info.st_mtime_ns))
+    revision = tuple(files)
+    changed = state.get("document_revision") != revision or "default_document_chunks" not in state
+    if changed:
+        defaults = load_directory(directory)
+    else:
+        defaults = state.default_document_chunks
+    filenames = {chunk.filename.casefold() for chunk in defaults}
+
+    previous = state.get("parsed_uploads_ocr", {})
+    indexed_ids = state.get("indexed_upload_ids_ocr", ())
     current = {}
+    indexed = {}
+    statuses = {}
+
     for file in uploaded_files:
-        name = file.name.casefold()
-        if name in filenames:
-            st.warning(f"Tên tệp {file.name} đã có trong kho. Hãy đổi tên rồi tải lại.")
+        status = st.empty()
+        name = re.sub(r"([\\`*_\[\]<>])", r"\\\1", file.name)
+        normalized = file.name.casefold()
+        if normalized in filenames:
+            status.warning(f"Tên tệp {name} đã có trong kho. Hãy đổi tên rồi tải lại.")
             continue
 
-        try:
-            if file.file_id in previous:
-                parsed = previous[file.file_id]
-            else:
-                parsed = read_document(file.name, file.getvalue())
-        except Exception:
-            st.warning(f"Không đọc được tệp {file.name}. Hãy chọn tệp có văn bản hợp lệ.")
-            continue
+        parsed = previous.get(file.file_id)
+        if parsed is None:
+            status.info(f"Đang đọc tệp {name}…")
+            def show_page(number, total, phase):
+                status.progress((number - 1) / total, text=f"{phase} {name} · trang {number}/{total}")
 
+            parsed = parse_upload(file, limit_mb, show_page)
         current[file.file_id] = parsed
-        chunks.extend(parsed)
-        filenames.add(name)
+        if parsed.error:
+            status.warning(f"Không đọc được tệp {name}. {parsed.error}")
+            continue
 
-    st.session_state.parsed_uploads = current
-    return chunks
+        filenames.add(normalized)
+        indexed[file.file_id] = parsed.chunks
+        statuses[file.file_id] = (status, name)
+        if file.file_id not in indexed_ids:
+            status.info(f"Đang cập nhật chỉ mục cho tệp {name}…")
+
+    if changed or "document_retriever" not in state or tuple(indexed) != indexed_ids:
+        chunks = defaults + [chunk for passages in indexed.values() for chunk in passages]
+        state.document_retriever = Retriever(chunks)
+        state.default_document_chunks = defaults
+        state.document_revision = revision
+        state.indexed_upload_ids_ocr = tuple(indexed)
+    state.parsed_uploads_ocr = current
+
+    for file_id, (status, name) in statuses.items():
+        status.success(f"Sẵn sàng tra cứu · {name} ({len(indexed[file_id])} đoạn)")
+    return state.document_retriever
 
 
 def sidebar():
@@ -143,52 +222,47 @@ def sidebar():
                 label = re.sub(r"([\\[\]_*~:])", r"\\\1", title)
                 state = "active" if chat_id == active_id else "item"
                 st.button(label, key=f"history_{state}_{chat_id}", on_click=select_conversation, args=(chat_id,))
-        mode = st.radio("Chế độ", [AI_MODE, SEARCH_MODE], key="mode")
+        mode = st.radio("Chế độ", [AI_MODE, SEARCH_MODE], format_func=MODE_LABELS.__getitem__, key="mode")
         if mode == AI_MODE:
             st.caption("Giải thích bằng tiếng Việt và dẫn nguồn hỗ trợ.")
         else:
             st.caption("Hiển thị tên mục và đoạn gốc để đọc trực tiếp.")
         with st.expander("Thêm tài liệu"):
+            limit_mb = st.get_option("server.maxUploadSize")
+            st.caption(
+                f"Tối đa {limit_mb} MB mỗi tệp. Khi đang tải lên, vòng quay cạnh tên tệp "
+                "cho biết trình duyệt đang gửi dữ liệu. Chờ thông báo sẵn sàng trước khi tra cứu."
+            )
             uploaded = st.file_uploader(
                 "PDF, TXT hoặc Markdown",
                 type=["pdf", "txt", "md"],
                 accept_multiple_files=True,
             )
-            chunks = document_chunks(uploaded)
+            index = document_index(uploaded, limit_mb)
 
-    return mode, Retriever(chunks)
-
-
-def api_error_message(error: Exception) -> str:
-    detail = str(error)
-    status = re.match(r"HTTP ([1-5][0-9]{2})\b", detail)
-    if status:
-        code = int(status[1])
-        if code in (401, 403):
-            return f"Dịch vụ AI từ chối quyền truy cập (HTTP {code}). Hãy kiểm tra cấu hình kết nối."
-        if code == 402:
-            return "Tài khoản API cần được kiểm tra số dư hoặc trạng thái thanh toán (HTTP 402)."
-        if code == 429:
-            return "Dịch vụ AI đang giới hạn lượt gọi (HTTP 429). Hãy thử lại sau."
-        return f"Dịch vụ AI chưa thể trả lời (HTTP {code}). Hãy thử lại sau."
-    if detail.startswith("Hết thời gian chờ"):
-        return "Dịch vụ AI phản hồi quá lâu. Hãy thử lại sau."
-    if isinstance(error, ValueError):
-        return "Dịch vụ AI chưa được cấu hình đầy đủ. Hãy kiểm tra cấu hình kết nối."
-    return "Chưa nhận được câu trả lời từ dịch vụ AI. Hãy thử lại sau."
+    return mode, index
 
 
-def answer_question(question: str, retriever: Retriever, mode: str) -> Turn:
+def answer_question(question: str, retriever: Retriever, mode: str, turns=()) -> Turn:
     if mode == SEARCH_MODE:
         hits = retriever.search(question)
         text = f"Tìm thấy {len(hits)} đoạn tài liệu liên quan." if hits else NO_ANSWER
         return Turn(question, Answer(text, hits, [], False), mode=mode)
 
+    history = [(turn.question, turn.answer) for turn in turns[-3:]
+               if getattr(turn, "mode", AI_MODE) == AI_MODE and not turn.error
+               and turn.answer.text and turn.answer.text != NO_ANSWER
+               and not getattr(turn, "solution", None) and not getattr(turn, "grades", None)]
+    prompt = practice_request(question, turns)
+    hits = tutor_hits(prompt, retriever, history)
     try:
-        return Turn(question, ask(question, retriever, get_config()))
+        answer = answer_from_hits(prompt, hits, get_config(), history)
+        if prompt != question and answer.text != NO_ANSWER:
+            answer.text = "**Bài tự luyện do AI tạo · ngoài đề gốc**\n\n" + answer.text
+        return Turn(question, answer)
     except (ValueError, RuntimeError) as error:
-        hits = retriever.search(question)
-        return Turn(question, Answer("", hits, [], False), api_error_message(error))
+        log_ai_error(error)
+        return Turn(question, Answer("", hits, [], False), AI_UNAVAILABLE)
 
 
 def citation_link(turn_key, number):
@@ -207,39 +281,55 @@ def link_citations(text, cited_ids, turn_key):
     return CITATION.sub(link_group, text)
 
 
-def source_numbers(answer):
-    return answer.cited_ids or range(1, len(answer.hits) + 1)
+def source_numbers(turn):
+    if turn.mode == SEARCH_MODE:
+        return range(1, len(turn.answer.hits) + 1)
+    return turn.answer.cited_ids
+
+
+def source_preview(body):
+    # The sidebar shows at most three lines. Keep a short prefix at a word boundary.
+    preview = "\n".join(body.splitlines()[:3])
+    if len(preview) > 132:
+        prefix = preview[:132]
+        preview = prefix.rpartition(" ")[0] or prefix
+    return f"{preview.rstrip()}…" if len(preview) < len(body) else ""
 
 
 def render_source(chunk, turn_key, number, cited):
     excerpt = getattr(chunk, "excerpt", None) or chunk.text
     section = getattr(chunk, "heading", None)
-    readable_filename = re.sub(r"[\s_-]+", " ", Path(chunk.filename).stem).strip()
-    title = DOCUMENT_TITLES.get(chunk.filename, readable_filename or "Tài liệu bổ sung")
+    document_title = DOCUMENT_TITLES.get(chunk.filename)
+    title = section or document_title or "Đoạn tài liệu"
     first_line, _, rest = excerpt.partition("\n")
     first_line_title = re.sub(r"^(?:#{1,6}|\[\d+\])[ \t]+", "", first_line).strip().rstrip("#").rstrip()
     body = rest.lstrip("\n") if first_line_title == section and rest.strip() else excerpt
+    body = body.strip("\n")
+    preview = source_preview(body)
     anchor = f"source-{turn_key}-{number}"
-    label = f"S{number}" if cited else f"S{number} · Đoạn liên quan"
-    section_markup = f'<p class="desk-source-section">{escape(section)}</p>' if section else ""
+    kind = "Nguồn trích dẫn" if cited else "Đoạn liên quan"
     page_markup = f'<p class="desk-source-page">Trang {chunk.page}</p>' if chunk.page is not None else ""
+    title_markup = f"<p>{escape(document_title)}</p>" if document_title and document_title != title else ""
     with st.container(key=f"source_entry_{turn_key}-{number}"):
         st.html(f"""
             <div id="{anchor}" class="desk-source-info">
-                <span class="desk-source-number">{label}</span>
+                <span class="desk-source-number">S{number} · {kind}</span>
                 <h3>{escape(title)}</h3>
-                {section_markup}
                 {page_markup}
                 <details class="desk-source-details">
                     <summary>Chi tiết nguồn</summary>
+                    {title_markup}
                     <p>Tệp gốc <code>{escape(chunk.filename)}</code></p>
                 </details>
             </div>
         """)
-        if Path(chunk.filename).suffix.lower() == ".md":
-            st.markdown(body)
-        else:
-            st.text(body)
+        if preview:
+            st.html(f'<p class="desk-source-preview">{escape(preview)}</p>')
+        with st.expander("Xem đoạn gốc") if preview else nullcontext():
+            if Path(chunk.filename).suffix.lower() == ".md":
+                st.markdown(body)
+            else:
+                st.text(body)
 
 
 def render_source_panel(turns, conversation_id):
@@ -252,8 +342,15 @@ def render_source_panel(turns, conversation_id):
             <p class="desk-source-empty">Chọn một nhãn nguồn trong hội thoại để đọc đoạn gốc.</p>
         """)
         for index, turn in enumerate(turns):
+            if getattr(turn, "grades", None):
+                for number, result in enumerate(turn.grades, start=1):
+                    if result.evidence:
+                        render_source(result.evidence.chunk, f"{conversation_id}-{index}", number, True)
+                continue
+            if turn.error:
+                continue
             answer = turn.answer
-            for number in source_numbers(answer):
+            for number in source_numbers(turn):
                 render_source(answer.hits[number - 1].chunk, f"{conversation_id}-{index}",
                               number, number in answer.cited_ids)
 
@@ -277,26 +374,72 @@ def render_follow_ups(turn, turn_key):
                 st.button(question, key=f"follow_{turn_key}_{index}", on_click=prefill_question, args=(question,))
 
 
+def render_search_results(answer, turn_key):
+    for number, hit in enumerate(answer.hits, start=1):
+        chunk = hit.chunk
+        title = chunk.heading or "Đoạn tài liệu"
+        document = DOCUMENT_TITLES.get(chunk.filename, chunk.filename)
+        location = f"{document} · Trang {chunk.page}" if chunk.page is not None else document
+        lines = (chunk.excerpt or chunk.text).splitlines()
+        for index, line in enumerate(lines):
+            heading = re.sub(r"^(?:#{1,6}|\[\d+\])\s+", "", line).strip()
+            if heading == title and index + 1 < len(lines):
+                lines = lines[index + 1:]
+                break
+        passage = " ".join(" ".join(lines).split())
+        preview = source_preview(passage) or passage
+        st.html(f"""
+            <a class="desk-search-result" href="#source-{turn_key}-{number}">
+                <strong>{escape(title)}</strong>
+                <span class="desk-result-location">{escape(location)}</span>
+                <span class="desk-result-preview">{escape(preview)}</span>
+            </a>
+        """)
+
+
 def render_answer(turn, turn_key, mode):
     answer = turn.answer
-    label = "Tra cứu tài liệu" if mode == SEARCH_MODE else "TOEIC Tutor AI"
+    label = MODE_LABELS[SEARCH_MODE] if mode == SEARCH_MODE else "TOEIC Tutor AI"
     st.html(f'<p class="desk-message-label">{label}</p>')
+    solution = getattr(turn, "solution", None)
+    if solution or getattr(turn, "grades", None):
+        if turn.error:
+            st.warning(turn.error)
+            if st.session_state.mode == AI_MODE and st.button("Thử lại", key=f"retry_{turn_key}"):
+                st.session_state.retry_turn = turn_key
+                st.rerun()
+        if solution:
+            for issue in solution.issues:
+                st.caption(issue)
+            for note in solution.notes:
+                task = "Bản dịch" if intent(solution.request) == "translate" else "Từ vựng"
+                st.text(f"{task} · {solution.sheet.filename} · Trang {note.pages}")
+                st.text(note.text)
+        render_grades(turn.grades, turn_key, turn.grading, prefill_question)
+        return
     if turn.error:
         st.warning(turn.error)
-        st.caption("Bạn có thể chuyển sang Tra cứu tài liệu để tiếp tục.")
+        if st.session_state.mode == AI_MODE and st.button("Thử lại", key=f"retry_{turn_key}"):
+            st.session_state.retry_turn = turn_key
+            st.rerun()
+        return
     elif answer.text == NO_ANSWER:
         st.write(NO_ANSWER)
-        st.caption("Hãy gửi nguyên câu hỏi và các lựa chọn. Với bài nghe hoặc đọc, bổ sung lời thoại hoặc đoạn văn liên quan.")
+        page = PAGE_REFERENCE.search(turn.question) if mode == AI_MODE else None
+        if page:
+            st.caption(f"Chưa đủ căn cứ để xác nhận nội dung trang {page[1]}. Hãy cung cấp trang sách cần đối chiếu.")
+        elif mode == AI_MODE and task_kind(turn.question, ()) == "audio":
+            st.caption("Hãy gửi lời thoại của bài nghe để mình đối chiếu.")
+        elif mode == AI_MODE and task_kind(turn.question, ()) == "passage":
+            st.caption("Hãy gửi đoạn văn liên quan để mình đối chiếu.")
+        else:
+            st.caption("Hãy gửi nguyên câu hỏi và các lựa chọn. Với bài nghe hoặc đọc, bổ sung lời thoại hoặc đoạn văn liên quan.")
     elif answer.used_model:
         with st.container(key=f"answer_{turn_key}"):
             st.markdown(link_citations(answer.text, answer.cited_ids, turn_key))
     else:
         st.write(answer.text)
-        st.caption("Chọn một nguồn để đọc đoạn gốc.")
-
-    if answer.hits and not answer.cited_ids:
-        with st.container(key=f"answer_sources_{turn_key}"):
-            st.markdown(" ".join(citation_link(turn_key, number) for number in source_numbers(answer)))
+        render_search_results(answer, turn_key)
 
     if mode == AI_MODE:
         render_follow_ups(turn, turn_key)
@@ -327,9 +470,9 @@ conversation_id = st.session_state.active_conversation
 turns = st.session_state.conversations[conversation_id]
 
 placeholder = "Tìm trong tài liệu học tập…" if mode == SEARCH_MODE else "Hỏi về tiếng Anh hoặc TOEIC…"
-question = (st.chat_input(placeholder, key="question") or "").strip()
+upload, question = composer(conversation_id, placeholder, mode == AI_MODE)
 with st.container(key="conversation"):
-    if turns or question:
+    if turns or question or upload:
         st.html('<header class="desk-session"><h1>TOEIC Tutor AI</h1></header>')
     else:
         st.html("""
@@ -345,15 +488,31 @@ with st.container(key="conversation"):
                     with column:
                         st.button(suggestion, icon=icon, on_click=prefill_question, args=(suggestion,))
 
+    retry = st.session_state.pop("retry_turn", None)
     for index, turn in enumerate(turns):
+        key = f"{conversation_id}-{index}"
         render_question(turn.question)
-        render_turn_result(turn, f"{conversation_id}-{index}")
+        if key == retry and turn.error and mode == AI_MODE:
+            with st.spinner("Đang thử lại…"):
+                if getattr(turn, "solution", None):
+                    result = follow_up(turn.solution.request, turns[:index], retriever, prior=turn.solution)
+                    turn = worksheet_turn(turn.question, result)
+                else:
+                    turn = answer_question(turn.question, retriever, mode, turns[:index])
+                turns[index] = turn
+        render_turn_result(turn, key)
 
-    if question:
+    if upload:
+        exercise = worksheet_form(upload, question, conversation_id, retriever)
+        if exercise:
+            turns.append(worksheet_turn(f"{exercise.request} · {exercise.sheet.filename}", exercise))
+            st.rerun()
+    elif question:
         render_question(question)
         status = "Đang tìm trong tài liệu…" if mode == SEARCH_MODE else "Đang tìm tài liệu và chờ dịch vụ AI…"
         with st.spinner(status):
-            turn = answer_question(question, retriever, mode)
+            follow = follow_up(question, turns, retriever) if mode == AI_MODE else None
+            turn = worksheet_turn(question, follow) if follow else answer_question(question, retriever, mode, turns)
             turns.append(turn)
         render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
 
@@ -361,5 +520,5 @@ with st.container(key="conversation"):
 render_source_panel(turns, conversation_id)
 
 # Refresh the history selector after the first question gives this chat its title.
-if question and len(turns) == 1:
+if question and not upload and len(turns) == 1:
     st.rerun()
