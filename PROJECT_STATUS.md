@@ -428,3 +428,52 @@ Hoàn tất chẩn đoán trên `fix/v1-upload`. [Báo cáo so sánh](evaluation
 - **Live Vilao Acceptance (`gpt-6.1-sol`, 11/18 POST):** Xác minh trực tiếp Conversation A (Preferences + temp override), B (5-MCQ + Python grading 0 POST + multi-edit), D (Topic switch & return). Tồn đọng nhỏ: câu hỏi quá ngắn như `"Thế còn look thì sao?"` có thể bị TF-IDF trả `NO_ANSWER` khi chưa mở rộng truy vấn theo `active_topic`.
 - **Full Unit Test Suite:** `200/200 PASS` (`Ran 200 tests in 18.510s — OK`, exit code `0`).
 - **Báo cáo:** [memory-v15b-audit.md](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-audit.md), [memory-v15b-report.md](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-report.md), [memory-v15b-browser.md](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-browser.md), [memory-v15b-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-results.json), [memory-v15b-live-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-live-results.json).
+
+
+## V1.6 Phase A — Personal Knowledge Base, Document Lifecycle & Contextual Follow-up (**PASS · 2026-12-18**)
+- **Triển khai production:**
+  - `document_store.py`: `PersonalDocumentStore` cô lập theo phiên và `conversation_id`, kiểm tra magic bytes, chống path traversal, dedup theo `content_hash`, versioning khi trùng tên khác nội dung, select/deselect/preview/replace/delete + invalidation, `was_deleted()`, và ranh giới prompt-injection `wrap_untrusted_document_text()`.
+  - `rag.py` & `app.py`: mở rộng `FOLLOW_UP` + truyền `active_topic` vào `tutor_hits()` khắc phục lỗi câu hỏi ngắn (*"Thế còn look thì sao?"*), tích hợp lifecycle tài liệu cá nhân theo hội thoại vào sidebar.
+- **Kiểm thử:** `tests/test_personal_kb_v16a.py` + full suite `unittest discover -s tests -q`; Playwright Browser QA (`1440×900` & `390×844`, `0` console errors, `0` POST Vilao); RAM 5 tài liệu `293.4 KB` (peak `472.6 KB`), xóa 5 tài liệu `0.025 ms`.
+- **Báo cáo:** [personal-kb-v16a-audit.md](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16a-audit.md), [personal-kb-v16a-report.md](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16a-report.md), [personal-kb-v16a-browser.md](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16a-browser.md), [personal-kb-v16a-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16a-results.json).
+
+
+## V1.6 Phase B — Multi-Document RAG, Intelligent Source Routing & Citation Grounding (**PASS · 2026-12-18**)
+- **Triển khai production:**
+  - `document_store.py`: `SourceRoute` (9 tuyến), `route_source()` (0 LLM call), `retrieve_multi_document()` (per-doc comparison & page-distributed summary), `filter_history_for_deleted_docs()` (chặn canary token từ file đã xóa lọt vào prompt LLM).
+  - `rag.py` & `app.py`: bọc tự động tài liệu cá nhân qua `wrap_untrusted_document_text()` trong `build_messages()` và lọc history cho file đã xóa trong `answer_question()`.
+- **Offline Benchmark (80 tình huống, 0 POST Vilao):** `routing_accuracy=60/60 (100%)`, `document_hit3=15/15 (100%)`, `multi_document_coverage=10/25` (10/10 comparison PASS; cross-lingual VI→EN là giới hạn TF-IDF), `deleted_document_leakage_canary=0`, `P50=0.1351 ms`.
+- **Playwright Browser QA:** Desktop 1440×900 & Mobile 390×844 PASS (`0` console errors, `0` POST Vilao).
+- **Dry-run Live Script:** `evaluation/run_live_v16b_dryrun.py` (0 POST thực thi trong Phase B).
+- **Báo cáo:** [personal-kb-v16b-audit.md](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16b-audit.md), [personal-kb-v16b-report.md](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16b-report.md), [personal-kb-v16b-browser.md](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16b-browser.md), [personal-kb-v16b-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/personal-kb-v16b-results.json).
+
+
+## V1.6B.1 — Cross-Language Retrieval, Adaptive Context & Citation Grounding (**PASS · 2026-12-18**)
+- **Nâng cấp `document_store.py`:** `expand_bilingual_query()` (0 LLM call), `retrieve_adaptive_multi_document()` (tách bạch lexical recall vs adaptive short-doc context), `filter_history_by_provenance()` (chặn canary không nhắc tên file), và `validate_citation_grounding()` (từ chối 8/8 cặp sai lệch số liệu/phủ định).
+- **Benchmark 100 tình huống độc lập (0 POST Vilao):** Phương án D (Bilingual + Adaptive) đạt `cross_lang_lexical_recall=40/45 (88.9%)`, `cross_lang_context_coverage=45/45 (100%)`, `multi_doc_coverage=25/25 (100%)`, `oos_fp=0/10`, `P50=0.2038 ms`.
+- **Citation & Privacy:** `8/8` mutation pairs rejected; `filenameless_canary_leakage=0`.
+- **Báo cáo:** [cross-language-v16b1-audit.md](file:///d:/TOEIC-Tutor-AI/evaluation/cross-language-v16b1-audit.md), [cross-language-v16b1-report.md](file:///d:/TOEIC-Tutor-AI/evaluation/cross-language-v16b1-report.md), [cross-language-v16b1-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/cross-language-v16b1-results.json), [cross-language-v16b1-browser.md](file:///d:/TOEIC-Tutor-AI/evaluation/cross-language-v16b1-browser.md).
+
+
+## V1.6 FINAL — Personal Document AI Tutor & End-to-End Learning Experience (**PASS · 2026-12-18**)
+- **Hoàn thiện sản phẩm:** Nối tạo bài tập bám sát tài liệu cá nhân (`source_context`) và tạo bài luyện tập theo lỗi vừa mắc (`wrong_topics_and_stems`, không lặp câu cũ) vào `exercise_session.py` và `app.py`.
+- **Live Vilao E2E (`gpt-6.1-sol`, 6/15 POST, 0 retry, synthetic docs):**
+  - Flow A (Tóm tắt tiếng Việt tài liệu tiếng Anh + *"Thế còn look thì sao?"*): **PASS** (`[S1]` cited, giải thích đầy đủ 2 cách dùng `look`).
+  - Flow B (So sánh 2 tài liệu `hr_policy_v1` vs `v2`): **PASS** (`[S1][S2]`, bảng so sánh chuẩn xác).
+  - Flow C+D+E (Tạo 5 câu từ `chapter2_grammar.md` không lộ đáp án → Chấm Python `0 POST` → Sửa 2 đáp án `0 POST` → Tạo 3 câu mới theo đúng 2 nhóm lỗi vừa sai, `0` câu lặp): **PASS**.
+- **Full Unit Test Suite:** **215/215 PASS** (`Ran 215 tests in 18.683s — OK`, exit code `0`).
+- **Báo cáo:** [v16-final-report.md](file:///d:/TOEIC-Tutor-AI/evaluation/v16-final-report.md), [v16-final-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/v16-final-results.json).
+- **Trạng thái:** **Đóng V1.6 — READY chuyển sang V1.7 (Authentication & Database)**.
+
+
+## V1.7 — User Authentication, Persistent Conversation History & Supabase Integration (**PASS · 2026-12-18**)
+- **Kiến trúc & Schema:** Tạo [supabase/migrations/001_v17_auth_and_history.sql](file:///d:/TOEIC-Tutor-AI/supabase/migrations/001_v17_auth_and_history.sql) (`profiles`, `conversations`, `messages`, `user_preferences`, chống duplicate rerun `uq_messages_conv_turn_role`, bật RLS chặt chẽ theo `auth.uid()`).
+- **Implementation:** Tạo [auth.py](file:///d:/TOEIC-Tutor-AI/auth.py) (Google OAuth + Email/Password, token refresh, Guest fallback khi chưa cấu hình Supabase), [storage.py](file:///d:/TOEIC-Tutor-AI/storage.py) (`SessionStorage` + `SupabaseStorage` dùng user-scoped Bearer JWT), tích hợp UI đăng nhập/đăng xuất gọn vào [app.py](file:///d:/TOEIC-Tutor-AI/app.py), cập nhật [.env.example](file:///d:/TOEIC-Tutor-AI/.env.example).
+- **Sửa tồn đọng V1.6:** Sửa regex `EXERCISE` trong `rag.py` để yêu cầu viết email sau khi so sánh 2 tài liệu không bị rơi vào `NO_ANSWER`.
+- **Báo cáo:** [evaluation/v17-auth-supabase-report.md](file:///d:/TOEIC-Tutor-AI/evaluation/v17-auth-supabase-report.md).
+
+
+## V1.7 Cloud Integration — Live Supabase Verification & Production Persistence (**PASS · 2026-12-18**)
+- **Kết nối Supabase Cloud thật (`.env` với `sb_publishable_...`):** `/auth/v1/health` HTTP `200`; `/rest/v1/conversations` (anonymous) HTTP `401` (`42501: permission denied`) xác nhận RLS + `REVOKE` chặn truy cập chưa đăng nhập.
+- **Hoàn thiện `auth.py`, `storage.py`, `app.py`:** Đăng ký (`sign_up_with_password`), đăng nhập, quên mật khẩu (`send_password_reset`), Google OAuth, tự động refresh token (`ensure_fresh_user`), khôi phục hội thoại sau đăng nhập (`_sync_cloud_conversations_if_needed`), lưu tin nhắn thực sự trong production call path (`_persist_turn_if_signed_in`), đổi tên/xóa hội thoại, và regenerate bằng `DELETE + INSERT` (tương thích quyền không có `UPDATE` trên `messages`).
+- **Streamlit `http://localhost:8517`:** Đã khởi động lại với cấu hình Supabase mới.

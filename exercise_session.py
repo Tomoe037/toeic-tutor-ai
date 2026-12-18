@@ -99,6 +99,18 @@ class ActiveExerciseSet:
         lines.append("Bạn có thể ôn lại các nhóm trên và luyện thêm một vài câu tương tự.")
         return "\n".join(lines)
 
+    def wrong_topics_and_stems(self) -> tuple[list[str], list[str]]:
+        """Return (wrong_topics, previous_stems) from current user answers without LLM calls."""
+        wrong_topics: list[str] = []
+        seen: set[str] = set()
+        for it in self.items:
+            u = self.user_answers.get(it.number)
+            ref = self._hidden_answer_reference.get(it.number)
+            if u and ref and u != ref and it.topic not in seen:
+                seen.add(it.topic)
+                wrong_topics.append(it.topic)
+        return wrong_topics, [it.question for it in self.items]
+
     def contextual_follow_up_buttons(self, grade_result: dict) -> tuple[str, ...]:
         """Generate up to 3 contextual follow-up buttons purely in Python (0 LLM calls)."""
         if len(self.user_answers) < len(self.items):
@@ -143,7 +155,7 @@ import re
 from llm import LLMConfig, chat
 
 CREATE_EXERCISE_INTENT = re.compile(
-    r"(?:cho\s+(?:mình|em|tôi)|tạo(?:\s+giúp)?|ra\s+đề)\s+(\d{1,2})\s+câu\s+(?:trắc\s+nghiệm|bài\s+tập|luyện\s+tập)",
+    r"(?:cho\s+(?:mình|em|tôi)|tạo(?:\s+(?:giúp|thêm))?|ra\s+đề)\s+(\d{1,2})\s+câu(?:\s+(?:trắc\s+nghiệm|bài\s+tập|luyện\s+tập|tương\s+tự|mới|tập\s+trung))?",
     re.I,
 )
 GRADE_OR_EDIT_INTENT = re.compile(
@@ -198,11 +210,30 @@ def generate_chat_exercise_set(
     question: str,
     conversation_id: str,
     config: LLMConfig,
+    *,
+    source_context: str = "",
+    wrong_topics: list[str] | None = None,
+    avoid_stems: list[str] | None = None,
 ) -> ActiveExerciseSet | None:
-    """Generate structured MCQs via LLM (1 POST max), keeping answer keys strictly hidden."""
+    """Generate structured MCQs via LLM (1 POST max), optionally grounded in personal docs or recent mistakes."""
     count = is_create_exercise_request(question)
     if not count:
         return None
+    extra_rules = []
+    if source_context:
+        extra_rules.append(
+            "BẮT BUỘC dựa trên nội dung tài liệu tham khảo dưới đây để đặt câu hỏi và ghi ngắn nguồn kiến thức vào trường topic.\n"
+            f"{source_context[:3500]}"
+        )
+    if wrong_topics:
+        extra_rules.append(
+            f"Tập trung vào các nhóm kiến thức người học vừa làm chưa khớp: {', '.join(wrong_topics[:5])}."
+        )
+    if avoid_stems:
+        extra_rules.append(
+            "KHÔNG lặp lại nguyên văn các câu hỏi cũ sau: " + " | ".join(s[:80] for s in avoid_stems[:5])
+        )
+    user_payload = question if not extra_rules else f"{question}\n\n" + "\n".join(extra_rules)
     messages = [
         {
             "role": "system",
@@ -214,7 +245,7 @@ def generate_chat_exercise_set(
                 '{"title":"Tiêu đề ngắn","questions":[{"id":1,"difficulty":"Dễ","topic":"...","question":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"correct_answer":"A","explanation":"..."}]}'
             ),
         },
-        {"role": "user", "content": question},
+        {"role": "user", "content": user_payload},
     ]
     raw = chat(messages, config, max_tokens=2048)
     data = extract_json_object(raw)

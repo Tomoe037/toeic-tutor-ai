@@ -9,6 +9,7 @@ from pathlib import Path
 from textwrap import shorten
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from pdf_ocr import OcrError
 from grading import Grade
@@ -16,7 +17,28 @@ from solver import Solution, intent
 from worksheet_ui import AI_UNAVAILABLE, composer, follow_up, practice_request, log_ai_error, render_grades, worksheet_form
 from llm import STREAM_STATUS_CANCELLED, STREAM_STATUS_INTERRUPTED, get_config, streaming_enabled
 from rag import CITATION, NO_ANSWER, PAGE_REFERENCE, Answer, answer_from_hits, stream_answer_from_hits, tutor_hits, task_kind
+from auth import (
+    build_google_oauth_pkce_url,
+    build_google_oauth_url,
+    ensure_fresh_user,
+    exchange_pkce_code,
+    generate_pkce_pair,
+    get_auth_config,
+    send_password_reset,
+    sign_in_with_password,
+    sign_out,
+    sign_up_with_password,
+)
+from storage import SupabaseStorage
+from session_store import COOKIE_NAME, DEFAULT_SESSION_TTL_S, EncryptedSessionStore
 from conversation_memory import ConversationMemory
+from document_store import (
+    PersonalDocumentStore,
+    SourceRoute,
+    filter_history_for_deleted_docs,
+    retrieve_multi_document,
+    route_source,
+)
 from exercise_session import (
     generate_chat_exercise_set,
     is_create_exercise_request,
@@ -93,11 +115,203 @@ class Turn:
     grading: bool = False
     solution: Solution | None = None
     follow_ups: tuple[str, ...] = ()
+    client_turn_id: str = ""
 
 
 def worksheet_turn(question, result):
     return Turn(question, Answer("", [], [], False), AI_UNAVAILABLE if result.error else "",
                 grades=result.grades, grading=result.grading, solution=result)
+
+
+def _persist_turn_if_signed_in(conversation_id, turn: Turn, turn_index: int, *, is_regenerate: bool = False) -> None:
+    """Persist completed/cancelled/interrupted turn to Supabase when signed in (0 calls in Guest mode)."""
+    auth_cfg = get_auth_config()
+    auth_user = st.session_state.get("auth_user")
+    if not (auth_cfg.is_configured and auth_user):
+        return
+    fresh_user, err_ref = ensure_fresh_user(auth_cfg, auth_user)
+    if not fresh_user:
+        st.session_state.pop("auth_user", None)
+        if err_ref:
+            st.warning(err_ref)
+        return
+    st.session_state["auth_user"] = fresh_user
+    sb = SupabaseStorage(auth_cfg, fresh_user)
+    cloud_ids = st.session_state.setdefault("cloud_conv_ids", {})
+    cloud_cid = cloud_ids.get(conversation_id)
+    if not cloud_cid:
+        conv, err_c = sb.create_conversation(title=shorten(turn.question, width=64, placeholder="…"))
+        if not conv:
+            st.warning(err_c)
+            return
+        cloud_cid = conv.id
+        cloud_ids[conversation_id] = cloud_cid
+
+    if not turn.client_turn_id:
+        import uuid
+        turn.client_turn_id = f"turn-{uuid.uuid4().hex[:12]}"
+
+    ans_text = turn.answer.text if turn.answer is not None else (turn.error or "")
+    status = "error" if turn.error else (
+        "cancelled" if "*Đã dừng tạo câu trả lời.*" in ans_text else (
+            "interrupted" if "*Kết nối bị gián đoạn" in ans_text else "completed"
+        )
+    )
+    cites = [
+        {"filename": h.chunk.filename, "page": h.chunk.page, "heading": h.chunk.heading}
+        for h in (getattr(turn.answer, "hits", None) or ())
+    ]
+    if is_regenerate:
+        ok, err_w = sb.replace_assistant_message(
+            cloud_cid, turn.client_turn_id, ans_text, status=status, seq_num=turn_index * 2 + 1, citations_meta=cites
+        )
+    else:
+        ok, err_w = sb.save_turn(
+            cloud_cid, turn.client_turn_id, turn.question, ans_text, status=status, seq_base=turn_index * 2, citations_meta=cites
+        )
+    if not ok and err_w:
+        st.warning(err_w)
+
+
+def _sync_cloud_conversations_if_needed(auth_cfg, auth_user) -> None:
+    """Hydrate signed-in user's conversations from Supabase once per login (never mixes Guest data)."""
+    if not (auth_cfg.is_configured and auth_user):
+        return
+    if st.session_state.get("cloud_loaded_uid") == auth_user.user_id:
+        return
+    sb = SupabaseStorage(auth_cfg, auth_user)
+    convs, err = sb.list_conversations()
+    if err:
+        st.warning(err)
+        return
+    new_convs: dict[int, list[Turn]] = {}
+    cloud_ids: dict[int, str] = {}
+    for idx, c in enumerate(convs, start=1):
+        msgs, _ = sb.load_messages(c.id)
+        turns_list: list[Turn] = []
+        i = 0
+        while i < len(msgs):
+            if msgs[i].role == "user":
+                q_txt = msgs[i].content
+                a_txt = msgs[i + 1].content if (i + 1 < len(msgs) and msgs[i + 1].role == "assistant") else ""
+                cid_t = msgs[i].client_turn_id
+                turns_list.append(Turn(q_txt, Answer(a_txt, [], [], True), client_turn_id=cid_t))
+                i += 2 if (i + 1 < len(msgs) and msgs[i + 1].role == "assistant") else 1
+            else:
+                i += 1
+        new_convs[idx] = turns_list
+        cloud_ids[idx] = c.id
+    if not new_convs:
+        new_convs = {1: []}
+    st.session_state.conversations = new_convs
+    st.session_state.active_conversation = 1
+    st.session_state.cloud_conv_ids = cloud_ids
+    st.session_state.cloud_loaded_uid = auth_user.user_id
+
+
+def _read_session_cookie() -> str:
+    try:
+        return str(st.context.cookies.get(COOKIE_NAME) or "").strip()
+    except Exception:
+        return ""
+
+
+def _emit_pending_cookie_js() -> None:
+    op = st.session_state.pop("pending_cookie_op", None)
+    if not op:
+        return
+    action, sid = op
+    if action == "set" and sid:
+        js = (
+            f"<script>(function(){{var sec=window.parent.location.protocol==='https:'?'; Secure':'';"
+            f"window.parent.document.cookie='{COOKIE_NAME}={sid}; Path=/; Max-Age={DEFAULT_SESSION_TTL_S}; SameSite=Lax'+sec;}})();</script>"
+        )
+    else:
+        js = (
+            f"<script>(function(){{"
+            f"window.parent.document.cookie='{COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax';}})();</script>"
+        )
+    components.html(js, height=0)
+
+
+def _handle_oauth_callback(auth_cfg) -> None:
+    """Process Google OAuth PKCE callback (?code=...&oauth_state=...) and immediately clean URL."""
+    if not auth_cfg.is_configured:
+        return
+    qp = st.query_params
+    err_param = qp.get("error") or qp.get("error_description")
+    code = qp.get("code")
+    if not err_param and not code:
+        return
+
+    oauth_state = str(qp.get("oauth_state") or "").strip()
+    st.query_params.clear()
+
+    if err_param:
+        st.session_state["oauth_notice"] = "Bạn đã hủy đăng nhập Google hoặc phiên OAuth không hợp lệ."
+        st.rerun()
+        return
+
+    store = EncryptedSessionStore()
+    verifier = store.consume_oauth_verifier(oauth_state)
+    if not verifier:
+        st.session_state["oauth_notice"] = "Phiên đăng nhập Google đã hết hạn hoặc không hợp lệ. Vui lòng thử lại."
+        st.rerun()
+        return
+
+    user, err = exchange_pkce_code(auth_cfg, str(code), verifier)
+    if user:
+        new_sid = store.create_session(user)
+        for _k in (
+            "cloud_loaded_uid", "cloud_conv_ids",
+            "personal_document_store", "conversation_memories",
+            "active_exercises", "exercise_histories",
+        ):
+            st.session_state.pop(_k, None)
+        st.session_state["auth_user"] = user
+        st.session_state["auth_session_id"] = new_sid
+        st.session_state["pending_cookie_op"] = ("set", new_sid)
+    else:
+        st.session_state["oauth_notice"] = err or "Đăng nhập Google thất bại."
+    st.rerun()
+
+
+def _restore_or_refresh_auth(auth_cfg) -> None:
+    """Restore persistent login from opaque cookie + encrypted server store on F5/reload."""
+    if not auth_cfg.is_configured:
+        return
+    store = EncryptedSessionStore()
+    auth_user = st.session_state.get("auth_user")
+    sid = st.session_state.get("auth_session_id") or _read_session_cookie()
+
+    if auth_user is None and sid:
+        restored = store.load_session(sid)
+        if restored is not None:
+            st.session_state["auth_user"] = restored
+            st.session_state["auth_session_id"] = sid
+            auth_user = restored
+        else:
+            st.session_state["pending_cookie_op"] = ("clear", "")
+
+    if auth_user is not None:
+        fresh_user, err_ref = ensure_fresh_user(auth_cfg, auth_user)
+        if fresh_user is not None:
+            st.session_state["auth_user"] = fresh_user
+            if sid and fresh_user.access_token != auth_user.access_token:
+                store.save_session(sid, fresh_user)
+            _sync_cloud_conversations_if_needed(auth_cfg, fresh_user)
+        elif err_ref and "kết nối" in err_ref.casefold():
+            # Transient network error: do NOT delete valid session
+            st.warning(err_ref)
+        else:
+            if sid:
+                store.revoke_session(sid)
+            st.session_state["pending_cookie_op"] = ("clear", "")
+            st.session_state.pop("auth_user", None)
+            st.session_state.pop("auth_session_id", None)
+            st.session_state.pop("cloud_loaded_uid", None)
+            if err_ref:
+                st.warning(err_ref)
 
 
 def new_conversation():
@@ -214,6 +428,15 @@ def sidebar():
         with st.container(key="new_conversation"):
             st.button("Cuộc hội thoại mới", icon=":material/add:", on_click=new_conversation)
 
+        auth_cfg = get_auth_config()
+        _handle_oauth_callback(auth_cfg)
+        _restore_or_refresh_auth(auth_cfg)
+        _emit_pending_cookie_js()
+        auth_user = st.session_state.get("auth_user")
+        oauth_notice = st.session_state.pop("oauth_notice", None)
+        if oauth_notice:
+            st.warning(oauth_notice)
+
         conversations = st.session_state.conversations
         titles = {
             chat_id: shorten(turns[0].question, width=64, placeholder="…") if turns else "Hội thoại mới"
@@ -247,7 +470,119 @@ def sidebar():
                 accept_multiple_files=True,
             )
             index = document_index(uploaded, limit_mb)
+        if auth_cfg.is_configured:
+            with st.expander("Tài khoản" if not auth_user else f"👤 {auth_user.display_name}", expanded=False):
+                if auth_user:
+                    st.caption(auth_user.email)
+                    cloud_cid = st.session_state.get("cloud_conv_ids", {}).get(st.session_state.active_conversation)
+                    if cloud_cid:
+                        new_t = st.text_input("Đổi tên hội thoại", key="rename_conv_input")
+                        c_ren, c_del = st.columns(2)
+                        with c_ren:
+                            if st.button("Lưu tên", key="btn_rename_conv") and new_t.strip():
+                                ok, err_r = SupabaseStorage(auth_cfg, auth_user).rename_conversation(cloud_cid, new_t)
+                                if ok:
+                                    st.success("Đã đổi tên.")
+                                else:
+                                    st.warning(err_r)
+                        with c_del:
+                            if st.button("Xóa hội thoại", key="btn_del_conv"):
+                                ok, err_d = SupabaseStorage(auth_cfg, auth_user).delete_conversation(cloud_cid)
+                                if ok:
+                                    st.session_state.pop("cloud_loaded_uid", None)
+                                    st.rerun()
+                                else:
+                                    st.warning(err_d)
+                    if st.button("Đăng xuất", key="btn_sign_out", type="secondary"):
+                        sign_out(auth_cfg, auth_user.access_token)
+                        sid = st.session_state.pop("auth_session_id", None) or _read_session_cookie()
+                        if sid:
+                            EncryptedSessionStore().revoke_session(sid)
+                        st.session_state["pending_cookie_op"] = ("clear", "")
+                        for _k in (
+                            "auth_user", "cloud_loaded_uid", "cloud_conv_ids",
+                            "personal_document_store", "conversation_memories",
+                            "active_exercises", "exercise_histories",
+                        ):
+                            st.session_state.pop(_k, None)
+                        st.session_state.conversations = {1: []}
+                        st.session_state.active_conversation = 1
+                        st.rerun()
+                else:
+                    if "google_oauth_url" not in st.session_state:
+                        import secrets as _sec
+                        _st_tok = _sec.token_urlsafe(16)
+                        _ver, _chal = generate_pkce_pair()
+                        EncryptedSessionStore().store_oauth_verifier(_st_tok, _ver)
+                        st.session_state["google_oauth_url"] = build_google_oauth_pkce_url(
+                            auth_cfg, oauth_state=_st_tok, code_challenge=_chal
+                        )
+                    google_url = st.session_state.get("google_oauth_url", "")
+                    if google_url:
+                        st.link_button("Đăng nhập với Google", google_url, use_container_width=True)
+                    tab_in, tab_up, tab_fp = st.tabs(["Đăng nhập", "Đăng ký", "Quên MK"])
+                    with tab_in:
+                        with st.form("supabase_login_form", clear_on_submit=False):
+                            em = st.text_input("Email", key="login_email")
+                            pw = st.text_input("Mật khẩu", type="password", key="login_pw")
+                            if st.form_submit_button("Đăng nhập"):
+                                u, err = sign_in_with_password(auth_cfg, em, pw)
+                                if u:
+                                    new_sid = EncryptedSessionStore().create_session(u)
+                                    st.session_state["auth_user"] = u
+                                    st.session_state["auth_session_id"] = new_sid
+                                    st.session_state["pending_cookie_op"] = ("set", new_sid)
+                                    st.rerun()
+                                else:
+                                    st.warning(err)
+                    with tab_up:
+                        with st.form("supabase_signup_form", clear_on_submit=False):
+                            em_up = st.text_input("Email", key="signup_email")
+                            pw_up = st.text_input("Mật khẩu (>= 6 ký tự)", type="password", key="signup_pw")
+                            if st.form_submit_button("Tạo tài khoản"):
+                                u, msg = sign_up_with_password(auth_cfg, em_up, pw_up)
+                                if u:
+                                    new_sid = EncryptedSessionStore().create_session(u)
+                                    st.session_state["auth_user"] = u
+                                    st.session_state["auth_session_id"] = new_sid
+                                    st.session_state["pending_cookie_op"] = ("set", new_sid)
+                                    st.rerun()
+                                else:
+                                    st.info(msg)
+                    with tab_fp:
+                        with st.form("supabase_forgot_form", clear_on_submit=False):
+                            em_fp = st.text_input("Email đã đăng ký", key="forgot_email")
+                            if st.form_submit_button("Gửi liên kết đặt lại"):
+                                ok, msg = send_password_reset(auth_cfg, em_fp)
+                                (st.success if ok else st.warning)(msg)
 
+    doc_store = st.session_state.setdefault("personal_document_store", PersonalDocumentStore())
+    active_conv = st.session_state.active_conversation
+    for doc in doc_store.list_documents(active_conv):
+        c1, c2 = st.columns([4, 1])
+        with c1:
+            ver_tag = f" (v{doc.version})" if doc.version > 1 else ""
+            checked = st.checkbox(
+                f"{doc.sanitized_filename}{ver_tag} · {doc.chunk_count} đoạn",
+                value=doc.selected_for_context,
+                key=f"doc_sel_{active_conv}_{doc.document_id}",
+            )
+            doc_store.set_selected(active_conv, doc.document_id, checked)
+        with c2:
+            if st.button("Xóa", key=f"doc_del_{active_conv}_{doc.document_id}", type="tertiary"):
+                removed = doc_store.remove_document(active_conv, doc.document_id)
+                if removed:
+                    mems = st.session_state.get("conversation_memories", {})
+                    if active_conv in mems and mems[active_conv].active_document_id == removed.document_id:
+                        mems[active_conv].clear_document()
+                    st.rerun()
+        if doc.preview_text:
+            with st.expander(f"Xem trước · {doc.sanitized_filename}", expanded=False):
+                st.text(doc.preview_text)
+    selected_personal = doc_store.get_selected_chunks(active_conv)
+    if selected_personal:
+        all_chunks = list(index.chunks) + selected_personal
+        index = build_retriever(all_chunks, lexical=Retriever(all_chunks))
     return mode, index
 
 
@@ -260,6 +595,9 @@ def answer_question(
     on_delta=None,
     cancel_event=None,
     memory_context: str = "",
+    active_topic: str = "",
+    deleted_filenames: set[str] | None = None,
+    override_hits: list | None = None,
 ) -> Turn:
     if mode == SEARCH_MODE:
         hits = retriever.search(question)
@@ -273,8 +611,10 @@ def answer_question(
                and not turn.answer.text.endswith("*Đã dừng tạo câu trả lời.*")
                and not turn.answer.text.endswith("*Kết nối bị gián đoạn trước khi hoàn tất.*")
                and not getattr(turn, "solution", None) and not getattr(turn, "grades", None)]
+    if deleted_filenames:
+        history = filter_history_for_deleted_docs(history, deleted_filenames)
     prompt = practice_request(question, turns)
-    hits = tutor_hits(prompt, retriever, history)
+    hits = override_hits if override_hits is not None else tutor_hits(prompt, retriever, history, active_topic=active_topic)
     try:
         if on_delta is not None and streaming_enabled():
             answer, sres = stream_answer_from_hits(
@@ -550,8 +890,10 @@ with st.container(key="conversation"):
             with st.spinner("Đang tạo lại câu trả lời…"):
                 new_turn = answer_question(turn.question, retriever, mode, turns[:index])
                 if not new_turn.error:
+                    new_turn.client_turn_id = turn.client_turn_id
                     turn = new_turn
                     turns[index] = turn
+                    _persist_turn_if_signed_in(conversation_id, turn, index, is_regenerate=True)
         render_turn_result(turn, key)
 
     if upload:
@@ -588,7 +930,14 @@ with st.container(key="conversation"):
                     break
         ex_graded = try_handle_exercise_chat_turn(question, active_ex) if mode == AI_MODE else None
         follow = follow_up(question, turns, retriever) if (mode == AI_MODE and ex_graded is None) else None
-        if ex_graded is not None:
+        doc_store = st.session_state.setdefault("personal_document_store", PersonalDocumentStore())
+        deleted_ref = doc_store.was_deleted(conversation_id, question)
+        if deleted_ref:
+            msg = f"Tài liệu **{deleted_ref}** đã bị xóa khỏi hội thoại này. Bạn vui lòng tải lại nếu muốn tiếp tục tra cứu."
+            turn = Turn(question, Answer(msg, [], [], False))
+            turns.append(turn)
+            render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
+        elif ex_graded is not None:
             md_text, grade_res = ex_graded
             conv_mem.set_exercise(
                 active_ex.exercise_set_id,
@@ -599,9 +948,24 @@ with st.container(key="conversation"):
             turns.append(turn)
             render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
         elif mode == AI_MODE and is_create_exercise_request(question):
+            src_ctx = ""
+            if re.search(r"tài\s+liệu|chương|file|vừa\s+gửi|pdf", question, re.I):
+                sel_chunks = doc_store.get_selected_chunks(conversation_id)
+                if sel_chunks:
+                    src_ctx = "\n\n".join(f"[{c.source_label}] {c.text[:700]}" for c in sel_chunks[:5])
+            w_topics, avoid_stems = ([], [])
+            if active_ex is not None and re.search(r"lỗi|vừa\s+sai|vừa\s+mắc|tương\s+tự", question, re.I):
+                w_topics, avoid_stems = active_ex.wrong_topics_and_stems()
             with st.spinner("Đang tạo bộ câu hỏi luyện tập…"):
                 try:
-                    new_set = generate_chat_exercise_set(question, conversation_id, get_config())
+                    new_set = generate_chat_exercise_set(
+                        question,
+                        conversation_id,
+                        get_config(),
+                        source_context=src_ctx,
+                        wrong_topics=w_topics,
+                        avoid_stems=avoid_stems,
+                    )
                 except Exception as exc:
                     log_ai_error(exc)
                     new_set = None
@@ -644,19 +1008,25 @@ with st.container(key="conversation"):
 
                 turn = answer_question(
                     question, retriever, mode, turns,
-                    on_delta=_on_delta, cancel_event=cancel_event, memory_context=memory_context,
+                    on_delta=_on_delta, cancel_event=cancel_event,
+                    memory_context=memory_context, active_topic=conv_mem.active_topic,
                 )
                 status_slot.empty()
                 stop_slot.empty()
                 body_slot.empty()
                 turns.append(turn)
+                _persist_turn_if_signed_in(conversation_id, turn, len(turns) - 1)
                 render_answer(turn, f"{conversation_id}-{len(turns) - 1}", mode)
             st.session_state.pop("active_stream_cancel", None)
         else:
             status = "Đang tìm trong tài liệu…" if mode == SEARCH_MODE else "Đang tìm tài liệu và chờ dịch vụ AI…"
             with st.spinner(status):
-                turn = answer_question(question, retriever, mode, turns, memory_context=memory_context)
+                turn = answer_question(
+                    question, retriever, mode, turns,
+                    memory_context=memory_context, active_topic=conv_mem.active_topic,
+                )
                 turns.append(turn)
+                _persist_turn_if_signed_in(conversation_id, turn, len(turns) - 1)
             render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
 
 # The source panel is a page-level sibling of the entire conversation.
