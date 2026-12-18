@@ -17,7 +17,7 @@ import requests
 
 from grading import Grade, checked_grade, score
 from llm import get_config
-from solver import Sheet, Solution, run_solver
+from solver import Sheet, Solution, groups as passage_groups, run_solver
 from vision_ocr import estimate_cost_vnd
 
 
@@ -93,7 +93,7 @@ def run_resumable_solver(
         existing_posts = sum(1 for l in api_log_path.read_text(encoding="utf-8").splitlines() if l.strip())
 
     orig_post = post_fn or requests.post
-    state = {"count": existing_posts, "last_meta": {}}
+    state: dict[str, Any] = {"count": existing_posts, "batch_requests": []}
 
     def counted_post(url, *args, **kwargs):
         if state["count"] >= max_posts:
@@ -104,6 +104,7 @@ def run_resumable_solver(
         resp = orig_post(url, *args, **kwargs)
         lat = round(time.perf_counter() - t0, 3)
         meta: dict[str, Any] = {
+            "request_id": f"{fp}-r{idx:03d}",
             "post_index": idx,
             "fingerprint": fp,
             "model": cfg.model,
@@ -124,26 +125,24 @@ def run_resumable_solver(
                 meta["raw_content"] = (choices[0].get("message") or {}).get("content", "")
         except Exception:
             pass
-        state["last_meta"] = meta
+        state["batch_requests"].append(meta)
         api_log_path.parent.mkdir(parents=True, exist_ok=True)
         with api_log_path.open("a", encoding="utf-8") as fh:
-            # Never store secrets; only store sanitized metadata
             fh.write(json.dumps({k: v for k, v in meta.items() if k != "raw_content"}, ensure_ascii=False) + "\n")
         return resp
 
-    # Hook solver.solve_questions? We can simply patch requests.post and save after run_solver,
-    # OR even better: run group-by-group by calling run_solver in chunks of 3 so EVERY group is checkpointed immediately!
     saved_qids = {g.question.question_id for g in prior_grades}
     all_grades_by_qid = {g.question.question_id: g for g in prior_grades}
     pending_qs = [q for q in sheet.questions if q.question_id not in saved_qids]
+    # Group by passage FIRST, then chunk by MAX_GROUP to avoid unnecessary split-passage POSTs
+    planned_batches = [[q for q, _ in grp] for grp in passage_groups([(q, None) for q in pending_qs], request_text)]
 
     old_requests_post = requests.post
     requests.post = counted_post
     final_error = ""
     try:
-        # Process in small batches of 3 (same MAX_GROUP=3 as grading.py) so every group checkpoints immediately
-        for start in range(0, len(pending_qs), 3):
-            batch = pending_qs[start : start + 3]
+        for batch_num, batch in enumerate(planned_batches, 1):
+            state["batch_requests"] = []
             batch_ids = [q.question_id for q in batch]
             batch_sheet = Sheet(sheet.filename, batch, {}, {})
             sol = run_solver(batch_sheet, request_text, retriever)
@@ -168,12 +167,14 @@ def run_resumable_solver(
                         "processed": g.processed,
                     }
                 )
+            reqs = list(state["batch_requests"])
             cp_record = {
+                "batch_id": f"{fp}-b{batch_num:03d}",
                 "fingerprint": fp,
                 "model": cfg.model,
                 "question_ids": batch_ids,
-                "meta": {k: v for k, v in state["last_meta"].items() if k != "raw_content"},
-                "raw_content": state["last_meta"].get("raw_content", ""),
+                "requests": reqs,
+                "raw_content": reqs[-1].get("raw_content", "") if reqs else "",
                 "grades": cp_grades,
             }
             checkpoint_path.parent.mkdir(parents=True, exist_ok=True)

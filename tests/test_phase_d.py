@@ -19,7 +19,7 @@ class KnowledgeTests(unittest.TestCase):
 
     def test_all_documents_and_intact_units(self):
         files = {c.filename for c in self.chunks}
-        self.assertEqual(len(files), 20)
+        self.assertGreaterEqual(len(files), 20)
         for name in files:
             if name.endswith(".pdf"):
                 continue

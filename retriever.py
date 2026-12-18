@@ -145,6 +145,7 @@ def read_document(filename: str, content: bytes, on_progress=None) -> list[Chunk
 
     chunks = []
     for page_number, text in enumerate(pages, start=1):
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
         page = page_number if extension == ".pdf" else None
         if extension == ".md":
             sections = [(s, None) for s in MARKDOWN_HEADING.split(text)]

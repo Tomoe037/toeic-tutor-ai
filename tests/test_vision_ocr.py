@@ -429,7 +429,11 @@ class VisionOcrPrototypeTests(unittest.TestCase):
             }).encode("utf-8")
             return resp
 
-        with tempfile.TemporaryDirectory() as tmp:
+        import os
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+            os.environ, {"LLM_PROVIDER": "vilao", "VILAO_API_KEY": "mock-key", "VILAO_MODEL": "gpt-6.1-sol"}
+        ):
             cp = Path(tmp) / "cp.jsonl"
             log = Path(tmp) / "api.jsonl"
             # Run 1: Group 1 (Q1-3) succeeds and checkpoints; Group 2 (Q4) fails
@@ -498,6 +502,44 @@ class VisionOcrPrototypeTests(unittest.TestCase):
         }
         apply_vision_to_question(q25, hyb, manually_edited=False)
         self.assertFalse(ambiguous_reference(q25))
+
+    def test_v124_passage_grouping_and_bounded_concurrency_preserves_order(self):
+        from retriever import Retriever
+        from solver import groups, solve_questions
+        from worksheets import Question
+
+        # 6 questions across 2 passages (3 on P1, 3 on P2)
+        qs = [
+            Question(str(i), f"Stem {i} ____.", {"A": "a", "B": "b", "C": "c", "D": "d"}, "Passage 1 text.", None, 1, 1, "Chưa xác nhận", passage_by_page={1: "Passage 1 text."})
+            for i in range(1, 4)
+        ] + [
+            Question(str(i), f"Stem {i} ____.", {"A": "a", "B": "b", "C": "c", "D": "d"}, "Passage 2 text.", None, 2, 2, "Chưa xác nhận", passage_by_page={2: "Passage 2 text."})
+            for i in range(4, 7)
+        ]
+        items = [(q, None) for q in qs]
+        g3 = list(groups(items, "Giải toàn bộ đề", max_group=3))
+        self.assertEqual([len(b) for b in g3], [3, 3])
+
+        # Test bounded concurrency (max_workers=2) + on_batch progressive callback + order preservation
+        from grading import Grade
+        seen_progress = []
+
+        def fake_propose(batch, name, retriever, cfg, request):
+            return [
+                Grade(q, "A", "AI đề xuất", "Chưa thể chấm", explanation="ok", category="Ngữ pháp", review="r", processed=True)
+                for q, _ in batch
+            ]
+
+        with patch("solver.propose_group", side_effect=fake_propose), patch("solver.get_config", return_value=LLMConfig("vilao", "http://x", "gpt-6.1-sol", "k")):
+            grades, err = solve_questions(
+                items, "test.pdf", Retriever([]), True,
+                request="Giải toàn bộ đề", max_workers=2,
+                on_batch=lambda done, b, t: seen_progress.append((len(done), b, t)),
+            )
+        self.assertEqual(err, "")
+        self.assertEqual([g.question.question_id for g in grades], ["1", "2", "3", "4", "5", "6"])
+        self.assertEqual(len(seen_progress), 2)
+        self.assertEqual(seen_progress[-1][0], 6)
 
 
 if __name__ == "__main__":

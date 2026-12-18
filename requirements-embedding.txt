@@ -1,0 +1,4 @@
+# Optional CPU-only dependencies for local Hybrid Semantic Retrieval (V1.3 Phase B)
+# Do NOT add to production requirements.txt (keeps Render Free 512MB RAM safe).
+fastembed>=0.4.0
+numpy>=1.26.0

@@ -1,0 +1,276 @@
+{
+  "version": "v1.4-phase-c",
+  "count": 30,
+  "collocations": [
+    {
+      "col_id": "COL-01",
+      "pattern_type": "verb_noun",
+      "expression": "meet a deadline",
+      "vi_meaning": "kịp hạn chót",
+      "example": "We worked late to meet the deadline.",
+      "vi_translation": "Chúng tôi làm muộn để kịp hạn chót.",
+      "topic_id": "T02"
+    },
+    {
+      "col_id": "COL-02",
+      "pattern_type": "verb_noun",
+      "expression": "submit a report",
+      "vi_meaning": "nộp báo cáo",
+      "example": "Please submit the report by Friday.",
+      "vi_translation": "Vui lòng nộp báo cáo trước thứ Sáu.",
+      "topic_id": "T02"
+    },
+    {
+      "col_id": "COL-03",
+      "pattern_type": "verb_noun",
+      "expression": "place an order",
+      "vi_meaning": "đặt hàng",
+      "example": "Customers can place an order online.",
+      "vi_translation": "Khách hàng có thể đặt hàng trực tuyến.",
+      "topic_id": "T08"
+    },
+    {
+      "col_id": "COL-04",
+      "pattern_type": "verb_noun",
+      "expression": "reach an agreement",
+      "vi_meaning": "đạt được thỏa thuận",
+      "example": "Both sides reached an agreement.",
+      "vi_translation": "Cả hai bên đã đạt được thỏa thuận.",
+      "topic_id": "T12"
+    },
+    {
+      "col_id": "COL-05",
+      "pattern_type": "verb_noun",
+      "expression": "make a reservation",
+      "vi_meaning": "đặt chỗ trước",
+      "example": "I made a reservation for 7 PM.",
+      "vi_translation": "Tôi đã đặt bàn lúc 7 giờ tối.",
+      "topic_id": "T16"
+    },
+    {
+      "col_id": "COL-06",
+      "pattern_type": "verb_noun",
+      "expression": "make a decision",
+      "vi_meaning": "đưa ra quyết định",
+      "example": "The board made a final decision.",
+      "vi_translation": "Hội đồng đã đưa ra quyết định cuối cùng.",
+      "topic_id": "T06"
+    },
+    {
+      "col_id": "COL-07",
+      "pattern_type": "verb_noun",
+      "expression": "make an appointment",
+      "vi_meaning": "đặt lịch hẹn",
+      "example": "Call reception to make an appointment.",
+      "vi_translation": "Gọi lễ tân để đặt lịch hẹn.",
+      "topic_id": "T04"
+    },
+    {
+      "col_id": "COL-08",
+      "pattern_type": "verb_noun",
+      "expression": "make a payment",
+      "vi_meaning": "thực hiện thanh toán",
+      "example": "You can make a payment by bank transfer.",
+      "vi_translation": "Bạn có thể thanh toán qua chuyển khoản.",
+      "topic_id": "T11"
+    },
+    {
+      "col_id": "COL-09",
+      "pattern_type": "verb_noun",
+      "expression": "conduct a survey",
+      "vi_meaning": "tiến hành khảo sát",
+      "example": "HR conducted an employee survey.",
+      "vi_translation": "Nhân sự đã tiến hành khảo sát nhân viên.",
+      "topic_id": "T07"
+    },
+    {
+      "col_id": "COL-10",
+      "pattern_type": "verb_noun",
+      "expression": "attend a meeting",
+      "vi_meaning": "tham dự cuộc họp",
+      "example": "All leads must attend the meeting.",
+      "vi_translation": "Mọi trưởng nhóm phải dự cuộc họp.",
+      "topic_id": "T03"
+    },
+    {
+      "col_id": "COL-11",
+      "pattern_type": "verb_noun",
+      "expression": "issue a refund",
+      "vi_meaning": "hoàn tiền cho khách",
+      "example": "The store issued a full refund.",
+      "vi_translation": "Cửa hàng đã hoàn tiền toàn bộ.",
+      "topic_id": "T09"
+    },
+    {
+      "col_id": "COL-12",
+      "pattern_type": "adj_noun",
+      "expression": "available position",
+      "vi_meaning": "vị trí đang tuyển",
+      "example": "Check our website for available positions.",
+      "vi_translation": "Xem các vị trí đang tuyển trên web.",
+      "topic_id": "T01"
+    },
+    {
+      "col_id": "COL-13",
+      "pattern_type": "adj_noun",
+      "expression": "annual revenue",
+      "vi_meaning": "doanh thu hàng năm",
+      "example": "Annual revenue exceeded $5 million.",
+      "vi_translation": "Doanh thu hàng năm vượt 5 triệu đô.",
+      "topic_id": "T10"
+    },
+    {
+      "col_id": "COL-14",
+      "pattern_type": "adj_noun",
+      "expression": "outstanding balance",
+      "vi_meaning": "số dư còn nợ",
+      "example": "Pay the outstanding balance by June 1.",
+      "vi_translation": "Thanh toán số dư còn nợ trước 1/6.",
+      "topic_id": "T11"
+    },
+    {
+      "col_id": "COL-15",
+      "pattern_type": "adj_noun",
+      "expression": "competitive salary",
+      "vi_meaning": "mức lương cạnh tranh",
+      "example": "The role offers a competitive salary.",
+      "vi_translation": "Vị trí này có mức lương cạnh tranh.",
+      "topic_id": "T01"
+    },
+    {
+      "col_id": "COL-16",
+      "pattern_type": "adj_noun",
+      "expression": "financial statement",
+      "vi_meaning": "báo cáo tài chính",
+      "example": "Auditors reviewed the financial statement.",
+      "vi_translation": "Kiểm toán viên xem xét báo cáo tài chính.",
+      "topic_id": "T10"
+    },
+    {
+      "col_id": "COL-17",
+      "pattern_type": "adj_noun",
+      "expression": "scheduled maintenance",
+      "vi_meaning": "bảo trì định kỳ",
+      "example": "The server is down for scheduled maintenance.",
+      "vi_translation": "Máy chủ tạm dừng để bảo trì định kỳ.",
+      "topic_id": "T20"
+    },
+    {
+      "col_id": "COL-18",
+      "pattern_type": "verb_prep",
+      "expression": "apply for a job",
+      "vi_meaning": "nộp đơn xin việc",
+      "example": "She applied for a job in marketing.",
+      "vi_translation": "Cô ấy nộp đơn xin việc ngành tiếp thị.",
+      "topic_id": "T01"
+    },
+    {
+      "col_id": "COL-19",
+      "pattern_type": "verb_prep",
+      "expression": "apply for a refund",
+      "vi_meaning": "yêu cầu hoàn tiền",
+      "example": "Buyers may apply for a refund within 14 days.",
+      "vi_translation": "Người mua có thể yêu cầu hoàn tiền trong 14 ngày.",
+      "topic_id": "T09"
+    },
+    {
+      "col_id": "COL-20",
+      "pattern_type": "verb_prep",
+      "expression": "apply to a company",
+      "vi_meaning": "nộp đơn vào công ty",
+      "example": "He applied to three tech companies.",
+      "vi_translation": "Anh ấy nộp đơn vào ba công ty công nghệ.",
+      "topic_id": "T01"
+    },
+    {
+      "col_id": "COL-21",
+      "pattern_type": "verb_prep",
+      "expression": "apologize for",
+      "vi_meaning": "xin lỗi vì",
+      "example": "We apologize for the shipping delay.",
+      "vi_translation": "Chúng tôi xin lỗi vì sự chậm trễ giao hàng.",
+      "topic_id": "T09"
+    },
+    {
+      "col_id": "COL-22",
+      "pattern_type": "verb_prep",
+      "expression": "respond to",
+      "vi_meaning": "phản hồi lại",
+      "example": "Support responds to emails within 24 hours.",
+      "vi_translation": "Hỗ trợ phản hồi email trong 24 giờ.",
+      "topic_id": "T04"
+    },
+    {
+      "col_id": "COL-23",
+      "pattern_type": "noun_prep",
+      "expression": "access to",
+      "vi_meaning": "quyền truy cập vào",
+      "example": "Only managers have access to payroll files.",
+      "vi_translation": "Chỉ quản lý có quyền truy cập tệp lương.",
+      "topic_id": "T17"
+    },
+    {
+      "col_id": "COL-24",
+      "pattern_type": "noun_prep",
+      "expression": "demand for",
+      "vi_meaning": "nhu cầu đối với",
+      "example": "Demand for electric cars is rising.",
+      "vi_translation": "Nhu cầu xe điện đang tăng cao.",
+      "topic_id": "T08"
+    },
+    {
+      "col_id": "COL-25",
+      "pattern_type": "noun_prep",
+      "expression": "increase in",
+      "vi_meaning": "sự gia tăng về",
+      "example": "We saw a 10% increase in online orders.",
+      "vi_translation": "Chúng tôi thấy đơn hàng trực tuyến tăng 10%.",
+      "topic_id": "T10"
+    },
+    {
+      "col_id": "COL-26",
+      "pattern_type": "noun_prep",
+      "expression": "solution to",
+      "vi_meaning": "giải pháp cho",
+      "example": "IT found a quick solution to the bug.",
+      "vi_translation": "IT đã tìm ra giải pháp nhanh cho lỗi này.",
+      "topic_id": "T17"
+    },
+    {
+      "col_id": "COL-27",
+      "pattern_type": "verb_pattern",
+      "expression": "encourage somebody to do something",
+      "vi_meaning": "khuyến khích ai làm gì",
+      "example": "We encourage staff to share feedback.",
+      "vi_translation": "Chúng tôi khuyến khích nhân viên góp ý.",
+      "topic_id": "T06"
+    },
+    {
+      "col_id": "COL-28",
+      "pattern_type": "verb_pattern",
+      "expression": "prevent somebody from doing something",
+      "vi_meaning": "ngăn cản ai làm gì",
+      "example": "Filters prevent spam from reaching your inbox.",
+      "vi_translation": "Bộ lọc ngăn thư rác vào hộp thư đến.",
+      "topic_id": "T17"
+    },
+    {
+      "col_id": "COL-29",
+      "pattern_type": "verb_pattern",
+      "expression": "provide somebody with something",
+      "vi_meaning": "cung cấp cho ai cái gì",
+      "example": "The hotel provides guests with free Wi-Fi.",
+      "vi_translation": "Khách sạn cung cấp Wi-Fi miễn phí cho khách.",
+      "topic_id": "T16"
+    },
+    {
+      "col_id": "COL-30",
+      "pattern_type": "verb_pattern",
+      "expression": "remind somebody to do something",
+      "vi_meaning": "nhắc nhở ai làm gì",
+      "example": "Please remind staff to lock their desks.",
+      "vi_translation": "Nhắc nhân viên khóa bàn làm việc.",
+      "topic_id": "T02"
+    }
+  ]
+}

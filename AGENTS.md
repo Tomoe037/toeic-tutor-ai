@@ -8,3 +8,16 @@
 - Dữ liệu ảnh, kết quả OCR và cache Vision phải tách riêng theo phiên (session-local), không dùng cache chia sẻ toàn cục và phải xóa khi người dùng xóa tệp.
 - Không tự động ghi đè chỉnh sửa thủ công của người dùng bằng kết quả AI.
 - Không sử dụng đáp án do AI đề xuất làm đáp án chuẩn mặc định để chấm điểm.
+- Streaming transport tests phải kiểm tra raw HTTP bytes (bao gồm `Content-Type: text/event-stream` thiếu charset), không chỉ mock chuỗi Python đã decode sẵn.
+- Không kết luận Browser QA PASS chỉ từ source audit; phải kiểm thử tương tác thực tế qua trình duyệt.
+- Phải kiểm tra tiếng Việt Unicode ở cả partial render (trong lúc streaming) và final render.
+- Không hiển thị internal citation payload (như `[S1|quote...]`) cho người dùng trong lúc streaming hoặc sau khi hoàn tất.
+- Mọi tài liệu kiến thức mới trong `data/` phải có nguồn tham chiếu rõ ràng trong `evaluation/knowledge-manifest.json` và vượt qua `evaluation/validate_knowledge.py`.
+- Tuyệt đối không đưa answer key hoặc bộ bài tập có đáp án vào thư mục `data/` của RAG.
+- Không ghi nhận full unit test suite PASS nếu chưa chạy toàn bộ `unittest discover -s tests` trên phiên bản mã nguồn cuối cùng.
+- Không coi số lượng tài liệu là thước đo duy nhất của chất lượng kho kiến thức; phải đánh giá bằng benchmark trước/sau và độ bao phủ sư phạm.
+- Không trùng từ đơn theo lexical identity `(lemma, pos)`; tái sử dụng entry và thêm `topic_id`/`sense`, đồng thời bảo toàn toàn bộ collocations và patterns mới.
+- Dữ liệu từ vựng có cấu trúc (`knowledge/vocabulary/*.json`) là source of truth; Markdown sinh cho RAG phải tái lập được (idempotent) và không trộn JSON nguồn hay answer key vào `data/`.
+- Luôn báo cáo rõ số lượng entry đã rà soát/xác minh riêng với số lượng mục tiêu mở rộng.
+- Mọi tính năng mới phải có production call path thực tế trong `app.py`/`worksheet_ui.py`; helper function PASS trong unit test không đồng nghĩa với UI/E2E PASS.
+- Không công nhận một luồng live đã sửa nếu chưa xác minh lại sau thay đổi; không gắn nhãn official provenance cho AI reference grading.

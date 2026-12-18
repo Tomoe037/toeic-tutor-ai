@@ -1,0 +1,1707 @@
+{
+  "version": "v1.4-phase-b",
+  "note": "Strictly outside data/ RAG corpus.",
+  "count": 100,
+  "exercises": [
+    {
+      "exercise_id": "EX-V14B-001",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "beginner",
+      "question": "The new software ___ very reliable during stress testing.",
+      "options": {
+        "A": "seems",
+        "B": "seemingly",
+        "C": "seemedly",
+        "D": "to seem"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "seems",
+      "explanation": "Sau chủ ngữ số ít cần động từ nối chia thì ('seems') trước tính từ 'reliable'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-002",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "intermediate",
+      "question": "The board of directors elected Ms. Hoa ___.",
+      "options": {
+        "A": "director",
+        "B": "directly",
+        "C": "direction",
+        "D": "directed"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "director",
+      "explanation": "Mẫu câu S + V + O + C (chức danh không cần mạo từ sau 'elect').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-003",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "advanced",
+      "question": "___ the budget was approved, the team began hiring.",
+      "options": {
+        "A": "Because",
+        "B": "Because of",
+        "C": "Due to",
+        "D": "Despite"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "Because",
+      "explanation": "'Because' nối mệnh đề phụ thuộc đầy đủ S + V với mệnh đề chính.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-004",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "beginner",
+      "question": "HR sent ___ an invitation to the orientation.",
+      "options": {
+        "A": "all new hires",
+        "B": "to all new hires",
+        "C": "for all new hires",
+        "D": "with all new hires"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "all new hires",
+      "explanation": "Mẫu S + V + IO + DO: 'sent all new hires an invitation'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-005",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "intermediate",
+      "question": "The quarterly sales report ___ by the finance team yesterday.",
+      "options": {
+        "A": "was finalized",
+        "B": "finalizing",
+        "C": "to finalize",
+        "D": "finalization"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "was finalized",
+      "explanation": "Câu cần động từ chia thì chính (finite verb) ở quá khứ bị động.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-006",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "advanced",
+      "question": "The ___ collected from the customer survey was very useful.",
+      "options": {
+        "A": "feedback",
+        "B": "feedbacks",
+        "C": "a feedback",
+        "D": "many feedback"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "feedback",
+      "explanation": "Feedback là danh từ không đếm được, chia động từ số ít 'was'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-007",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "beginner",
+      "question": "The CEO wrote the annual welcome letter ___.",
+      "options": {
+        "A": "himself",
+        "B": "him",
+        "C": "his",
+        "D": "he"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "himself",
+      "explanation": "Đại từ phản thân 'himself' dùng để nhấn mạnh chính CEO đã viết.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-008",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "intermediate",
+      "question": "We booked a ___ conference room for the regional summit.",
+      "options": {
+        "A": "three-day",
+        "B": "three-days",
+        "C": "three day's",
+        "D": "third-days"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "three-day",
+      "explanation": "Danh từ ghép bổ nghĩa ('three-day') luôn để ở dạng số ít.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-009",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "advanced",
+      "question": "This laptop is mine, and the one on the desk is ___.",
+      "options": {
+        "A": "theirs",
+        "B": "their",
+        "C": "them",
+        "D": "themselves"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "theirs",
+      "explanation": "Đại từ sở hữu 'theirs' thay cho 'their laptop'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-010",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "beginner",
+      "question": "One branch is in Hanoi, and ___ is in Da Nang.",
+      "options": {
+        "A": "the other",
+        "B": "another",
+        "C": "others",
+        "D": "other"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "the other",
+      "explanation": "'The other' chỉ cái còn lại trong hai đối tượng xác định.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-011",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "intermediate",
+      "question": "The marketing proposal looks very ___ to investors.",
+      "options": {
+        "A": "promising",
+        "B": "promisingly",
+        "C": "promised",
+        "D": "promise"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "promising",
+      "explanation": "Sau linking verb 'looks' dùng tính từ ('promising'), không dùng trạng từ.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-012",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "advanced",
+      "question": "This new accounting software is ___ recommended by auditors.",
+      "options": {
+        "A": "highly",
+        "B": "high",
+        "C": "height",
+        "D": "higher"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "highly",
+      "explanation": "'Highly' mang nghĩa 'rất, ở mức độ cao' bổ nghĩa cho 'recommended'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-013",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "beginner",
+      "question": "She ___ ever misses a morning stand-up meeting.",
+      "options": {
+        "A": "hardly",
+        "B": "hard",
+        "C": "harder",
+        "D": "hardness"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "hardly",
+      "explanation": "'Hardly ever' = hầu như không bao giờ (khác với 'hard' = chăm chỉ).",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-014",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "intermediate",
+      "question": "I am very ___ in applying for the project coordinator role.",
+      "options": {
+        "A": "interested",
+        "B": "interesting",
+        "C": "interest",
+        "D": "interestingly"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "interested",
+      "explanation": "Tính từ phân từ '-ed' ('interested') chỉ cảm xúc của người.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-015",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "advanced",
+      "question": "Our receptionist is always ___ and helpful to visitors.",
+      "options": {
+        "A": "friendly",
+        "B": "friend",
+        "C": "friendship",
+        "D": "befriend"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "friendly",
+      "explanation": "'Friendly' có đuôi '-ly' nhưng là tính từ, đứng sau 'be'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-016",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "beginner",
+      "question": "I ___ the exact details of the new reimbursement policy.",
+      "options": {
+        "A": "know",
+        "B": "am knowing",
+        "C": "knowing",
+        "D": "known"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "know",
+      "explanation": "'Know' là stative verb (động từ trạng thái), không chia tiếp diễn.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-017",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "intermediate",
+      "question": "The proposal ___ last week has already been approved.",
+      "options": {
+        "A": "submitted",
+        "B": "submitting",
+        "C": "was submitted",
+        "D": "submits"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "submitted",
+      "explanation": "Câu đã có động từ chính 'has been approved', nên cần non-finite V3 bị động 'submitted'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-018",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "advanced",
+      "question": "Did the warehouse ___ the replacement parts on time?",
+      "options": {
+        "A": "ship",
+        "B": "shipped",
+        "C": "shipping",
+        "D": "ships"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "ship",
+      "explanation": "Sau trợ động từ 'Did' bắt buộc dùng động từ nguyên mẫu V0 ('ship').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-019",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "beginner",
+      "question": "This department ___ of twelve full-time engineers.",
+      "options": {
+        "A": "consists",
+        "B": "is consisting",
+        "C": "consist",
+        "D": "consisting"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "consists",
+      "explanation": "'Consist of' là stative verb, chia hiện tại đơn số ít 'consists'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-020",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "intermediate",
+      "question": "___ the quarterly numbers carefully, the CFO spotted an error.",
+      "options": {
+        "A": "Reviewing",
+        "B": "Reviewed",
+        "C": "Reviews",
+        "D": "Review"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "Reviewing",
+      "explanation": "Chủ ngữ 'the CFO' tự thực hiện hành động → present participle 'Reviewing'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-021",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "advanced",
+      "question": "Please notify the front desk as soon as the guest ___.",
+      "options": {
+        "A": "arrives",
+        "B": "will arrive",
+        "C": "arrived",
+        "D": "is arriving"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "arrives",
+      "explanation": "Trong mệnh đề thời gian chỉ tương lai ('as soon as'), dùng Present Simple, không dùng 'will'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-022",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "beginner",
+      "question": "By the time the director arrived, we ___ the presentation.",
+      "options": {
+        "A": "had finished",
+        "B": "have finished",
+        "C": "finish",
+        "D": "will finish"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "had finished",
+      "explanation": "Hành động hoàn tất trước một mốc quá khứ ('arrived') → Past Perfect ('had finished').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-023",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "intermediate",
+      "question": "By next December, the company ___ over 500 staff.",
+      "options": {
+        "A": "will have hired",
+        "B": "has hired",
+        "C": "hired",
+        "D": "hires"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "will have hired",
+      "explanation": "Hành động sẽ hoàn tất trước một mốc tương lai ('By next December') → Future Perfect.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-024",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "advanced",
+      "question": "Ms. Linh ___ for this logistics firm since 2020.",
+      "options": {
+        "A": "has worked",
+        "B": "worked",
+        "C": "works",
+        "D": "had worked"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "has worked",
+      "explanation": "Hành động bắt đầu năm 2020 và kéo dài đến hiện tại ('since 2020') → Present Perfect.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-025",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "beginner",
+      "question": "While I ___ the invoice, the printer suddenly jammed.",
+      "options": {
+        "A": "was printing",
+        "B": "printed",
+        "C": "print",
+        "D": "have printed"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "was printing",
+      "explanation": "Hành động đang diễn ra làm nền trong quá khứ → Past Continuous ('was printing').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-026",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "intermediate",
+      "question": "The list of approved office suppliers ___ updated every quarter.",
+      "options": {
+        "A": "is",
+        "B": "are",
+        "C": "were",
+        "D": "have"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "is",
+      "explanation": "Chủ ngữ chính là 'The list' (số ít), không chia theo 'suppliers' sau giới từ 'of'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-027",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "advanced",
+      "question": "Neither the manager nor the technicians ___ aware of the outage.",
+      "options": {
+        "A": "were",
+        "B": "was",
+        "C": "is",
+        "D": "has been"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "were",
+      "explanation": "'Neither A nor B' chia động từ theo chủ ngữ gần nhất ('the technicians' → số nhiều).",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-028",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "beginner",
+      "question": "The director, along with two assistants, ___ attending the expo.",
+      "options": {
+        "A": "is",
+        "B": "are",
+        "C": "were",
+        "D": "have"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "is",
+      "explanation": "'Along with' chia theo chủ ngữ đứng trước ('The director' → số ít).",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-029",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "intermediate",
+      "question": "Submitting expense claims on time ___ mandatory for all staff.",
+      "options": {
+        "A": "is",
+        "B": "are",
+        "C": "were",
+        "D": "be"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "is",
+      "explanation": "Gerund ('Submitting...') làm chủ ngữ luôn chia động từ số ít ('is').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-030",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "advanced",
+      "question": "Fifty percent of the annual budget ___ already been allocated.",
+      "options": {
+        "A": "has",
+        "B": "have",
+        "C": "are",
+        "D": "were"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "has",
+      "explanation": "'Budget' là danh từ không đếm được nên 50% của nó chia số ít ('has').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-031",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "beginner",
+      "question": "All travel reimbursement forms must ___ by Friday.",
+      "options": {
+        "A": "be submitted",
+        "B": "submit",
+        "C": "submitting",
+        "D": "have submitted"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "be submitted",
+      "explanation": "Modal passive: 'must + be + V3' ('must be submitted').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-032",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "intermediate",
+      "question": "We had the main conference room ___ before the client visit.",
+      "options": {
+        "A": "repainted",
+        "B": "repaint",
+        "C": "repainting",
+        "D": "to repaint"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "repainted",
+      "explanation": "Causative passive: 'have + something + V3' ('had the room repainted').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-033",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "advanced",
+      "question": "The main lobby ___ renovated this week, so please use the side door.",
+      "options": {
+        "A": "is being",
+        "B": "is",
+        "C": "has",
+        "D": "was"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "is being",
+      "explanation": "Hiện tại tiếp diễn bị động: 'is being + V3'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-034",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "beginner",
+      "question": "Quarterly revenue is expected ___ by 10% next year.",
+      "options": {
+        "A": "to rise",
+        "B": "rising",
+        "C": "risen",
+        "D": "rose"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "to rise",
+      "explanation": "Reporting passive: 'is expected + to V'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-035",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "intermediate",
+      "question": "The new policy was approved ___ the executive board.",
+      "options": {
+        "A": "by",
+        "B": "with",
+        "C": "from",
+        "D": "at"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "by",
+      "explanation": "Tác nhân thực hiện hành động trong câu bị động dùng giới từ 'by'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-036",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "advanced",
+      "question": "The supervisor let the interns ___ early on Friday.",
+      "options": {
+        "A": "leave",
+        "B": "to leave",
+        "C": "leaving",
+        "D": "left"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "leave",
+      "explanation": "Sau 'let + Object' dùng bare infinitive V0 không 'to' ('leave').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-037",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "beginner",
+      "question": "We are fully committed to ___ our customer response time.",
+      "options": {
+        "A": "improving",
+        "B": "improve",
+        "C": "improved",
+        "D": "improvement"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "improving",
+      "explanation": "Trong 'be committed to', 'to' là giới từ nên đi với V-ing ('improving').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-038",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "intermediate",
+      "question": "We regret ___ you that the seminar has been postponed.",
+      "options": {
+        "A": "to inform",
+        "B": "informing",
+        "C": "informed",
+        "D": "inform"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "to inform",
+      "explanation": "'Regret to inform' = lấy làm tiếc khi phải thông báo.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-039",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "advanced",
+      "question": "Please avoid ___ personal devices to the secure server.",
+      "options": {
+        "A": "connecting",
+        "B": "to connect",
+        "C": "connect",
+        "D": "connected"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "connecting",
+      "explanation": "Sau 'avoid' bắt buộc dùng V-ing ('connecting').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-040",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "beginner",
+      "question": "The supplier agreed ___ the defective units at no cost.",
+      "options": {
+        "A": "to replace",
+        "B": "replacing",
+        "C": "replace",
+        "D": "replaced"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "to replace",
+      "explanation": "Sau 'agree' dùng to-infinitive ('to replace').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-041",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "intermediate",
+      "question": "The client to ___ we sent the revised contract replied today.",
+      "options": {
+        "A": "whom",
+        "B": "who",
+        "C": "that",
+        "D": "which"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "whom",
+      "explanation": "Sau giới từ ('to') chỉ người bắt buộc dùng 'whom'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-042",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "advanced",
+      "question": "The startup ___ headquarters are in Da Nang won the award.",
+      "options": {
+        "A": "whose",
+        "B": "which",
+        "C": "where",
+        "D": "that"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "whose",
+      "explanation": "'Whose + danh từ' chỉ sở hữu cho cả tổ chức/vật.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-043",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "beginner",
+      "question": "This is the branch office ___ our design team works.",
+      "options": {
+        "A": "where",
+        "B": "which",
+        "C": "who",
+        "D": "what"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "where",
+      "explanation": "Mệnh đề sau đầy đủ S + V ('our design team works') → trạng từ quan hệ 'where'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-044",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "intermediate",
+      "question": "Mr. Tan was the first engineer ___ the network bug.",
+      "options": {
+        "A": "to fix",
+        "B": "fixing",
+        "C": "fixed",
+        "D": "fixes"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "to fix",
+      "explanation": "Rút gọn mệnh đề quan hệ sau số thứ tự ('the first') dùng 'to V'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-045",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "advanced",
+      "question": "The brochure, ___ was printed yesterday, contains a typo.",
+      "options": {
+        "A": "which",
+        "B": "that",
+        "C": "where",
+        "D": "who"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "which",
+      "explanation": "Mệnh đề quan hệ không xác định (sau dấu phẩy) không dùng 'that', dùng 'which'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-046",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "beginner",
+      "question": "Sales grew by 15%; ___, operating costs also rose.",
+      "options": {
+        "A": "however",
+        "B": "but",
+        "C": "although",
+        "D": "despite"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "however",
+      "explanation": "Sau dấu chấm phẩy `;` và trước dấu phẩy `,` dùng trạng từ liên kết 'however'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-047",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "intermediate",
+      "question": "___ you need further assistance, please contact our help desk.",
+      "options": {
+        "A": "Should",
+        "B": "If",
+        "C": "Unless",
+        "D": "Had"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "Should",
+      "explanation": "Đảo ngữ điều kiện loại 1: 'Should + S + V0' = 'If you should need...'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-048",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "advanced",
+      "question": "HR recommended that every candidate ___ two references.",
+      "options": {
+        "A": "provide",
+        "B": "provides",
+        "C": "provided",
+        "D": "providing"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "provide",
+      "explanation": "Thức giả định (Subjunctive): 'recommend that + S + V0' ('provide').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-049",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "beginner",
+      "question": "Not only ___ the deadline, but the team also came in under budget.",
+      "options": {
+        "A": "did they meet",
+        "B": "they met",
+        "C": "met they",
+        "D": "they did meet"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "did they meet",
+      "explanation": "Đảo ngữ với 'Not only' đầu câu: 'Not only + did + S + V0'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-050",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "intermediate",
+      "question": "The position requires organizing events, managing budgets, and ___ reports.",
+      "options": {
+        "A": "writing",
+        "B": "to write",
+        "C": "write",
+        "D": "written"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "writing",
+      "explanation": "Cấu trúc song song (Parallel structure): 'organizing, managing, and writing'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-051",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The new software ___ very reliable during stress testing.",
+      "options": {
+        "A": "to seem",
+        "B": "seems",
+        "C": "seemingly",
+        "D": "seemedly"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "seems",
+      "explanation": "Sau chủ ngữ số ít cần động từ nối chia thì ('seems') trước tính từ 'reliable'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-052",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The board of directors elected Ms. Hoa ___.",
+      "options": {
+        "A": "direction",
+        "B": "directed",
+        "C": "director",
+        "D": "directly"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "director",
+      "explanation": "Mẫu câu S + V + O + C (chức danh không cần mạo từ sau 'elect').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-053",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] ___ the budget was approved, the team began hiring.",
+      "options": {
+        "A": "Because of",
+        "B": "Due to",
+        "C": "Despite",
+        "D": "Because"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "Because",
+      "explanation": "'Because' nối mệnh đề phụ thuộc đầy đủ S + V với mệnh đề chính.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-054",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] HR sent ___ an invitation to the orientation.",
+      "options": {
+        "A": "with all new hires",
+        "B": "all new hires",
+        "C": "to all new hires",
+        "D": "for all new hires"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "all new hires",
+      "explanation": "Mẫu S + V + IO + DO: 'sent all new hires an invitation'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-055",
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "topic": "sentence_structure",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The quarterly sales report ___ by the finance team yesterday.",
+      "options": {
+        "A": "to finalize",
+        "B": "finalization",
+        "C": "was finalized",
+        "D": "finalizing"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "was finalized",
+      "explanation": "Câu cần động từ chia thì chính (finite verb) ở quá khứ bị động.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sentence_structure trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-056",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The ___ collected from the customer survey was very useful.",
+      "options": {
+        "A": "feedbacks",
+        "B": "a feedback",
+        "C": "many feedback",
+        "D": "feedback"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "feedback",
+      "explanation": "Feedback là danh từ không đếm được, chia động từ số ít 'was'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-057",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The CEO wrote the annual welcome letter ___.",
+      "options": {
+        "A": "he",
+        "B": "himself",
+        "C": "him",
+        "D": "his"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "himself",
+      "explanation": "Đại từ phản thân 'himself' dùng để nhấn mạnh chính CEO đã viết.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-058",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] We booked a ___ conference room for the regional summit.",
+      "options": {
+        "A": "three day's",
+        "B": "third-days",
+        "C": "three-day",
+        "D": "three-days"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "three-day",
+      "explanation": "Danh từ ghép bổ nghĩa ('three-day') luôn để ở dạng số ít.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-059",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] This laptop is mine, and the one on the desk is ___.",
+      "options": {
+        "A": "their",
+        "B": "them",
+        "C": "themselves",
+        "D": "theirs"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "theirs",
+      "explanation": "Đại từ sở hữu 'theirs' thay cho 'their laptop'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-060",
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "topic": "nouns_pronouns",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] One branch is in Hanoi, and ___ is in Da Nang.",
+      "options": {
+        "A": "other",
+        "B": "the other",
+        "C": "another",
+        "D": "others"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "the other",
+      "explanation": "'The other' chỉ cái còn lại trong hai đối tượng xác định.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm nouns_pronouns trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-061",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The marketing proposal looks very ___ to investors.",
+      "options": {
+        "A": "promised",
+        "B": "promise",
+        "C": "promising",
+        "D": "promisingly"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "promising",
+      "explanation": "Sau linking verb 'looks' dùng tính từ ('promising'), không dùng trạng từ.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-062",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] This new accounting software is ___ recommended by auditors.",
+      "options": {
+        "A": "high",
+        "B": "height",
+        "C": "higher",
+        "D": "highly"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "highly",
+      "explanation": "'Highly' mang nghĩa 'rất, ở mức độ cao' bổ nghĩa cho 'recommended'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-063",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] She ___ ever misses a morning stand-up meeting.",
+      "options": {
+        "A": "hardness",
+        "B": "hardly",
+        "C": "hard",
+        "D": "harder"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "hardly",
+      "explanation": "'Hardly ever' = hầu như không bao giờ (khác với 'hard' = chăm chỉ).",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-064",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] I am very ___ in applying for the project coordinator role.",
+      "options": {
+        "A": "interest",
+        "B": "interestingly",
+        "C": "interested",
+        "D": "interesting"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "interested",
+      "explanation": "Tính từ phân từ '-ed' ('interested') chỉ cảm xúc của người.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-065",
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "topic": "adj_adv",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] Our receptionist is always ___ and helpful to visitors.",
+      "options": {
+        "A": "friend",
+        "B": "friendship",
+        "C": "befriend",
+        "D": "friendly"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "friendly",
+      "explanation": "'Friendly' có đuôi '-ly' nhưng là tính từ, đứng sau 'be'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm adj_adv trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-066",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] I ___ the exact details of the new reimbursement policy.",
+      "options": {
+        "A": "known",
+        "B": "know",
+        "C": "am knowing",
+        "D": "knowing"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "know",
+      "explanation": "'Know' là stative verb (động từ trạng thái), không chia tiếp diễn.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-067",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The proposal ___ last week has already been approved.",
+      "options": {
+        "A": "was submitted",
+        "B": "submits",
+        "C": "submitted",
+        "D": "submitting"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "submitted",
+      "explanation": "Câu đã có động từ chính 'has been approved', nên cần non-finite V3 bị động 'submitted'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-068",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] Did the warehouse ___ the replacement parts on time?",
+      "options": {
+        "A": "shipped",
+        "B": "shipping",
+        "C": "ships",
+        "D": "ship"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "ship",
+      "explanation": "Sau trợ động từ 'Did' bắt buộc dùng động từ nguyên mẫu V0 ('ship').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-069",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] This department ___ of twelve full-time engineers.",
+      "options": {
+        "A": "consisting",
+        "B": "consists",
+        "C": "is consisting",
+        "D": "consist"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "consists",
+      "explanation": "'Consist of' là stative verb, chia hiện tại đơn số ít 'consists'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-070",
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "topic": "verbs_aux",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] ___ the quarterly numbers carefully, the CFO spotted an error.",
+      "options": {
+        "A": "Reviews",
+        "B": "Review",
+        "C": "Reviewing",
+        "D": "Reviewed"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "Reviewing",
+      "explanation": "Chủ ngữ 'the CFO' tự thực hiện hành động → present participle 'Reviewing'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm verbs_aux trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-071",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] Please notify the front desk as soon as the guest ___.",
+      "options": {
+        "A": "will arrive",
+        "B": "arrived",
+        "C": "is arriving",
+        "D": "arrives"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "arrives",
+      "explanation": "Trong mệnh đề thời gian chỉ tương lai ('as soon as'), dùng Present Simple, không dùng 'will'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-072",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] By the time the director arrived, we ___ the presentation.",
+      "options": {
+        "A": "will finish",
+        "B": "had finished",
+        "C": "have finished",
+        "D": "finish"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "had finished",
+      "explanation": "Hành động hoàn tất trước một mốc quá khứ ('arrived') → Past Perfect ('had finished').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-073",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] By next December, the company ___ over 500 staff.",
+      "options": {
+        "A": "hired",
+        "B": "hires",
+        "C": "will have hired",
+        "D": "has hired"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "will have hired",
+      "explanation": "Hành động sẽ hoàn tất trước một mốc tương lai ('By next December') → Future Perfect.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-074",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] Ms. Linh ___ for this logistics firm since 2020.",
+      "options": {
+        "A": "worked",
+        "B": "works",
+        "C": "had worked",
+        "D": "has worked"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "has worked",
+      "explanation": "Hành động bắt đầu năm 2020 và kéo dài đến hiện tại ('since 2020') → Present Perfect.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-075",
+      "knowledge_id": "KB-30-TENSES-12",
+      "topic": "tenses",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] While I ___ the invoice, the printer suddenly jammed.",
+      "options": {
+        "A": "have printed",
+        "B": "was printing",
+        "C": "printed",
+        "D": "print"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "was printing",
+      "explanation": "Hành động đang diễn ra làm nền trong quá khứ → Past Continuous ('was printing').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm tenses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-076",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The list of approved office suppliers ___ updated every quarter.",
+      "options": {
+        "A": "were",
+        "B": "have",
+        "C": "is",
+        "D": "are"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "is",
+      "explanation": "Chủ ngữ chính là 'The list' (số ít), không chia theo 'suppliers' sau giới từ 'of'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-077",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] Neither the manager nor the technicians ___ aware of the outage.",
+      "options": {
+        "A": "was",
+        "B": "is",
+        "C": "has been",
+        "D": "were"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "were",
+      "explanation": "'Neither A nor B' chia động từ theo chủ ngữ gần nhất ('the technicians' → số nhiều).",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-078",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The director, along with two assistants, ___ attending the expo.",
+      "options": {
+        "A": "have",
+        "B": "is",
+        "C": "are",
+        "D": "were"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "is",
+      "explanation": "'Along with' chia theo chủ ngữ đứng trước ('The director' → số ít).",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-079",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] Submitting expense claims on time ___ mandatory for all staff.",
+      "options": {
+        "A": "were",
+        "B": "be",
+        "C": "is",
+        "D": "are"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "is",
+      "explanation": "Gerund ('Submitting...') làm chủ ngữ luôn chia động từ số ít ('is').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-080",
+      "knowledge_id": "KB-31-SVA",
+      "topic": "sva",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] Fifty percent of the annual budget ___ already been allocated.",
+      "options": {
+        "A": "have",
+        "B": "are",
+        "C": "were",
+        "D": "has"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "has",
+      "explanation": "'Budget' là danh từ không đếm được nên 50% của nó chia số ít ('has').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm sva trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-081",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] All travel reimbursement forms must ___ by Friday.",
+      "options": {
+        "A": "have submitted",
+        "B": "be submitted",
+        "C": "submit",
+        "D": "submitting"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "be submitted",
+      "explanation": "Modal passive: 'must + be + V3' ('must be submitted').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-082",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] We had the main conference room ___ before the client visit.",
+      "options": {
+        "A": "repainting",
+        "B": "to repaint",
+        "C": "repainted",
+        "D": "repaint"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "repainted",
+      "explanation": "Causative passive: 'have + something + V3' ('had the room repainted').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-083",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The main lobby ___ renovated this week, so please use the side door.",
+      "options": {
+        "A": "is",
+        "B": "has",
+        "C": "was",
+        "D": "is being"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "is being",
+      "explanation": "Hiện tại tiếp diễn bị động: 'is being + V3'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-084",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] Quarterly revenue is expected ___ by 10% next year.",
+      "options": {
+        "A": "rose",
+        "B": "to rise",
+        "C": "rising",
+        "D": "risen"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "to rise",
+      "explanation": "Reporting passive: 'is expected + to V'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-085",
+      "knowledge_id": "KB-32-PASSIVE",
+      "topic": "passive",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The new policy was approved ___ the executive board.",
+      "options": {
+        "A": "from",
+        "B": "at",
+        "C": "by",
+        "D": "with"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "by",
+      "explanation": "Tác nhân thực hiện hành động trong câu bị động dùng giới từ 'by'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm passive trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-086",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The supervisor let the interns ___ early on Friday.",
+      "options": {
+        "A": "to leave",
+        "B": "leaving",
+        "C": "left",
+        "D": "leave"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "leave",
+      "explanation": "Sau 'let + Object' dùng bare infinitive V0 không 'to' ('leave').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-087",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] We are fully committed to ___ our customer response time.",
+      "options": {
+        "A": "improvement",
+        "B": "improving",
+        "C": "improve",
+        "D": "improved"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "improving",
+      "explanation": "Trong 'be committed to', 'to' là giới từ nên đi với V-ing ('improving').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-088",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] We regret ___ you that the seminar has been postponed.",
+      "options": {
+        "A": "informed",
+        "B": "inform",
+        "C": "to inform",
+        "D": "informing"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "to inform",
+      "explanation": "'Regret to inform' = lấy làm tiếc khi phải thông báo.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-089",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] Please avoid ___ personal devices to the secure server.",
+      "options": {
+        "A": "to connect",
+        "B": "connect",
+        "C": "connected",
+        "D": "connecting"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "connecting",
+      "explanation": "Sau 'avoid' bắt buộc dùng V-ing ('connecting').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-090",
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "topic": "gerunds_inf",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The supplier agreed ___ the defective units at no cost.",
+      "options": {
+        "A": "replaced",
+        "B": "to replace",
+        "C": "replacing",
+        "D": "replace"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "to replace",
+      "explanation": "Sau 'agree' dùng to-infinitive ('to replace').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm gerunds_inf trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-091",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The client to ___ we sent the revised contract replied today.",
+      "options": {
+        "A": "that",
+        "B": "which",
+        "C": "whom",
+        "D": "who"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "whom",
+      "explanation": "Sau giới từ ('to') chỉ người bắt buộc dùng 'whom'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-092",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The startup ___ headquarters are in Da Nang won the award.",
+      "options": {
+        "A": "which",
+        "B": "where",
+        "C": "that",
+        "D": "whose"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "whose",
+      "explanation": "'Whose + danh từ' chỉ sở hữu cho cả tổ chức/vật.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-093",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] This is the branch office ___ our design team works.",
+      "options": {
+        "A": "what",
+        "B": "where",
+        "C": "which",
+        "D": "who"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "where",
+      "explanation": "Mệnh đề sau đầy đủ S + V ('our design team works') → trạng từ quan hệ 'where'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-094",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] Mr. Tan was the first engineer ___ the network bug.",
+      "options": {
+        "A": "fixed",
+        "B": "fixes",
+        "C": "to fix",
+        "D": "fixing"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "to fix",
+      "explanation": "Rút gọn mệnh đề quan hệ sau số thứ tự ('the first') dùng 'to V'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-095",
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "topic": "relative_clauses",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] The brochure, ___ was printed yesterday, contains a typo.",
+      "options": {
+        "A": "that",
+        "B": "where",
+        "C": "who",
+        "D": "which"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "which",
+      "explanation": "Mệnh đề quan hệ không xác định (sau dấu phẩy) không dùng 'that', dùng 'which'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm relative_clauses trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-096",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] Sales grew by 15%; ___, operating costs also rose.",
+      "options": {
+        "A": "despite",
+        "B": "however",
+        "C": "but",
+        "D": "although"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "however",
+      "explanation": "Sau dấu chấm phẩy `;` và trước dấu phẩy `,` dùng trạng từ liên kết 'however'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-097",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] ___ you need further assistance, please contact our help desk.",
+      "options": {
+        "A": "Unless",
+        "B": "Had",
+        "C": "Should",
+        "D": "If"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "Should",
+      "explanation": "Đảo ngữ điều kiện loại 1: 'Should + S + V0' = 'If you should need...'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-098",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] HR recommended that every candidate ___ two references.",
+      "options": {
+        "A": "provides",
+        "B": "provided",
+        "C": "providing",
+        "D": "provide"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "provide",
+      "explanation": "Thức giả định (Subjunctive): 'recommend that + S + V0' ('provide').",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-099",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "intermediate",
+      "question": "[Practice Set B] Not only ___ the deadline, but the team also came in under budget.",
+      "options": {
+        "A": "they did meet",
+        "B": "did they meet",
+        "C": "they met",
+        "D": "met they"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "did they meet",
+      "explanation": "Đảo ngữ với 'Not only' đầu câu: 'Not only + did + S + V0'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14B-100",
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "topic": "conjunctions_p1",
+      "difficulty": "advanced",
+      "question": "[Practice Set B] The position requires organizing events, managing budgets, and ___ reports.",
+      "options": {
+        "A": "write",
+        "B": "written",
+        "C": "writing",
+        "D": "to write"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "writing",
+      "explanation": "Cấu trúc song song (Parallel structure): 'organizing, managing, and writing'.",
+      "hint": "Kiểm tra quy tắc trọng tâm trong nhóm conjunctions_p1 trước khi chọn đáp án."
+    }
+  ]
+}

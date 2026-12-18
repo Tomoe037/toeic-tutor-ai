@@ -1,0 +1,1697 @@
+{
+  "version": "v1.4-phase-c",
+  "count": 70,
+  "lexemes": [
+    {
+      "lexeme_id": "LEX-001",
+      "headword": "apply",
+      "lemma": "apply",
+      "pos": "verb",
+      "topic_ids": [
+        "T01",
+        "T08",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-001-1",
+          "vi_meaning": "nộp đơn xin (việc/hoàn tiền)",
+          "en_definition": "to make a formal request",
+          "example": "She applied for the analyst role.",
+          "vi_translation": "Cô ấy đã nộp đơn vị trí chuyên viên phân tích."
+        },
+        {
+          "sense_id": "SEN-001-2",
+          "vi_meaning": "áp dụng (quy định/giảm giá)",
+          "en_definition": "to put a rule or discount into effect",
+          "example": "The store applied a 15% discount.",
+          "vi_translation": "Cửa hàng đã áp dụng mức giảm 15%."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-002",
+      "headword": "applicant",
+      "lemma": "applicant",
+      "pos": "noun",
+      "topic_ids": [
+        "T01"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-002-1",
+          "vi_meaning": "ứng viên",
+          "en_definition": "a person who formally applies for a job",
+          "example": "Over 80 applicants submitted resumes.",
+          "vi_translation": "Hơn 80 ứng viên đã nộp hồ sơ."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-003",
+      "headword": "recruit",
+      "lemma": "recruit",
+      "pos": "verb",
+      "topic_ids": [
+        "T01",
+        "T06"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-003-1",
+          "vi_meaning": "tuyển dụng",
+          "en_definition": "to find new people to join a company",
+          "example": "We plan to recruit five engineers.",
+          "vi_translation": "Chúng tôi dự định tuyển năm kỹ sư."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-004",
+      "headword": "qualification",
+      "lemma": "qualification",
+      "pos": "noun",
+      "topic_ids": [
+        "T01",
+        "T05"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-004-1",
+          "vi_meaning": "bằng cấp, trình độ chuyên môn",
+          "en_definition": "an official record or skill needed for a job",
+          "example": "Check the qualifications before applying.",
+          "vi_translation": "Kiểm tra yêu cầu trình độ trước khi nộp đơn."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-005",
+      "headword": "probation",
+      "lemma": "probation",
+      "pos": "noun",
+      "topic_ids": [
+        "T01",
+        "T06"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-005-1",
+          "vi_meaning": "thời gian thử việc",
+          "en_definition": "a trial period for a new employee",
+          "example": "New hires complete a 60-day probation.",
+          "vi_translation": "Nhân viên mới hoàn thành 60 ngày thử việc."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-006",
+      "headword": "deadline",
+      "lemma": "deadline",
+      "pos": "noun",
+      "topic_ids": [
+        "T02",
+        "T03"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-006-1",
+          "vi_meaning": "hạn chót",
+          "en_definition": "the latest time to complete a task",
+          "example": "We must meet the Friday deadline.",
+          "vi_translation": "Chúng ta phải kịp hạn chót thứ Sáu."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-007",
+      "headword": "submit",
+      "lemma": "submit",
+      "pos": "verb",
+      "topic_ids": [
+        "T02",
+        "T04",
+        "T10"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-007-1",
+          "vi_meaning": "nộp, trình lên",
+          "en_definition": "to hand in a document formally",
+          "example": "Please submit your expense report.",
+          "vi_translation": "Vui lòng nộp báo cáo chi phí."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-008",
+      "headword": "colleague",
+      "lemma": "colleague",
+      "pos": "noun",
+      "topic_ids": [
+        "T02"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-008-1",
+          "vi_meaning": "đồng nghiệp",
+          "en_definition": "a person you work with",
+          "example": "She shared the file with her colleagues.",
+          "vi_translation": "Cô ấy chia sẻ tệp với đồng nghiệp."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-009",
+      "headword": "agenda",
+      "lemma": "agenda",
+      "pos": "noun",
+      "topic_ids": [
+        "T03"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-009-1",
+          "vi_meaning": "chương trình nghị sự",
+          "en_definition": "a list of items to discuss at a meeting",
+          "example": "Review the agenda before the call.",
+          "vi_translation": "Xem lại chương trình họp trước cuộc gọi."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-010",
+      "headword": "postpone",
+      "lemma": "postpone",
+      "pos": "verb",
+      "topic_ids": [
+        "T03",
+        "T19"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-010-1",
+          "vi_meaning": "trì hoãn",
+          "en_definition": "to delay an event to a later time",
+          "example": "They postponed the launch until May.",
+          "vi_translation": "Họ hoãn buổi ra mắt đến tháng Năm."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-011",
+      "headword": "minutes",
+      "lemma": "minutes",
+      "pos": "noun",
+      "topic_ids": [
+        "T03"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-011-1",
+          "vi_meaning": "biên bản cuộc họp",
+          "en_definition": "official written notes of a meeting",
+          "example": "Ms. Lan took the meeting minutes.",
+          "vi_translation": "Chị Lan ghi biên bản cuộc họp."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-012",
+      "headword": "address",
+      "lemma": "address",
+      "pos": "verb",
+      "topic_ids": [
+        "T03",
+        "T04",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-012-1",
+          "vi_meaning": "giải quyết (vấn đề)",
+          "en_definition": "to deal with a problem or issue",
+          "example": "Management addressed the safety concern.",
+          "vi_translation": "Ban lãnh đạo đã giải quyết lo ngại an toàn."
+        },
+        {
+          "sense_id": "SEN-012-2",
+          "vi_meaning": "phát biểu trước đám đông",
+          "en_definition": "to speak formally to an audience",
+          "example": "The CEO addressed all staff.",
+          "vi_translation": "Tổng giám đốc phát biểu trước toàn thể nhân viên."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-013",
+      "headword": "address",
+      "lemma": "address",
+      "pos": "noun",
+      "topic_ids": [
+        "T04",
+        "T13"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-013-1",
+          "vi_meaning": "địa chỉ",
+          "en_definition": "details of where a place is located",
+          "example": "Confirm your shipping address.",
+          "vi_translation": "Xác nhận địa chỉ giao hàng của bạn."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-014",
+      "headword": "inquire",
+      "lemma": "inquire",
+      "pos": "verb",
+      "topic_ids": [
+        "T04",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-014-1",
+          "vi_meaning": "hỏi thăm, yêu cầu thông tin",
+          "en_definition": "to ask formally for information",
+          "example": "Clients inquired about bulk pricing.",
+          "vi_translation": "Khách hàng hỏi về giá mua sỉ."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-015",
+      "headword": "notify",
+      "lemma": "notify",
+      "pos": "verb",
+      "topic_ids": [
+        "T04",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-015-1",
+          "vi_meaning": "thông báo chính thức",
+          "en_definition": "to inform someone officially",
+          "example": "Please notify HR of any changes.",
+          "vi_translation": "Vui lòng thông báo nhân sự nếu có thay đổi."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-016",
+      "headword": "workshop",
+      "lemma": "workshop",
+      "pos": "noun",
+      "topic_ids": [
+        "T05",
+        "T19"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-016-1",
+          "vi_meaning": "hội thảo thực hành",
+          "en_definition": "a practical training session",
+          "example": "All interns attended the Excel workshop.",
+          "vi_translation": "Mọi thực tập sinh đều dự hội thảo Excel."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-017",
+      "headword": "orientation",
+      "lemma": "orientation",
+      "pos": "noun",
+      "topic_ids": [
+        "T01",
+        "T05"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-017-1",
+          "vi_meaning": "buổi định hướng nhân viên mới",
+          "en_definition": "introductory training for new staff",
+          "example": "Orientation begins at 9 AM Monday.",
+          "vi_translation": "Buổi định hướng bắt đầu lúc 9 giờ sáng thứ Hai."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-018",
+      "headword": "supervise",
+      "lemma": "supervise",
+      "pos": "verb",
+      "topic_ids": [
+        "T06"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-018-1",
+          "vi_meaning": "giám sát",
+          "en_definition": "to oversee and direct work",
+          "example": "He supervises a team of ten analysts.",
+          "vi_translation": "Anh ấy giám sát nhóm mười chuyên viên."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-019",
+      "headword": "evaluate",
+      "lemma": "evaluate",
+      "pos": "verb",
+      "topic_ids": [
+        "T06",
+        "T05"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-019-1",
+          "vi_meaning": "đánh giá",
+          "en_definition": "to assess performance or quality",
+          "example": "Managers evaluate staff annually.",
+          "vi_translation": "Quản lý đánh giá nhân viên hàng năm."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-020",
+      "headword": "promote",
+      "lemma": "promote",
+      "pos": "verb",
+      "topic_ids": [
+        "T06",
+        "T07"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-020-1",
+          "vi_meaning": "thăng chức",
+          "en_definition": "to move someone to a higher job rank",
+          "example": "She was promoted to senior manager.",
+          "vi_translation": "Cô ấy được thăng chức quản lý cấp cao."
+        },
+        {
+          "sense_id": "SEN-020-2",
+          "vi_meaning": "quảng bá sản phẩm",
+          "en_definition": "to advertise and encourage sales",
+          "example": "We promoted the new line online.",
+          "vi_translation": "Chúng tôi quảng bá dòng sản phẩm mới trực tuyến."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-021",
+      "headword": "campaign",
+      "lemma": "campaign",
+      "pos": "noun",
+      "topic_ids": [
+        "T07"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-021-1",
+          "vi_meaning": "chiến dịch quảng cáo/tiếp thị",
+          "en_definition": "planned activities to achieve a marketing goal",
+          "example": "The holiday campaign boosted traffic.",
+          "vi_translation": "Chiến dịch mùa lễ đã tăng lượt truy cập."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-022",
+      "headword": "launch",
+      "lemma": "launch",
+      "pos": "verb",
+      "topic_ids": [
+        "T07",
+        "T14"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-022-1",
+          "vi_meaning": "ra mắt, tung ra thị trường",
+          "en_definition": "to introduce a new product",
+          "example": "We will launch the app next month.",
+          "vi_translation": "Chúng tôi sẽ ra mắt ứng dụng tháng tới."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-023",
+      "headword": "brochure",
+      "lemma": "brochure",
+      "pos": "noun",
+      "topic_ids": [
+        "T07",
+        "T19"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-023-1",
+          "vi_meaning": "tờ rơi giới thiệu sản phẩm",
+          "en_definition": "a small booklet with product info",
+          "example": "Pick up a brochure at the booth.",
+          "vi_translation": "Lấy tờ giới thiệu tại gian hàng."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-024",
+      "headword": "purchase",
+      "lemma": "purchase",
+      "pos": "verb",
+      "topic_ids": [
+        "T08"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-024-1",
+          "vi_meaning": "mua sắm (trang trọng)",
+          "en_definition": "to buy something",
+          "example": "Clients can purchase tickets online.",
+          "vi_translation": "Khách hàng có thể mua vé trực tuyến."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-025",
+      "headword": "merchandise",
+      "lemma": "merchandise",
+      "pos": "noun",
+      "topic_ids": [
+        "T08",
+        "T13"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-025-1",
+          "vi_meaning": "hàng hóa (không đếm được)",
+          "en_definition": "goods bought and sold",
+          "example": "All seasonal merchandise is 20% off.",
+          "vi_translation": "Toàn bộ hàng theo mùa giảm 20%."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-026",
+      "headword": "discount",
+      "lemma": "discount",
+      "pos": "noun",
+      "topic_ids": [
+        "T08",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-026-1",
+          "vi_meaning": "khoản giảm giá",
+          "en_definition": "a reduction in usual price",
+          "example": "Members receive a 10% discount.",
+          "vi_translation": "Thành viên nhận mức giảm 10%."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-027",
+      "headword": "refund",
+      "lemma": "refund",
+      "pos": "noun",
+      "topic_ids": [
+        "T09",
+        "T10"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-027-1",
+          "vi_meaning": "khoản tiền hoàn lại",
+          "en_definition": "money returned to a dissatisfied customer",
+          "example": "The store issued a full refund.",
+          "vi_translation": "Cửa hàng đã hoàn tiền toàn bộ."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-028",
+      "headword": "complaint",
+      "lemma": "complaint",
+      "pos": "noun",
+      "topic_ids": [
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-028-1",
+          "vi_meaning": "lời khiếu nại",
+          "en_definition": "a statement that something is unsatisfactory",
+          "example": "Support resolved the complaint quickly.",
+          "vi_translation": "Bộ phận hỗ trợ giải quyết khiếu nại nhanh chóng."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-029",
+      "headword": "warranty",
+      "lemma": "warranty",
+      "pos": "noun",
+      "topic_ids": [
+        "T09",
+        "T14"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-029-1",
+          "vi_meaning": "chế độ bảo hành",
+          "en_definition": "a written guarantee to repair or replace",
+          "example": "The laptop includes a two-year warranty.",
+          "vi_translation": "Máy tính kèm bảo hành hai năm."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-030",
+      "headword": "invoice",
+      "lemma": "invoice",
+      "pos": "noun",
+      "topic_ids": [
+        "T10",
+        "T08"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-030-1",
+          "vi_meaning": "hóa đơn thanh toán",
+          "en_definition": "a bill listing goods/services and cost",
+          "example": "Please pay the invoice within 30 days.",
+          "vi_translation": "Vui lòng thanh toán hóa đơn trong 30 ngày."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-031",
+      "headword": "revenue",
+      "lemma": "revenue",
+      "pos": "noun",
+      "topic_ids": [
+        "T10"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-031-1",
+          "vi_meaning": "doanh thu",
+          "en_definition": "income generated by a business",
+          "example": "Annual revenue rose by 12%.",
+          "vi_translation": "Doanh thu hàng năm tăng 12%."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-032",
+      "headword": "budget",
+      "lemma": "budget",
+      "pos": "noun",
+      "topic_ids": [
+        "T10",
+        "T06"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-032-1",
+          "vi_meaning": "ngân sách",
+          "en_definition": "a financial plan for spending",
+          "example": "The project stayed under budget.",
+          "vi_translation": "Dự án giữ đúng dưới mức ngân sách."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-033",
+      "headword": "reimburse",
+      "lemma": "reimburse",
+      "pos": "verb",
+      "topic_ids": [
+        "T10",
+        "T15"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-033-1",
+          "vi_meaning": "hoàn trả chi phí công tác",
+          "en_definition": "to pay back money spent for work",
+          "example": "The firm reimburses travel expenses.",
+          "vi_translation": "Công ty hoàn trả chi phí đi công tác."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-034",
+      "headword": "audit",
+      "lemma": "audit",
+      "pos": "noun",
+      "topic_ids": [
+        "T10"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-034-1",
+          "vi_meaning": "cuộc kiểm toán",
+          "en_definition": "an official inspection of financial records",
+          "example": "The external audit starts next week.",
+          "vi_translation": "Đợt kiểm toán độc lập bắt đầu tuần tới."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-035",
+      "headword": "transaction",
+      "lemma": "transaction",
+      "pos": "noun",
+      "topic_ids": [
+        "T11",
+        "T10"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-035-1",
+          "vi_meaning": "giao dịch",
+          "en_definition": "an instance of buying/selling or transferring money",
+          "example": "Keep a receipt for every transaction.",
+          "vi_translation": "Giữ biên lai cho mọi giao dịch."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-036",
+      "headword": "deposit",
+      "lemma": "deposit",
+      "pos": "noun",
+      "topic_ids": [
+        "T11",
+        "T18"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-036-1",
+          "vi_meaning": "tiền đặt cọc / tiền gửi ngân hàng",
+          "en_definition": "money paid in advance or placed in a bank",
+          "example": "Tenants pay a one-month deposit.",
+          "vi_translation": "Người thuê đóng một tháng tiền cọc."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-037",
+      "headword": "balance",
+      "lemma": "balance",
+      "pos": "noun",
+      "topic_ids": [
+        "T11",
+        "T10"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-037-1",
+          "vi_meaning": "số dư tài khoản / số tiền còn nợ",
+          "en_definition": "the amount of money in an account or still owed",
+          "example": "Please settle the outstanding balance.",
+          "vi_translation": "Vui lòng thanh toán số dư còn lại."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-038",
+      "headword": "charge",
+      "lemma": "charge",
+      "pos": "verb",
+      "topic_ids": [
+        "T11",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-038-1",
+          "vi_meaning": "tính phí",
+          "en_definition": "to ask an amount of money as price",
+          "example": "The hotel charges $20 for parking.",
+          "vi_translation": "Khách sạn tính phí 20 đô cho đỗ xe."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-039",
+      "headword": "charge",
+      "lemma": "charge",
+      "pos": "noun",
+      "topic_ids": [
+        "T11",
+        "T06"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-039-1",
+          "vi_meaning": "khoản phí",
+          "en_definition": "an amount of money asked for a service",
+          "example": "Delivery is free of charge.",
+          "vi_translation": "Giao hàng hoàn toàn miễn phí."
+        },
+        {
+          "sense_id": "SEN-039-2",
+          "vi_meaning": "trách nhiệm phụ trách (in charge of)",
+          "en_definition": "responsibility for managing",
+          "example": "Ms. An is in charge of billing.",
+          "vi_translation": "Chị An phụ trách bộ phận thanh toán."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-040",
+      "headword": "contract",
+      "lemma": "contract",
+      "pos": "noun",
+      "topic_ids": [
+        "T12"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-040-1",
+          "vi_meaning": "hợp đồng",
+          "en_definition": "a formal legal agreement",
+          "example": "Both parties signed the contract.",
+          "vi_translation": "Cả hai bên đã ký hợp đồng."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-041",
+      "headword": "negotiate",
+      "lemma": "negotiate",
+      "pos": "verb",
+      "topic_ids": [
+        "T12",
+        "T08"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-041-1",
+          "vi_meaning": "đàm phán, thương lượng",
+          "en_definition": "to discuss terms to reach an agreement",
+          "example": "We negotiated a lower shipping rate.",
+          "vi_translation": "Chúng tôi đã đàm phán mức phí vận chuyển thấp hơn."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-042",
+      "headword": "renew",
+      "lemma": "renew",
+      "pos": "verb",
+      "topic_ids": [
+        "T12",
+        "T18"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-042-1",
+          "vi_meaning": "gia hạn",
+          "en_definition": "to extend the validity of a contract/lease",
+          "example": "We decided to renew the office lease.",
+          "vi_translation": "Chúng tôi quyết định gia hạn hợp đồng thuê văn phòng."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-043",
+      "headword": "comply",
+      "lemma": "comply",
+      "pos": "verb",
+      "topic_ids": [
+        "T12",
+        "T14"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-043-1",
+          "vi_meaning": "tuân thủ (comply with)",
+          "en_definition": "to obey a rule or standard",
+          "example": "All vendors must comply with safety laws.",
+          "vi_translation": "Mọi nhà cung cấp phải tuân thủ luật an toàn."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-044",
+      "headword": "shipment",
+      "lemma": "shipment",
+      "pos": "noun",
+      "topic_ids": [
+        "T13"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-044-1",
+          "vi_meaning": "lô hàng vận chuyển",
+          "en_definition": "goods transported together",
+          "example": "The shipment arrived ahead of schedule.",
+          "vi_translation": "Lô hàng đến sớm hơn dự kiến."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-045",
+      "headword": "warehouse",
+      "lemma": "warehouse",
+      "pos": "noun",
+      "topic_ids": [
+        "T13",
+        "T14"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-045-1",
+          "vi_meaning": "nhà kho",
+          "en_definition": "a large building for storing goods",
+          "example": "Items are packed at the central warehouse.",
+          "vi_translation": "Hàng được đóng gói tại kho trung tâm."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-046",
+      "headword": "inventory",
+      "lemma": "inventory",
+      "pos": "noun",
+      "topic_ids": [
+        "T13",
+        "T08"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-046-1",
+          "vi_meaning": "hàng tồn kho",
+          "en_definition": "a complete list of goods in stock",
+          "example": "Staff conduct an inventory check monthly.",
+          "vi_translation": "Nhân viên kiểm kê hàng tồn kho hàng tháng."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-047",
+      "headword": "courier",
+      "lemma": "courier",
+      "pos": "noun",
+      "topic_ids": [
+        "T13"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-047-1",
+          "vi_meaning": "dịch vụ / nhân viên chuyển phát nhanh",
+          "en_definition": "a company or person delivering parcels",
+          "example": "Send the signed copy by courier.",
+          "vi_translation": "Gửi bản đã ký bằng chuyển phát nhanh."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-048",
+      "headword": "manufacture",
+      "lemma": "manufacture",
+      "pos": "verb",
+      "topic_ids": [
+        "T14"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-048-1",
+          "vi_meaning": "sản xuất hàng loạt",
+          "en_definition": "to make goods in large quantities",
+          "example": "The plant manufactures electric motors.",
+          "vi_translation": "Nhà máy sản xuất động cơ điện."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-049",
+      "headword": "defective",
+      "lemma": "defective",
+      "pos": "adjective",
+      "topic_ids": [
+        "T14",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-049-1",
+          "vi_meaning": "bị lỗi kỹ thuật",
+          "en_definition": "having a fault or imperfection",
+          "example": "Return any defective units immediately.",
+          "vi_translation": "Trả lại ngay bất kỳ sản phẩm lỗi nào."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-050",
+      "headword": "inspect",
+      "lemma": "inspect",
+      "pos": "verb",
+      "topic_ids": [
+        "T14",
+        "T20"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-050-1",
+          "vi_meaning": "kiểm tra, thanh tra",
+          "en_definition": "to examine carefully for quality or safety",
+          "example": "Technicians inspect the machinery weekly.",
+          "vi_translation": "Kỹ thuật viên kiểm tra máy móc hàng tuần."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-051",
+      "headword": "itinerary",
+      "lemma": "itinerary",
+      "pos": "noun",
+      "topic_ids": [
+        "T15"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-051-1",
+          "vi_meaning": "lịch trình chuyến đi",
+          "en_definition": "a planned route and schedule of a trip",
+          "example": "Review your flight itinerary carefully.",
+          "vi_translation": "Kiểm tra kỹ lịch trình chuyến bay."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-052",
+      "headword": "commute",
+      "lemma": "commute",
+      "pos": "verb",
+      "topic_ids": [
+        "T15",
+        "T02"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-052-1",
+          "vi_meaning": "đi lại giữa nhà và nơi làm việc",
+          "en_definition": "to travel regularly between home and work",
+          "example": "Many employees commute by subway.",
+          "vi_translation": "Nhiều nhân viên đi làm bằng tàu điện ngầm."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-053",
+      "headword": "departure",
+      "lemma": "departure",
+      "pos": "noun",
+      "topic_ids": [
+        "T15"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-053-1",
+          "vi_meaning": "sự khởi hành",
+          "en_definition": "the act of leaving",
+          "example": "Check in two hours before departure.",
+          "vi_translation": "Làm thủ tục hai giờ trước khi khởi hành."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-054",
+      "headword": "reservation",
+      "lemma": "reservation",
+      "pos": "noun",
+      "topic_ids": [
+        "T16",
+        "T15"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-054-1",
+          "vi_meaning": "sự đặt chỗ trước",
+          "en_definition": "an arrangement to hold a room or table",
+          "example": "I made a reservation for two nights.",
+          "vi_translation": "Tôi đã đặt phòng cho hai đêm."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-055",
+      "headword": "complimentary",
+      "lemma": "complimentary",
+      "pos": "adjective",
+      "topic_ids": [
+        "T16",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-055-1",
+          "vi_meaning": "miễn phí (tặng kèm)",
+          "en_definition": "given free of charge",
+          "example": "Guests enjoy complimentary breakfast.",
+          "vi_translation": "Khách được dùng bữa sáng miễn phí."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-056",
+      "headword": "accommodate",
+      "lemma": "accommodate",
+      "pos": "verb",
+      "topic_ids": [
+        "T16",
+        "T19"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-056-1",
+          "vi_meaning": "chứa được / đáp ứng nhu cầu",
+          "en_definition": "to provide space for or meet a request",
+          "example": "The hall accommodates 300 attendees.",
+          "vi_translation": "Hội trường chứa được 300 người tham dự."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-057",
+      "headword": "upgrade",
+      "lemma": "upgrade",
+      "pos": "verb",
+      "topic_ids": [
+        "T17",
+        "T16"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-057-1",
+          "vi_meaning": "nâng cấp",
+          "en_definition": "to improve to a higher standard or version",
+          "example": "IT upgraded the security software.",
+          "vi_translation": "Bộ phận IT đã nâng cấp phần mềm bảo mật."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-058",
+      "headword": "outage",
+      "lemma": "outage",
+      "pos": "noun",
+      "topic_ids": [
+        "T17",
+        "T20"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-058-1",
+          "vi_meaning": "sự cố mất điện / gián đoạn mạng",
+          "en_definition": "a period when power or service fails",
+          "example": "The network outage lasted 20 minutes.",
+          "vi_translation": "Sự cố gián đoạn mạng kéo dài 20 phút."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-059",
+      "headword": "access",
+      "lemma": "access",
+      "pos": "noun",
+      "topic_ids": [
+        "T17",
+        "T18"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-059-1",
+          "vi_meaning": "quyền truy cập / lối vào (access to)",
+          "en_definition": "the right or ability to enter or use",
+          "example": "Staff need a badge for building access.",
+          "vi_translation": "Nhân viên cần thẻ để ra vào tòa nhà."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-060",
+      "headword": "lease",
+      "lemma": "lease",
+      "pos": "noun",
+      "topic_ids": [
+        "T18",
+        "T12"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-060-1",
+          "vi_meaning": "hợp đồng thuê mặt bằng",
+          "en_definition": "a legal agreement to rent property",
+          "example": "The three-year lease expires in June.",
+          "vi_translation": "Hợp đồng thuê ba năm hết hạn vào tháng Sáu."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-061",
+      "headword": "renovate",
+      "lemma": "renovate",
+      "pos": "verb",
+      "topic_ids": [
+        "T18",
+        "T20"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-061-1",
+          "vi_meaning": "cải tạo, tu sửa",
+          "en_definition": "to repair and modernize a building",
+          "example": "They are renovating the main lobby.",
+          "vi_translation": "Họ đang cải tạo sảnh chính."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-062",
+      "headword": "premises",
+      "lemma": "premises",
+      "pos": "noun",
+      "topic_ids": [
+        "T18"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-062-1",
+          "vi_meaning": "khuôn viên, mặt bằng (luôn số nhiều)",
+          "en_definition": "the land and buildings of a business",
+          "example": "Smoking is prohibited on company premises.",
+          "vi_translation": "Cấm hút thuốc trong khuôn viên công ty."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-063",
+      "headword": "conference",
+      "lemma": "conference",
+      "pos": "noun",
+      "topic_ids": [
+        "T19"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-063-1",
+          "vi_meaning": "hội nghị",
+          "en_definition": "a large formal meeting for discussion",
+          "example": "The annual tech conference opens Friday.",
+          "vi_translation": "Hội nghị công nghệ thường niên khai mạc thứ Sáu."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-064",
+      "headword": "keynote",
+      "lemma": "keynote",
+      "pos": "noun",
+      "topic_ids": [
+        "T19"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-064-1",
+          "vi_meaning": "bài phát biểu chính (keynote speech)",
+          "en_definition": "the main speech at a conference",
+          "example": "Dr. Minh delivered the keynote speech.",
+          "vi_translation": "Tiến sĩ Minh trình bày bài phát biểu chính."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-065",
+      "headword": "venue",
+      "lemma": "venue",
+      "pos": "noun",
+      "topic_ids": [
+        "T19"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-065-1",
+          "vi_meaning": "địa điểm tổ chức sự kiện",
+          "en_definition": "the place where an event happens",
+          "example": "The hotel is an ideal conference venue.",
+          "vi_translation": "Khách sạn là địa điểm hội nghị lý tưởng."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-066",
+      "headword": "maintenance",
+      "lemma": "maintenance",
+      "pos": "noun",
+      "topic_ids": [
+        "T20",
+        "T18"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-066-1",
+          "vi_meaning": "bảo trì, bảo dưỡng",
+          "en_definition": "work done to keep equipment in good condition",
+          "example": "Scheduled maintenance begins at midnight.",
+          "vi_translation": "Bảo trì định kỳ bắt đầu lúc nửa đêm."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-067",
+      "headword": "malfunction",
+      "lemma": "malfunction",
+      "pos": "noun",
+      "topic_ids": [
+        "T20",
+        "T17"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-067-1",
+          "vi_meaning": "sự trục trặc kỹ thuật",
+          "en_definition": "a failure to function normally",
+          "example": "Report any printer malfunction to IT.",
+          "vi_translation": "Báo mọi trục trặc máy in cho bộ phận IT."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-068",
+      "headword": "replace",
+      "lemma": "replace",
+      "pos": "verb",
+      "topic_ids": [
+        "T20",
+        "T09"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-068-1",
+          "vi_meaning": "thay thế",
+          "en_definition": "to put something new in place of the old",
+          "example": "Technicians replaced the broken filter.",
+          "vi_translation": "Kỹ thuật viên đã thay bộ lọc bị hỏng."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-069",
+      "headword": "record",
+      "lemma": "record",
+      "pos": "noun",
+      "topic_ids": [
+        "T10",
+        "T06"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-069-1",
+          "vi_meaning": "hồ sơ, bản ghi",
+          "en_definition": "written or digital information kept as evidence",
+          "example": "Keep accurate financial records.",
+          "vi_translation": "Lưu giữ hồ sơ tài chính chính xác."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    },
+    {
+      "lexeme_id": "LEX-070",
+      "headword": "record",
+      "lemma": "record",
+      "pos": "verb",
+      "topic_ids": [
+        "T03",
+        "T17"
+      ],
+      "senses": [
+        {
+          "sense_id": "SEN-070-1",
+          "vi_meaning": "ghi lại, thu âm",
+          "en_definition": "to store information or sound",
+          "example": "We recorded the training webinar.",
+          "vi_translation": "Chúng tôi đã ghi hình buổi đào tạo trực tuyến."
+        }
+      ],
+      "verification_status": "REVIEWED_DICTIONARY",
+      "source_ids": [
+        "SRC-CAMBRIDGE",
+        "SRC-OXFORD"
+      ]
+    }
+  ]
+}

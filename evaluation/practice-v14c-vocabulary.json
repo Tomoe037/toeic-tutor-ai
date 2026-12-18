@@ -1,0 +1,1707 @@
+{
+  "version": "v1.4-phase-c",
+  "note": "Strictly outside data/ RAG corpus.",
+  "count": 100,
+  "exercises": [
+    {
+      "exercise_id": "EX-V14C-001",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "beginner",
+      "question": "The team ___ launched the mobile app ahead of schedule.",
+      "options": {
+        "A": "succeed",
+        "B": "successfully",
+        "C": "successful",
+        "D": "success"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "successfully",
+      "explanation": "Cần trạng từ bổ nghĩa cho động từ 'launched' → 'successfully'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-002",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "intermediate",
+      "question": "Every ___ must attach a cover letter to the online form.",
+      "options": {
+        "A": "applicable",
+        "B": "application",
+        "C": "applicant",
+        "D": "apply"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "applicant",
+      "explanation": "Sau 'Every' cần danh từ chỉ người số ít → 'applicant'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-003",
+      "topic_id": "T06",
+      "exercise_type": "word_family",
+      "difficulty": "advanced",
+      "question": "New automation tools significantly improved office ___.",
+      "options": {
+        "A": "productive",
+        "B": "produce",
+        "C": "productively",
+        "D": "productivity"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "productivity",
+      "explanation": "Cần danh từ làm tân ngữ sau 'improved office' → 'productivity'.",
+      "hint": "Xem lại nhóm word_family (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-004",
+      "topic_id": "T10",
+      "exercise_type": "word_family",
+      "difficulty": "beginner",
+      "question": "Auditors reviewed the annual ___ statement carefully.",
+      "options": {
+        "A": "financial",
+        "B": "finance",
+        "C": "financially",
+        "D": "financier"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "financial",
+      "explanation": "Trước danh từ 'statement' cần tính từ → 'financial'.",
+      "hint": "Xem lại nhóm word_family (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-005",
+      "topic_id": "T17",
+      "exercise_type": "word_family",
+      "difficulty": "intermediate",
+      "question": "Only ___ personnel are permitted inside the server room.",
+      "options": {
+        "A": "authorizing",
+        "B": "authorized",
+        "C": "authorize",
+        "D": "authorization"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "authorized",
+      "explanation": "Trước danh từ 'personnel' cần tính từ phân từ bị động → 'authorized'.",
+      "hint": "Xem lại nhóm word_family (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-006",
+      "topic_id": "T02",
+      "exercise_type": "collocation",
+      "difficulty": "advanced",
+      "question": "The design team worked overtime to ___ the Friday deadline.",
+      "options": {
+        "A": "visit",
+        "B": "look",
+        "C": "meet",
+        "D": "see"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "meet",
+      "explanation": "Collocation cố định: 'meet a deadline' (kịp hạn chót).",
+      "hint": "Xem lại nhóm collocation (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-007",
+      "topic_id": "T08",
+      "exercise_type": "collocation",
+      "difficulty": "beginner",
+      "question": "Customers can ___ an order directly on our mobile website.",
+      "options": {
+        "A": "put",
+        "B": "drop",
+        "C": "throw",
+        "D": "place"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "place",
+      "explanation": "Collocation cố định: 'place an order' (đặt hàng).",
+      "hint": "Xem lại nhóm collocation (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-008",
+      "topic_id": "T12",
+      "exercise_type": "collocation",
+      "difficulty": "intermediate",
+      "question": "After two days of talks, both sides ___ an agreement.",
+      "options": {
+        "A": "reached",
+        "B": "arrived",
+        "C": "got",
+        "D": "went"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "reached",
+      "explanation": "Collocation cố định: 'reach an agreement' (đạt được thỏa thuận).",
+      "hint": "Xem lại nhóm collocation (T12) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-009",
+      "topic_id": "T17",
+      "exercise_type": "collocation",
+      "difficulty": "advanced",
+      "question": "Only senior managers have ___ to the payroll database.",
+      "options": {
+        "A": "accent",
+        "B": "access",
+        "C": "excess",
+        "D": "assess"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "access",
+      "explanation": "Collocation cố định: 'have access to' (có quyền truy cập vào).",
+      "hint": "Xem lại nhóm collocation (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-010",
+      "topic_id": "T16",
+      "exercise_type": "collocation",
+      "difficulty": "beginner",
+      "question": "The hotel provides all guests ___ complimentary Wi-Fi.",
+      "options": {
+        "A": "to",
+        "B": "at",
+        "C": "with",
+        "D": "for"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "with",
+      "explanation": "Verb pattern cố định: 'provide somebody with something'.",
+      "hint": "Xem lại nhóm collocation (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-011",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "intermediate",
+      "question": "Please do not store ___ photos on the shared company drive.",
+      "options": {
+        "A": "personnel",
+        "B": "personally",
+        "C": "person",
+        "D": "personal"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "personal",
+      "explanation": "'Personal' (adj: cá nhân) khác 'personnel' (noun: nhân sự).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-012",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "advanced",
+      "question": "Sales increased for three ___ quarters this year.",
+      "options": {
+        "A": "successive",
+        "B": "successful",
+        "C": "succeeding",
+        "D": "success"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "successive",
+      "explanation": "'Successive' = liên tiếp (khác 'successful' = thành công).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-013",
+      "topic_id": "T09",
+      "exercise_type": "confusing",
+      "difficulty": "beginner",
+      "question": "I ___ you that your data is encrypted and completely safe.",
+      "options": {
+        "A": "sure",
+        "B": "assure",
+        "C": "ensure",
+        "D": "insure"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "assure",
+      "explanation": "'Assure + người + that' (trấn an ai đó).",
+      "hint": "Xem lại nhóm confusing (T09) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-014",
+      "topic_id": "T02",
+      "exercise_type": "confusing",
+      "difficulty": "intermediate",
+      "question": "Please ___ me to email the vendor before noon.",
+      "options": {
+        "A": "recall",
+        "B": "memorize",
+        "C": "remind",
+        "D": "remember"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "remind",
+      "explanation": "'Remind + người + to V' (nhắc nhở ai làm gì).",
+      "hint": "Xem lại nhóm confusing (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-015",
+      "topic_id": "T15",
+      "exercise_type": "confusing",
+      "difficulty": "advanced",
+      "question": "The subway ___ increased by 50 cents last month.",
+      "options": {
+        "A": "fee",
+        "B": "cost",
+        "C": "salary",
+        "D": "fare"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "fare",
+      "explanation": "'Fare' là tiền vé phương tiện giao thông công cộng.",
+      "hint": "Xem lại nhóm confusing (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-016",
+      "topic_id": "T16",
+      "exercise_type": "contextual",
+      "difficulty": "beginner",
+      "question": "Hotel guests receive a ___ breakfast buffet every morning.",
+      "options": {
+        "A": "complimentary",
+        "B": "complementary",
+        "C": "compliant",
+        "D": "complicated"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "complimentary",
+      "explanation": "'Complimentary' = miễn phí tặng kèm (không phải được khen ngợi).",
+      "hint": "Xem lại nhóm contextual (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-017",
+      "topic_id": "T10",
+      "exercise_type": "contextual",
+      "difficulty": "intermediate",
+      "question": "The company will ___ employees for approved travel meals.",
+      "options": {
+        "A": "remind",
+        "B": "reimburse",
+        "C": "renovate",
+        "D": "recruit"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "reimburse",
+      "explanation": "'Reimburse' = hoàn trả chi phí công tác.",
+      "hint": "Xem lại nhóm contextual (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-018",
+      "topic_id": "T18",
+      "exercise_type": "contextual",
+      "difficulty": "advanced",
+      "question": "Smoking is strictly prohibited anywhere on company ___.",
+      "options": {
+        "A": "agendas",
+        "B": "minutes",
+        "C": "premises",
+        "D": "promises"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "premises",
+      "explanation": "'Premises' (luôn số nhiều) = khuôn viên, mặt bằng công ty.",
+      "hint": "Xem lại nhóm contextual (T18) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-019",
+      "topic_id": "T15",
+      "exercise_type": "contextual",
+      "difficulty": "beginner",
+      "question": "Please review your flight ___ before heading to the airport.",
+      "options": {
+        "A": "inventory",
+        "B": "warranty",
+        "C": "outage",
+        "D": "itinerary"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "itinerary",
+      "explanation": "'Itinerary' = lịch trình chuyến đi.",
+      "hint": "Xem lại nhóm contextual (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-020",
+      "topic_id": "T20",
+      "exercise_type": "contextual",
+      "difficulty": "intermediate",
+      "question": "Report any printer ___ to the IT help desk immediately.",
+      "options": {
+        "A": "malfunction",
+        "B": "promotion",
+        "C": "probation",
+        "D": "negotiation"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "malfunction",
+      "explanation": "'Malfunction' = sự trục trặc kỹ thuật.",
+      "hint": "Xem lại nhóm contextual (T20) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-021",
+      "topic_id": "T02",
+      "exercise_type": "paraphrase",
+      "difficulty": "advanced",
+      "question": "Applications must be submitted no later than Friday. This means:",
+      "options": {
+        "A": "Late forms are always accepted.",
+        "B": "Friday is the final day to apply.",
+        "C": "Applications close Thursday night.",
+        "D": "Only Friday submissions are accepted."
+      },
+      "correct_answer": "B",
+      "correct_option_text": "Friday is the final day to apply.",
+      "explanation": "'No later than Friday' = 'by Friday' (chậm nhất hết thứ Sáu; thứ Sáu vẫn nộp được).",
+      "hint": "Xem lại nhóm paraphrase (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-022",
+      "topic_id": "T08",
+      "exercise_type": "paraphrase",
+      "difficulty": "beginner",
+      "question": "The blue jacket is currently out of stock. This means it is:",
+      "options": {
+        "A": "being delivered today",
+        "B": "only sold online",
+        "C": "temporarily unavailable to buy",
+        "D": "discounted by 50%"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "temporarily unavailable to buy",
+      "explanation": "'Out of stock' được paraphrase thành 'currently unavailable'.",
+      "hint": "Xem lại nhóm paraphrase (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-023",
+      "topic_id": "T03",
+      "exercise_type": "paraphrase",
+      "difficulty": "intermediate",
+      "question": "The seminar was postponed until May. 'Postponed' is closest to:",
+      "options": {
+        "A": "called off",
+        "B": "carried out",
+        "C": "turned down",
+        "D": "put off"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "put off",
+      "explanation": "'Postpone' = 'put off' (trì hoãn, khác 'call off' = hủy bỏ).",
+      "hint": "Xem lại nhóm paraphrase (T03) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-024",
+      "topic_id": "T05",
+      "exercise_type": "paraphrase",
+      "difficulty": "advanced",
+      "question": "Safety orientation is mandatory for all new hires. 'Mandatory' means:",
+      "options": {
+        "A": "required",
+        "B": "optional",
+        "C": "complimentary",
+        "D": "annual"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "required",
+      "explanation": "'Mandatory' = 'required' (bắt buộc).",
+      "hint": "Xem lại nhóm paraphrase (T05) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-025",
+      "topic_id": "T20",
+      "exercise_type": "paraphrase",
+      "difficulty": "beginner",
+      "question": "The main lobby will be renovated next month. 'Renovated' means:",
+      "options": {
+        "A": "rescheduled",
+        "B": "refurbished",
+        "C": "relocated",
+        "D": "reimbursed"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "refurbished",
+      "explanation": "'Renovate' = 'refurbish / remodel' (cải tạo, tu sửa).",
+      "hint": "Xem lại nhóm paraphrase (T20) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-026",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "intermediate",
+      "question": "[Set 2] The team ___ launched the mobile app ahead of schedule.",
+      "options": {
+        "A": "success",
+        "B": "succeed",
+        "C": "successfully",
+        "D": "successful"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "successfully",
+      "explanation": "Cần trạng từ bổ nghĩa cho động từ 'launched' → 'successfully'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-027",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "advanced",
+      "question": "[Set 2] Every ___ must attach a cover letter to the online form.",
+      "options": {
+        "A": "apply",
+        "B": "applicable",
+        "C": "application",
+        "D": "applicant"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "applicant",
+      "explanation": "Sau 'Every' cần danh từ chỉ người số ít → 'applicant'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-028",
+      "topic_id": "T06",
+      "exercise_type": "word_family",
+      "difficulty": "beginner",
+      "question": "[Set 2] New automation tools significantly improved office ___.",
+      "options": {
+        "A": "productivity",
+        "B": "productive",
+        "C": "produce",
+        "D": "productively"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "productivity",
+      "explanation": "Cần danh từ làm tân ngữ sau 'improved office' → 'productivity'.",
+      "hint": "Xem lại nhóm word_family (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-029",
+      "topic_id": "T10",
+      "exercise_type": "word_family",
+      "difficulty": "intermediate",
+      "question": "[Set 2] Auditors reviewed the annual ___ statement carefully.",
+      "options": {
+        "A": "financier",
+        "B": "financial",
+        "C": "finance",
+        "D": "financially"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "financial",
+      "explanation": "Trước danh từ 'statement' cần tính từ → 'financial'.",
+      "hint": "Xem lại nhóm word_family (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-030",
+      "topic_id": "T17",
+      "exercise_type": "word_family",
+      "difficulty": "advanced",
+      "question": "[Set 2] Only ___ personnel are permitted inside the server room.",
+      "options": {
+        "A": "authorization",
+        "B": "authorizing",
+        "C": "authorized",
+        "D": "authorize"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "authorized",
+      "explanation": "Trước danh từ 'personnel' cần tính từ phân từ bị động → 'authorized'.",
+      "hint": "Xem lại nhóm word_family (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-031",
+      "topic_id": "T02",
+      "exercise_type": "collocation",
+      "difficulty": "beginner",
+      "question": "[Set 2] The design team worked overtime to ___ the Friday deadline.",
+      "options": {
+        "A": "see",
+        "B": "visit",
+        "C": "look",
+        "D": "meet"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "meet",
+      "explanation": "Collocation cố định: 'meet a deadline' (kịp hạn chót).",
+      "hint": "Xem lại nhóm collocation (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-032",
+      "topic_id": "T08",
+      "exercise_type": "collocation",
+      "difficulty": "intermediate",
+      "question": "[Set 2] Customers can ___ an order directly on our mobile website.",
+      "options": {
+        "A": "place",
+        "B": "put",
+        "C": "drop",
+        "D": "throw"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "place",
+      "explanation": "Collocation cố định: 'place an order' (đặt hàng).",
+      "hint": "Xem lại nhóm collocation (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-033",
+      "topic_id": "T12",
+      "exercise_type": "collocation",
+      "difficulty": "advanced",
+      "question": "[Set 2] After two days of talks, both sides ___ an agreement.",
+      "options": {
+        "A": "went",
+        "B": "reached",
+        "C": "arrived",
+        "D": "got"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "reached",
+      "explanation": "Collocation cố định: 'reach an agreement' (đạt được thỏa thuận).",
+      "hint": "Xem lại nhóm collocation (T12) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-034",
+      "topic_id": "T17",
+      "exercise_type": "collocation",
+      "difficulty": "beginner",
+      "question": "[Set 2] Only senior managers have ___ to the payroll database.",
+      "options": {
+        "A": "assess",
+        "B": "accent",
+        "C": "access",
+        "D": "excess"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "access",
+      "explanation": "Collocation cố định: 'have access to' (có quyền truy cập vào).",
+      "hint": "Xem lại nhóm collocation (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-035",
+      "topic_id": "T16",
+      "exercise_type": "collocation",
+      "difficulty": "intermediate",
+      "question": "[Set 2] The hotel provides all guests ___ complimentary Wi-Fi.",
+      "options": {
+        "A": "for",
+        "B": "to",
+        "C": "at",
+        "D": "with"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "with",
+      "explanation": "Verb pattern cố định: 'provide somebody with something'.",
+      "hint": "Xem lại nhóm collocation (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-036",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "advanced",
+      "question": "[Set 2] Please do not store ___ photos on the shared company drive.",
+      "options": {
+        "A": "personal",
+        "B": "personnel",
+        "C": "personally",
+        "D": "person"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "personal",
+      "explanation": "'Personal' (adj: cá nhân) khác 'personnel' (noun: nhân sự).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-037",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "beginner",
+      "question": "[Set 2] Sales increased for three ___ quarters this year.",
+      "options": {
+        "A": "success",
+        "B": "successive",
+        "C": "successful",
+        "D": "succeeding"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "successive",
+      "explanation": "'Successive' = liên tiếp (khác 'successful' = thành công).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-038",
+      "topic_id": "T09",
+      "exercise_type": "confusing",
+      "difficulty": "intermediate",
+      "question": "[Set 2] I ___ you that your data is encrypted and completely safe.",
+      "options": {
+        "A": "insure",
+        "B": "sure",
+        "C": "assure",
+        "D": "ensure"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "assure",
+      "explanation": "'Assure + người + that' (trấn an ai đó).",
+      "hint": "Xem lại nhóm confusing (T09) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-039",
+      "topic_id": "T02",
+      "exercise_type": "confusing",
+      "difficulty": "advanced",
+      "question": "[Set 2] Please ___ me to email the vendor before noon.",
+      "options": {
+        "A": "remember",
+        "B": "recall",
+        "C": "memorize",
+        "D": "remind"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "remind",
+      "explanation": "'Remind + người + to V' (nhắc nhở ai làm gì).",
+      "hint": "Xem lại nhóm confusing (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-040",
+      "topic_id": "T15",
+      "exercise_type": "confusing",
+      "difficulty": "beginner",
+      "question": "[Set 2] The subway ___ increased by 50 cents last month.",
+      "options": {
+        "A": "fare",
+        "B": "fee",
+        "C": "cost",
+        "D": "salary"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "fare",
+      "explanation": "'Fare' là tiền vé phương tiện giao thông công cộng.",
+      "hint": "Xem lại nhóm confusing (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-041",
+      "topic_id": "T16",
+      "exercise_type": "contextual",
+      "difficulty": "intermediate",
+      "question": "[Set 2] Hotel guests receive a ___ breakfast buffet every morning.",
+      "options": {
+        "A": "complicated",
+        "B": "complimentary",
+        "C": "complementary",
+        "D": "compliant"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "complimentary",
+      "explanation": "'Complimentary' = miễn phí tặng kèm (không phải được khen ngợi).",
+      "hint": "Xem lại nhóm contextual (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-042",
+      "topic_id": "T10",
+      "exercise_type": "contextual",
+      "difficulty": "advanced",
+      "question": "[Set 2] The company will ___ employees for approved travel meals.",
+      "options": {
+        "A": "recruit",
+        "B": "remind",
+        "C": "reimburse",
+        "D": "renovate"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "reimburse",
+      "explanation": "'Reimburse' = hoàn trả chi phí công tác.",
+      "hint": "Xem lại nhóm contextual (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-043",
+      "topic_id": "T18",
+      "exercise_type": "contextual",
+      "difficulty": "beginner",
+      "question": "[Set 2] Smoking is strictly prohibited anywhere on company ___.",
+      "options": {
+        "A": "promises",
+        "B": "agendas",
+        "C": "minutes",
+        "D": "premises"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "premises",
+      "explanation": "'Premises' (luôn số nhiều) = khuôn viên, mặt bằng công ty.",
+      "hint": "Xem lại nhóm contextual (T18) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-044",
+      "topic_id": "T15",
+      "exercise_type": "contextual",
+      "difficulty": "intermediate",
+      "question": "[Set 2] Please review your flight ___ before heading to the airport.",
+      "options": {
+        "A": "itinerary",
+        "B": "inventory",
+        "C": "warranty",
+        "D": "outage"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "itinerary",
+      "explanation": "'Itinerary' = lịch trình chuyến đi.",
+      "hint": "Xem lại nhóm contextual (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-045",
+      "topic_id": "T20",
+      "exercise_type": "contextual",
+      "difficulty": "advanced",
+      "question": "[Set 2] Report any printer ___ to the IT help desk immediately.",
+      "options": {
+        "A": "negotiation",
+        "B": "malfunction",
+        "C": "promotion",
+        "D": "probation"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "malfunction",
+      "explanation": "'Malfunction' = sự trục trặc kỹ thuật.",
+      "hint": "Xem lại nhóm contextual (T20) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-046",
+      "topic_id": "T02",
+      "exercise_type": "paraphrase",
+      "difficulty": "beginner",
+      "question": "[Set 2] Applications must be submitted no later than Friday. This means:",
+      "options": {
+        "A": "Only Friday submissions are accepted.",
+        "B": "Late forms are always accepted.",
+        "C": "Friday is the final day to apply.",
+        "D": "Applications close Thursday night."
+      },
+      "correct_answer": "C",
+      "correct_option_text": "Friday is the final day to apply.",
+      "explanation": "'No later than Friday' = 'by Friday' (chậm nhất hết thứ Sáu; thứ Sáu vẫn nộp được).",
+      "hint": "Xem lại nhóm paraphrase (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-047",
+      "topic_id": "T08",
+      "exercise_type": "paraphrase",
+      "difficulty": "intermediate",
+      "question": "[Set 2] The blue jacket is currently out of stock. This means it is:",
+      "options": {
+        "A": "discounted by 50%",
+        "B": "being delivered today",
+        "C": "only sold online",
+        "D": "temporarily unavailable to buy"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "temporarily unavailable to buy",
+      "explanation": "'Out of stock' được paraphrase thành 'currently unavailable'.",
+      "hint": "Xem lại nhóm paraphrase (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-048",
+      "topic_id": "T03",
+      "exercise_type": "paraphrase",
+      "difficulty": "advanced",
+      "question": "[Set 2] The seminar was postponed until May. 'Postponed' is closest to:",
+      "options": {
+        "A": "put off",
+        "B": "called off",
+        "C": "carried out",
+        "D": "turned down"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "put off",
+      "explanation": "'Postpone' = 'put off' (trì hoãn, khác 'call off' = hủy bỏ).",
+      "hint": "Xem lại nhóm paraphrase (T03) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-049",
+      "topic_id": "T05",
+      "exercise_type": "paraphrase",
+      "difficulty": "beginner",
+      "question": "[Set 2] Safety orientation is mandatory for all new hires. 'Mandatory' means:",
+      "options": {
+        "A": "annual",
+        "B": "required",
+        "C": "optional",
+        "D": "complimentary"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "required",
+      "explanation": "'Mandatory' = 'required' (bắt buộc).",
+      "hint": "Xem lại nhóm paraphrase (T05) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-050",
+      "topic_id": "T20",
+      "exercise_type": "paraphrase",
+      "difficulty": "intermediate",
+      "question": "[Set 2] The main lobby will be renovated next month. 'Renovated' means:",
+      "options": {
+        "A": "reimbursed",
+        "B": "rescheduled",
+        "C": "refurbished",
+        "D": "relocated"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "refurbished",
+      "explanation": "'Renovate' = 'refurbish / remodel' (cải tạo, tu sửa).",
+      "hint": "Xem lại nhóm paraphrase (T20) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-051",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "advanced",
+      "question": "[Set 3] The team ___ launched the mobile app ahead of schedule.",
+      "options": {
+        "A": "successful",
+        "B": "success",
+        "C": "succeed",
+        "D": "successfully"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "successfully",
+      "explanation": "Cần trạng từ bổ nghĩa cho động từ 'launched' → 'successfully'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-052",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "beginner",
+      "question": "[Set 3] Every ___ must attach a cover letter to the online form.",
+      "options": {
+        "A": "applicant",
+        "B": "apply",
+        "C": "applicable",
+        "D": "application"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "applicant",
+      "explanation": "Sau 'Every' cần danh từ chỉ người số ít → 'applicant'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-053",
+      "topic_id": "T06",
+      "exercise_type": "word_family",
+      "difficulty": "intermediate",
+      "question": "[Set 3] New automation tools significantly improved office ___.",
+      "options": {
+        "A": "productively",
+        "B": "productivity",
+        "C": "productive",
+        "D": "produce"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "productivity",
+      "explanation": "Cần danh từ làm tân ngữ sau 'improved office' → 'productivity'.",
+      "hint": "Xem lại nhóm word_family (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-054",
+      "topic_id": "T10",
+      "exercise_type": "word_family",
+      "difficulty": "advanced",
+      "question": "[Set 3] Auditors reviewed the annual ___ statement carefully.",
+      "options": {
+        "A": "financially",
+        "B": "financier",
+        "C": "financial",
+        "D": "finance"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "financial",
+      "explanation": "Trước danh từ 'statement' cần tính từ → 'financial'.",
+      "hint": "Xem lại nhóm word_family (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-055",
+      "topic_id": "T17",
+      "exercise_type": "word_family",
+      "difficulty": "beginner",
+      "question": "[Set 3] Only ___ personnel are permitted inside the server room.",
+      "options": {
+        "A": "authorize",
+        "B": "authorization",
+        "C": "authorizing",
+        "D": "authorized"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "authorized",
+      "explanation": "Trước danh từ 'personnel' cần tính từ phân từ bị động → 'authorized'.",
+      "hint": "Xem lại nhóm word_family (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-056",
+      "topic_id": "T02",
+      "exercise_type": "collocation",
+      "difficulty": "intermediate",
+      "question": "[Set 3] The design team worked overtime to ___ the Friday deadline.",
+      "options": {
+        "A": "meet",
+        "B": "see",
+        "C": "visit",
+        "D": "look"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "meet",
+      "explanation": "Collocation cố định: 'meet a deadline' (kịp hạn chót).",
+      "hint": "Xem lại nhóm collocation (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-057",
+      "topic_id": "T08",
+      "exercise_type": "collocation",
+      "difficulty": "advanced",
+      "question": "[Set 3] Customers can ___ an order directly on our mobile website.",
+      "options": {
+        "A": "throw",
+        "B": "place",
+        "C": "put",
+        "D": "drop"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "place",
+      "explanation": "Collocation cố định: 'place an order' (đặt hàng).",
+      "hint": "Xem lại nhóm collocation (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-058",
+      "topic_id": "T12",
+      "exercise_type": "collocation",
+      "difficulty": "beginner",
+      "question": "[Set 3] After two days of talks, both sides ___ an agreement.",
+      "options": {
+        "A": "got",
+        "B": "went",
+        "C": "reached",
+        "D": "arrived"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "reached",
+      "explanation": "Collocation cố định: 'reach an agreement' (đạt được thỏa thuận).",
+      "hint": "Xem lại nhóm collocation (T12) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-059",
+      "topic_id": "T17",
+      "exercise_type": "collocation",
+      "difficulty": "intermediate",
+      "question": "[Set 3] Only senior managers have ___ to the payroll database.",
+      "options": {
+        "A": "excess",
+        "B": "assess",
+        "C": "accent",
+        "D": "access"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "access",
+      "explanation": "Collocation cố định: 'have access to' (có quyền truy cập vào).",
+      "hint": "Xem lại nhóm collocation (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-060",
+      "topic_id": "T16",
+      "exercise_type": "collocation",
+      "difficulty": "advanced",
+      "question": "[Set 3] The hotel provides all guests ___ complimentary Wi-Fi.",
+      "options": {
+        "A": "with",
+        "B": "for",
+        "C": "to",
+        "D": "at"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "with",
+      "explanation": "Verb pattern cố định: 'provide somebody with something'.",
+      "hint": "Xem lại nhóm collocation (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-061",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "beginner",
+      "question": "[Set 3] Please do not store ___ photos on the shared company drive.",
+      "options": {
+        "A": "person",
+        "B": "personal",
+        "C": "personnel",
+        "D": "personally"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "personal",
+      "explanation": "'Personal' (adj: cá nhân) khác 'personnel' (noun: nhân sự).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-062",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "intermediate",
+      "question": "[Set 3] Sales increased for three ___ quarters this year.",
+      "options": {
+        "A": "succeeding",
+        "B": "success",
+        "C": "successive",
+        "D": "successful"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "successive",
+      "explanation": "'Successive' = liên tiếp (khác 'successful' = thành công).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-063",
+      "topic_id": "T09",
+      "exercise_type": "confusing",
+      "difficulty": "advanced",
+      "question": "[Set 3] I ___ you that your data is encrypted and completely safe.",
+      "options": {
+        "A": "ensure",
+        "B": "insure",
+        "C": "sure",
+        "D": "assure"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "assure",
+      "explanation": "'Assure + người + that' (trấn an ai đó).",
+      "hint": "Xem lại nhóm confusing (T09) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-064",
+      "topic_id": "T02",
+      "exercise_type": "confusing",
+      "difficulty": "beginner",
+      "question": "[Set 3] Please ___ me to email the vendor before noon.",
+      "options": {
+        "A": "remind",
+        "B": "remember",
+        "C": "recall",
+        "D": "memorize"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "remind",
+      "explanation": "'Remind + người + to V' (nhắc nhở ai làm gì).",
+      "hint": "Xem lại nhóm confusing (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-065",
+      "topic_id": "T15",
+      "exercise_type": "confusing",
+      "difficulty": "intermediate",
+      "question": "[Set 3] The subway ___ increased by 50 cents last month.",
+      "options": {
+        "A": "salary",
+        "B": "fare",
+        "C": "fee",
+        "D": "cost"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "fare",
+      "explanation": "'Fare' là tiền vé phương tiện giao thông công cộng.",
+      "hint": "Xem lại nhóm confusing (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-066",
+      "topic_id": "T16",
+      "exercise_type": "contextual",
+      "difficulty": "advanced",
+      "question": "[Set 3] Hotel guests receive a ___ breakfast buffet every morning.",
+      "options": {
+        "A": "compliant",
+        "B": "complicated",
+        "C": "complimentary",
+        "D": "complementary"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "complimentary",
+      "explanation": "'Complimentary' = miễn phí tặng kèm (không phải được khen ngợi).",
+      "hint": "Xem lại nhóm contextual (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-067",
+      "topic_id": "T10",
+      "exercise_type": "contextual",
+      "difficulty": "beginner",
+      "question": "[Set 3] The company will ___ employees for approved travel meals.",
+      "options": {
+        "A": "renovate",
+        "B": "recruit",
+        "C": "remind",
+        "D": "reimburse"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "reimburse",
+      "explanation": "'Reimburse' = hoàn trả chi phí công tác.",
+      "hint": "Xem lại nhóm contextual (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-068",
+      "topic_id": "T18",
+      "exercise_type": "contextual",
+      "difficulty": "intermediate",
+      "question": "[Set 3] Smoking is strictly prohibited anywhere on company ___.",
+      "options": {
+        "A": "premises",
+        "B": "promises",
+        "C": "agendas",
+        "D": "minutes"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "premises",
+      "explanation": "'Premises' (luôn số nhiều) = khuôn viên, mặt bằng công ty.",
+      "hint": "Xem lại nhóm contextual (T18) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-069",
+      "topic_id": "T15",
+      "exercise_type": "contextual",
+      "difficulty": "advanced",
+      "question": "[Set 3] Please review your flight ___ before heading to the airport.",
+      "options": {
+        "A": "outage",
+        "B": "itinerary",
+        "C": "inventory",
+        "D": "warranty"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "itinerary",
+      "explanation": "'Itinerary' = lịch trình chuyến đi.",
+      "hint": "Xem lại nhóm contextual (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-070",
+      "topic_id": "T20",
+      "exercise_type": "contextual",
+      "difficulty": "beginner",
+      "question": "[Set 3] Report any printer ___ to the IT help desk immediately.",
+      "options": {
+        "A": "probation",
+        "B": "negotiation",
+        "C": "malfunction",
+        "D": "promotion"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "malfunction",
+      "explanation": "'Malfunction' = sự trục trặc kỹ thuật.",
+      "hint": "Xem lại nhóm contextual (T20) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-071",
+      "topic_id": "T02",
+      "exercise_type": "paraphrase",
+      "difficulty": "intermediate",
+      "question": "[Set 3] Applications must be submitted no later than Friday. This means:",
+      "options": {
+        "A": "Applications close Thursday night.",
+        "B": "Only Friday submissions are accepted.",
+        "C": "Late forms are always accepted.",
+        "D": "Friday is the final day to apply."
+      },
+      "correct_answer": "D",
+      "correct_option_text": "Friday is the final day to apply.",
+      "explanation": "'No later than Friday' = 'by Friday' (chậm nhất hết thứ Sáu; thứ Sáu vẫn nộp được).",
+      "hint": "Xem lại nhóm paraphrase (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-072",
+      "topic_id": "T08",
+      "exercise_type": "paraphrase",
+      "difficulty": "advanced",
+      "question": "[Set 3] The blue jacket is currently out of stock. This means it is:",
+      "options": {
+        "A": "temporarily unavailable to buy",
+        "B": "discounted by 50%",
+        "C": "being delivered today",
+        "D": "only sold online"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "temporarily unavailable to buy",
+      "explanation": "'Out of stock' được paraphrase thành 'currently unavailable'.",
+      "hint": "Xem lại nhóm paraphrase (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-073",
+      "topic_id": "T03",
+      "exercise_type": "paraphrase",
+      "difficulty": "beginner",
+      "question": "[Set 3] The seminar was postponed until May. 'Postponed' is closest to:",
+      "options": {
+        "A": "turned down",
+        "B": "put off",
+        "C": "called off",
+        "D": "carried out"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "put off",
+      "explanation": "'Postpone' = 'put off' (trì hoãn, khác 'call off' = hủy bỏ).",
+      "hint": "Xem lại nhóm paraphrase (T03) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-074",
+      "topic_id": "T05",
+      "exercise_type": "paraphrase",
+      "difficulty": "intermediate",
+      "question": "[Set 3] Safety orientation is mandatory for all new hires. 'Mandatory' means:",
+      "options": {
+        "A": "complimentary",
+        "B": "annual",
+        "C": "required",
+        "D": "optional"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "required",
+      "explanation": "'Mandatory' = 'required' (bắt buộc).",
+      "hint": "Xem lại nhóm paraphrase (T05) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-075",
+      "topic_id": "T20",
+      "exercise_type": "paraphrase",
+      "difficulty": "advanced",
+      "question": "[Set 3] The main lobby will be renovated next month. 'Renovated' means:",
+      "options": {
+        "A": "relocated",
+        "B": "reimbursed",
+        "C": "rescheduled",
+        "D": "refurbished"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "refurbished",
+      "explanation": "'Renovate' = 'refurbish / remodel' (cải tạo, tu sửa).",
+      "hint": "Xem lại nhóm paraphrase (T20) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-076",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "beginner",
+      "question": "[Set 4] The team ___ launched the mobile app ahead of schedule.",
+      "options": {
+        "A": "successfully",
+        "B": "successful",
+        "C": "success",
+        "D": "succeed"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "successfully",
+      "explanation": "Cần trạng từ bổ nghĩa cho động từ 'launched' → 'successfully'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-077",
+      "topic_id": "T01",
+      "exercise_type": "word_family",
+      "difficulty": "intermediate",
+      "question": "[Set 4] Every ___ must attach a cover letter to the online form.",
+      "options": {
+        "A": "application",
+        "B": "applicant",
+        "C": "apply",
+        "D": "applicable"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "applicant",
+      "explanation": "Sau 'Every' cần danh từ chỉ người số ít → 'applicant'.",
+      "hint": "Xem lại nhóm word_family (T01) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-078",
+      "topic_id": "T06",
+      "exercise_type": "word_family",
+      "difficulty": "advanced",
+      "question": "[Set 4] New automation tools significantly improved office ___.",
+      "options": {
+        "A": "produce",
+        "B": "productively",
+        "C": "productivity",
+        "D": "productive"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "productivity",
+      "explanation": "Cần danh từ làm tân ngữ sau 'improved office' → 'productivity'.",
+      "hint": "Xem lại nhóm word_family (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-079",
+      "topic_id": "T10",
+      "exercise_type": "word_family",
+      "difficulty": "beginner",
+      "question": "[Set 4] Auditors reviewed the annual ___ statement carefully.",
+      "options": {
+        "A": "finance",
+        "B": "financially",
+        "C": "financier",
+        "D": "financial"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "financial",
+      "explanation": "Trước danh từ 'statement' cần tính từ → 'financial'.",
+      "hint": "Xem lại nhóm word_family (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-080",
+      "topic_id": "T17",
+      "exercise_type": "word_family",
+      "difficulty": "intermediate",
+      "question": "[Set 4] Only ___ personnel are permitted inside the server room.",
+      "options": {
+        "A": "authorized",
+        "B": "authorize",
+        "C": "authorization",
+        "D": "authorizing"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "authorized",
+      "explanation": "Trước danh từ 'personnel' cần tính từ phân từ bị động → 'authorized'.",
+      "hint": "Xem lại nhóm word_family (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-081",
+      "topic_id": "T02",
+      "exercise_type": "collocation",
+      "difficulty": "advanced",
+      "question": "[Set 4] The design team worked overtime to ___ the Friday deadline.",
+      "options": {
+        "A": "look",
+        "B": "meet",
+        "C": "see",
+        "D": "visit"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "meet",
+      "explanation": "Collocation cố định: 'meet a deadline' (kịp hạn chót).",
+      "hint": "Xem lại nhóm collocation (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-082",
+      "topic_id": "T08",
+      "exercise_type": "collocation",
+      "difficulty": "beginner",
+      "question": "[Set 4] Customers can ___ an order directly on our mobile website.",
+      "options": {
+        "A": "drop",
+        "B": "throw",
+        "C": "place",
+        "D": "put"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "place",
+      "explanation": "Collocation cố định: 'place an order' (đặt hàng).",
+      "hint": "Xem lại nhóm collocation (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-083",
+      "topic_id": "T12",
+      "exercise_type": "collocation",
+      "difficulty": "intermediate",
+      "question": "[Set 4] After two days of talks, both sides ___ an agreement.",
+      "options": {
+        "A": "arrived",
+        "B": "got",
+        "C": "went",
+        "D": "reached"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "reached",
+      "explanation": "Collocation cố định: 'reach an agreement' (đạt được thỏa thuận).",
+      "hint": "Xem lại nhóm collocation (T12) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-084",
+      "topic_id": "T17",
+      "exercise_type": "collocation",
+      "difficulty": "advanced",
+      "question": "[Set 4] Only senior managers have ___ to the payroll database.",
+      "options": {
+        "A": "access",
+        "B": "excess",
+        "C": "assess",
+        "D": "accent"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "access",
+      "explanation": "Collocation cố định: 'have access to' (có quyền truy cập vào).",
+      "hint": "Xem lại nhóm collocation (T17) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-085",
+      "topic_id": "T16",
+      "exercise_type": "collocation",
+      "difficulty": "beginner",
+      "question": "[Set 4] The hotel provides all guests ___ complimentary Wi-Fi.",
+      "options": {
+        "A": "at",
+        "B": "with",
+        "C": "for",
+        "D": "to"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "with",
+      "explanation": "Verb pattern cố định: 'provide somebody with something'.",
+      "hint": "Xem lại nhóm collocation (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-086",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "intermediate",
+      "question": "[Set 4] Please do not store ___ photos on the shared company drive.",
+      "options": {
+        "A": "personally",
+        "B": "person",
+        "C": "personal",
+        "D": "personnel"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "personal",
+      "explanation": "'Personal' (adj: cá nhân) khác 'personnel' (noun: nhân sự).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-087",
+      "topic_id": "T06",
+      "exercise_type": "confusing",
+      "difficulty": "advanced",
+      "question": "[Set 4] Sales increased for three ___ quarters this year.",
+      "options": {
+        "A": "successful",
+        "B": "succeeding",
+        "C": "success",
+        "D": "successive"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "successive",
+      "explanation": "'Successive' = liên tiếp (khác 'successful' = thành công).",
+      "hint": "Xem lại nhóm confusing (T06) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-088",
+      "topic_id": "T09",
+      "exercise_type": "confusing",
+      "difficulty": "beginner",
+      "question": "[Set 4] I ___ you that your data is encrypted and completely safe.",
+      "options": {
+        "A": "assure",
+        "B": "ensure",
+        "C": "insure",
+        "D": "sure"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "assure",
+      "explanation": "'Assure + người + that' (trấn an ai đó).",
+      "hint": "Xem lại nhóm confusing (T09) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-089",
+      "topic_id": "T02",
+      "exercise_type": "confusing",
+      "difficulty": "intermediate",
+      "question": "[Set 4] Please ___ me to email the vendor before noon.",
+      "options": {
+        "A": "memorize",
+        "B": "remind",
+        "C": "remember",
+        "D": "recall"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "remind",
+      "explanation": "'Remind + người + to V' (nhắc nhở ai làm gì).",
+      "hint": "Xem lại nhóm confusing (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-090",
+      "topic_id": "T15",
+      "exercise_type": "confusing",
+      "difficulty": "advanced",
+      "question": "[Set 4] The subway ___ increased by 50 cents last month.",
+      "options": {
+        "A": "cost",
+        "B": "salary",
+        "C": "fare",
+        "D": "fee"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "fare",
+      "explanation": "'Fare' là tiền vé phương tiện giao thông công cộng.",
+      "hint": "Xem lại nhóm confusing (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-091",
+      "topic_id": "T16",
+      "exercise_type": "contextual",
+      "difficulty": "beginner",
+      "question": "[Set 4] Hotel guests receive a ___ breakfast buffet every morning.",
+      "options": {
+        "A": "complementary",
+        "B": "compliant",
+        "C": "complicated",
+        "D": "complimentary"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "complimentary",
+      "explanation": "'Complimentary' = miễn phí tặng kèm (không phải được khen ngợi).",
+      "hint": "Xem lại nhóm contextual (T16) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-092",
+      "topic_id": "T10",
+      "exercise_type": "contextual",
+      "difficulty": "intermediate",
+      "question": "[Set 4] The company will ___ employees for approved travel meals.",
+      "options": {
+        "A": "reimburse",
+        "B": "renovate",
+        "C": "recruit",
+        "D": "remind"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "reimburse",
+      "explanation": "'Reimburse' = hoàn trả chi phí công tác.",
+      "hint": "Xem lại nhóm contextual (T10) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-093",
+      "topic_id": "T18",
+      "exercise_type": "contextual",
+      "difficulty": "advanced",
+      "question": "[Set 4] Smoking is strictly prohibited anywhere on company ___.",
+      "options": {
+        "A": "minutes",
+        "B": "premises",
+        "C": "promises",
+        "D": "agendas"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "premises",
+      "explanation": "'Premises' (luôn số nhiều) = khuôn viên, mặt bằng công ty.",
+      "hint": "Xem lại nhóm contextual (T18) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-094",
+      "topic_id": "T15",
+      "exercise_type": "contextual",
+      "difficulty": "beginner",
+      "question": "[Set 4] Please review your flight ___ before heading to the airport.",
+      "options": {
+        "A": "warranty",
+        "B": "outage",
+        "C": "itinerary",
+        "D": "inventory"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "itinerary",
+      "explanation": "'Itinerary' = lịch trình chuyến đi.",
+      "hint": "Xem lại nhóm contextual (T15) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-095",
+      "topic_id": "T20",
+      "exercise_type": "contextual",
+      "difficulty": "intermediate",
+      "question": "[Set 4] Report any printer ___ to the IT help desk immediately.",
+      "options": {
+        "A": "promotion",
+        "B": "probation",
+        "C": "negotiation",
+        "D": "malfunction"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "malfunction",
+      "explanation": "'Malfunction' = sự trục trặc kỹ thuật.",
+      "hint": "Xem lại nhóm contextual (T20) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-096",
+      "topic_id": "T02",
+      "exercise_type": "paraphrase",
+      "difficulty": "advanced",
+      "question": "[Set 4] Applications must be submitted no later than Friday. This means:",
+      "options": {
+        "A": "Friday is the final day to apply.",
+        "B": "Applications close Thursday night.",
+        "C": "Only Friday submissions are accepted.",
+        "D": "Late forms are always accepted."
+      },
+      "correct_answer": "A",
+      "correct_option_text": "Friday is the final day to apply.",
+      "explanation": "'No later than Friday' = 'by Friday' (chậm nhất hết thứ Sáu; thứ Sáu vẫn nộp được).",
+      "hint": "Xem lại nhóm paraphrase (T02) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-097",
+      "topic_id": "T08",
+      "exercise_type": "paraphrase",
+      "difficulty": "beginner",
+      "question": "[Set 4] The blue jacket is currently out of stock. This means it is:",
+      "options": {
+        "A": "only sold online",
+        "B": "temporarily unavailable to buy",
+        "C": "discounted by 50%",
+        "D": "being delivered today"
+      },
+      "correct_answer": "B",
+      "correct_option_text": "temporarily unavailable to buy",
+      "explanation": "'Out of stock' được paraphrase thành 'currently unavailable'.",
+      "hint": "Xem lại nhóm paraphrase (T08) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-098",
+      "topic_id": "T03",
+      "exercise_type": "paraphrase",
+      "difficulty": "intermediate",
+      "question": "[Set 4] The seminar was postponed until May. 'Postponed' is closest to:",
+      "options": {
+        "A": "carried out",
+        "B": "turned down",
+        "C": "put off",
+        "D": "called off"
+      },
+      "correct_answer": "C",
+      "correct_option_text": "put off",
+      "explanation": "'Postpone' = 'put off' (trì hoãn, khác 'call off' = hủy bỏ).",
+      "hint": "Xem lại nhóm paraphrase (T03) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-099",
+      "topic_id": "T05",
+      "exercise_type": "paraphrase",
+      "difficulty": "advanced",
+      "question": "[Set 4] Safety orientation is mandatory for all new hires. 'Mandatory' means:",
+      "options": {
+        "A": "optional",
+        "B": "complimentary",
+        "C": "annual",
+        "D": "required"
+      },
+      "correct_answer": "D",
+      "correct_option_text": "required",
+      "explanation": "'Mandatory' = 'required' (bắt buộc).",
+      "hint": "Xem lại nhóm paraphrase (T05) trước khi chọn đáp án."
+    },
+    {
+      "exercise_id": "EX-V14C-100",
+      "topic_id": "T20",
+      "exercise_type": "paraphrase",
+      "difficulty": "beginner",
+      "question": "[Set 4] The main lobby will be renovated next month. 'Renovated' means:",
+      "options": {
+        "A": "refurbished",
+        "B": "relocated",
+        "C": "reimbursed",
+        "D": "rescheduled"
+      },
+      "correct_answer": "A",
+      "correct_option_text": "refurbished",
+      "explanation": "'Renovate' = 'refurbish / remodel' (cải tạo, tu sửa).",
+      "hint": "Xem lại nhóm paraphrase (T20) trước khi chọn đáp án."
+    }
+  ]
+}

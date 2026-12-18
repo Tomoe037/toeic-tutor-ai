@@ -1,0 +1,266 @@
+{
+  "version": "v1.4-phase-b",
+  "last_reviewed": "2026-12-18",
+  "note": "Technical provenance manifest kept outside data/ so it is not indexed into RAG chunks.",
+  "entries": [
+    {
+      "knowledge_id": "KB-21-ARTICLES",
+      "filename": "21-mao-tu.md",
+      "topic": "Articles (a, an, the, zero article)",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "A/an and the — Cambridge Dictionary Grammar",
+          "publisher": "Cambridge University Press",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the"
+        },
+        {
+          "title": "Articles — British Council LearnEnglish",
+          "publisher": "British Council",
+          "url": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-1"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-22-QUANTIFIERS",
+      "filename": "22-tu-chi-so-luong.md",
+      "topic": "Quantifiers & Subject-Verb Agreement",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Quantifiers — Cambridge Dictionary Grammar",
+          "publisher": "Cambridge University Press",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/quantifiers"
+        },
+        {
+          "title": "Quantifiers — British Council LearnEnglish",
+          "publisher": "British Council",
+          "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/quantifiers"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-23-PREPOSITIONS-PLACE",
+      "filename": "23-gioi-tu-noi-chon.md",
+      "topic": "Prepositions of Place, Movement & Contrast",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Prepositions — Cambridge Dictionary Grammar",
+          "publisher": "Cambridge University Press",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/prepositions"
+        },
+        {
+          "title": "Prepositions of Place — Purdue OWL",
+          "publisher": "Purdue University",
+          "url": "https://owl.purdue.edu/owl/general_writing/grammar/prepositions/index.html"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-24-FIXED-PREPOSITIONS",
+      "filename": "24-gioi-tu-va-cum-co-dinh.md",
+      "topic": "Fixed Prepositional Phrases & Verb/Adjective + Preposition",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Adjectives and prepositions — British Council LearnEnglish",
+          "publisher": "British Council",
+          "url": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/adjectives-and-prepositions"
+        },
+        {
+          "title": "Oxford Learner's Dictionaries (Collocations & Prepositions)",
+          "publisher": "Oxford University Press",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-25-PHRASAL-VERBS",
+      "filename": "25-phrasal-verbs-cong-so.md",
+      "topic": "Business Phrasal Verbs for TOEIC & Workplace",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Phrasal verbs and multi-word verbs — Cambridge Dictionary Grammar",
+          "publisher": "Cambridge University Press",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/phrasal-verbs-and-multi-word-verbs"
+        },
+        {
+          "title": "Phrasal verbs — British Council LearnEnglish",
+          "publisher": "British Council",
+          "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/phrasal-verbs"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-26-SENTENCE-STRUCTURE",
+      "filename": "26-cau-truc-cau.md",
+      "topic": "Sentence Structure (S, V, O, C, Clauses, Fragments)",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Sentence Structure (S, V, O, C, Clauses, Fragments)",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/clauses-and-sentences"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-27-NOUNS-PRONOUNS",
+      "filename": "27-danh-tu-dai-tu.md",
+      "topic": "Nouns & Pronouns (Countable, Uncountable, Reflexive, Indefinite)",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Nouns & Pronouns (Countable, Uncountable, Reflexive, Indefinite)",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/nouns"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-28-ADJ-ADV",
+      "filename": "28-tinh-tu-trang-tu-nang-cao.md",
+      "topic": "Adjectives & Adverbs (Linking Verbs, -ed/-ing, Confusing Pairs)",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Adjectives & Adverbs (Linking Verbs, -ed/-ing, Confusing Pairs)",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/adjectives-and-adverbs"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-29-VERBS-AUX",
+      "filename": "29-dong-tu-tro-dong-tu.md",
+      "topic": "Verbs & Auxiliaries (Stative, Finite vs Non-finite)",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Verbs & Auxiliaries (Stative, Finite vs Non-finite)",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/verbs"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-30-TENSES-12",
+      "filename": "30-he-thong-12-thi.md",
+      "topic": "12 Tenses & Aspect + Future Time Clauses",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "12 Tenses & Aspect + Future Time Clauses",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/verbs"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-31-SVA",
+      "filename": "31-hoa-hop-chu-vi.md",
+      "topic": "Subject-Verb Agreement (Intervening Phrases, Either/Or, Percentages)",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Subject-Verb Agreement (Intervening Phrases, Either/Or, Percentages)",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-32-PASSIVE",
+      "filename": "32-cau-bi-dong.md",
+      "topic": "Active & Passive Voice, Causative & Reporting Passive",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Active & Passive Voice, Causative & Reporting Passive",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/passive"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-33-GERUNDS-INF",
+      "filename": "33-danh-dong-tu-nguyen-mau.md",
+      "topic": "Gerunds, To-infinitives & Bare Infinitives",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Gerunds, To-infinitives & Bare Infinitives",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/verb-patterns-verb-infinitive-or-verb-ing"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-34-RELATIVE-CLAUSES",
+      "filename": "34-menh-de-quan-he.md",
+      "topic": "Relative Clauses & Reduced Relative Clauses",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Relative Clauses & Reduced Relative Clauses",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/relative-clauses"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-35-CONJUNCTIONS",
+      "filename": "35-lien-tu-tu-noi.md",
+      "topic": "Conjunctions & Conjunctive Adverbs",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Conjunctions & Conjunctive Adverbs",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://owl.purdue.edu/owl/general_writing/punctuation/independent_and_dependent_clauses/index.html"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-36-COND-COMP",
+      "filename": "36-cau-dieu-kien-so-sanh.md",
+      "topic": "Conditionals, Inverted Conditionals, Wish & Comparisons",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Conditionals, Inverted Conditionals, Wish & Comparisons",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-37-MODALS-PARTICIPLES",
+      "filename": "37-dong-tu-khuyet-thieu-phan-tu.md",
+      "topic": "Modal Verbs, Modal Perfect & Participle Clauses",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Modal Verbs, Modal Perfect & Participle Clauses",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/modal-verbs"
+        }
+      ]
+    },
+    {
+      "knowledge_id": "KB-38-SUBJUNCTIVE-INV-PAR",
+      "filename": "38-menh-de-gia-dinh-dao-ngu-song-song.md",
+      "topic": "Noun Clauses, Subjunctive, Inversion & Parallel Structure",
+      "verification_status": "REVIEWED_STANDARD_GRAMMAR",
+      "references": [
+        {
+          "title": "Noun Clauses, Subjunctive, Inversion & Parallel Structure",
+          "publisher": "Standard Grammar Reference",
+          "url": "https://owl.purdue.edu/owl/general_writing/mechanics/parallel_structure.html"
+        }
+      ]
+    }
+  ]
+}

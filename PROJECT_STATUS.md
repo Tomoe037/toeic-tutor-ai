@@ -239,3 +239,192 @@ Hoàn tất chẩn đoán trên `fix/v1-upload`. [Báo cáo so sánh](evaluation
 - **API thật (1/1 POST Vilao `gpt-6.1-sol` cho riêng Q25).** HTTP 200 (`6,85`s, `2.123` token, ước tính `9,0` VND): `Q25` trả **`D == D`**, giải thích đúng `Seeding machines` kèm trích dẫn nguyên văn, vượt `checked_grade` → tổng **`26/38` READY (`26/40` E2E)**.
 - **Độc lập thực sự (12 câu `Q19–23, Q25–31` ETS ITP B Written Expression, offline).** `12/12` số câu, `11/12` thân câu, `0/12` A–D/gạch chân (do bố cục nhãn dưới dòng không có Vision).
 - **Unit test & Kết luận.** **140/140 PASS**. Local: **PASS** · Git commit: **READY** · Production Render: **CONDITIONAL** (cần `tesseract-ocr` Linux & Playwright tương tác nếu yêu cầu). Không commit, push, merge hay deploy. Dừng tại đây.
+
+## V1.2.4 · Solver Reliability & Performance · 17/12/2026
+
+**CONDITIONAL PASS (6/12 POST Vilao, 6/6 HTTP 200).** [Báo cáo V1.2.4](evaluation/solver-v124-report.md) · [Số liệu JSON](evaluation/solver-v124-results.json).
+
+- **Checkpoint & Grouping.** Sửa [evaluation/solver_acceptance.py](evaluation/solver_acceptance.py) lưu toàn bộ mảng `requests[]` với `request_id`/`raw_content` cho từng HTTP POST (không còn ghi đè khi tách sub-group) và nhóm theo đoạn đọc trước khi chia batch. Đo offline trên 38 câu READY đề 1148: giảm từ **17 POST → 14 POST** (`max_group=3`, giữ mặc định), `12 POST` (`max_group=4`), `10 POST` (`max_group=5`).
+- **Xác minh live (6/12 POST, 72,62s, TB 12,10s/POST).** Chạy 10 câu bị từ chối/mất raw ở vòng trước (`Q5, 6, 9, 18, 21, 22, 23, 24, 30, 39`) qua checkpoint mới: **`9/10` đúng đáp án Bộ & vượt `checked_grade`** (`Q5, 9, 18, 21, 22, 23, 24, 30, 39`; chỉ `Q6` bị từ chối về `None`, 0 câu chọn sai A–D), nâng tổng xác minh lên **`31/38` READY**.
+- **Concurrency & Progressive UI.** Thêm `max_workers <= 2` (mặc định `1`, worker chỉ gọi HTTP, tổng hợp ở luồng chính) và callback `on_batch` vào [solver.py](solver.py); tích hợp hiển thị tiến độ từng nhóm `"Đang giải đề — X/Y câu"` vào [worksheet_ui.py](worksheet_ui.py).
+- **Unit test & Blocker.** **141/141 PASS**. Chưa chạy Playwright tương tác (`playwright` chưa cài trong `.venv`). Không commit, merge, push hoặc deploy. Dừng sau V1.2.4.
+
+## V1.2.4 · Final Acceptance · 17/12/2026
+
+**CONDITIONAL PASS (0/12 POST Vilao mới) — Đủ điều kiện chuyển sang V1.2.5.** [Báo cáo cuối V1.2.4](evaluation/v1.2.4-final-report.md) · [Số liệu 40 câu](evaluation/v1.2.4-final-results.json) · [Báo cáo Playwright](evaluation/v1.2.4-browser-report.md).
+
+- **Đối chiếu 40 câu không trùng lặp.** Trên 40 khóa chính thức Bộ GD&ĐT: **`32/38` (84,2%) live CORRECT** (raw model **`36/38 = 94,7%`**, precision **`32/34 = 94,1%`**, coverage `34/38`, E2E `32/40`), `2` sai thực (`Q10, Q33`), `4` bị `checked_grade` từ chối dù raw đúng (`Q1, Q6, Q31, Q37`), `2` mờ vật lý (`Q7, Q8`), `0` thiếu phản hồi.
+- **Playwright Browser QA (Chrome thật).** Đã cài `playwright` vào `.venv` ([requirements-dev.txt](requirements-dev.txt), không thêm vào `requirements.txt`) và chạy [browser_qa_v124.py](evaluation/browser_qa_v124.py) trên `localhost:8517`: **Desktop `1440×900` & Mobile `390×844` PASS** (`0 POST Vilao`, `0 lỗi JS`, không tràn ngang, tìm kiếm/upload PDF/xóa tệp/cách ly phiên đều đạt).
+- **Unit test.** **141/141 PASS**. Không commit, push, merge hoặc deploy. Dừng tại đây, sẵn sàng cho V1.2.5.
+
+## V1.2.5 · Real-Time Streaming, Chat UX & Response Experience · 17/12/2026
+
+**PASS — Sẵn sàng chuyển sang V1.3.** [Báo cáo V1.2.5](evaluation/streaming-v125-report.md) · [Số liệu JSON](evaluation/streaming-v125-results.json) · [Báo cáo Playwright](evaluation/streaming-v125-browser-report.md).
+
+- **Streaming & UX.** Triển khai SSE streaming thật `chat_stream()` trong [llm.py](llm.py) (feature flag `ENABLE_STREAMING=true` trong [.env.example](.env.example)), `stream_answer_from_hits()` + `deduplicate_citations()` trong [rag.py](rag.py), và nút `"Dừng trả lời"`, `"Sao chép"`, `"Tạo lại"`, trạng thái xử lý thật trong [app.py](app.py). Không ảnh hưởng Solver, Grading, Vision opt-in hay Document-only mode.
+- **API thật (Vilao `gpt-6.1-sol`, 4/8 POST, 0 retry, 4/4 HTTP 200).** 3 ca hoàn tất (377–487 chunk SSE thật, TTFT `5,07–8,18`s, tổng `11,39–13,76`s) + 1 ca hủy live (`CANCELLED` tại chunk 5 trong `3,629`s, TTFT `3,628`s, đóng HTTP ngay). Ước tính `36,0` VND.
+- **Unit test & Browser QA.** **146/146 PASS** (141 cũ + 5 nhóm test mới trong [test_streaming.py](tests/test_streaming.py)). Playwright Chrome Desktop `1440×900` & Mobile `390×844` **PASS** (`0 POST Vilao`, `0 lỗi JS`). Không commit, push, merge hoặc deploy. Ứng dụng giữ chạy tại `http://localhost:8517`.
+
+
+## V1.3 Phase A · Nghiên cứu Semantic Retrieval, Embedding Benchmark & Hoàn thiện QA V1.2.5 (17/12/2026)
+
+- **Trạng thái:** **Hoàn thành Phase A** (chỉ nghiên cứu, prototype & benchmark trong `evaluation/`; chưa thay đổi `retriever.py`, `app.py` hay `requirements.txt` production).
+- **Ngân sách API trả phí:** **0 POST Vilao**.
+- **Hoàn thiện QA V1.2.5:** Đã kiểm toán chi tiết streaming SSE, Stop/Copy/Regenerate, `cancel_event`, `HINT_ONLY` và `.env.example` tại [streaming-v125-final-qa.md](evaluation/streaming-v125-final-qa.md).
+- **Unit tests (offline/mock):** **154/154 PASS** (`146` test cũ + `8` test mới trong [test_embedding_prototype.py](tests/test_embedding_prototype.py), chạy 0 network với `DeterministicHashEmbedder`).
+- **Tái lập Baseline TF-IDF (`evaluation/measure_phase_d.py`, 60 truy vấn):** 20 tài liệu, 192 chunks, 90,109 ký tự. Top-1 = **51/52 (98.08%)**, Hit@3 = **52/52 (100.0%)**, MRR@3 = **0.9904**.
+- **Benchmark mới 100 truy vấn** ([embedding-benchmark-v13.json](evaluation/embedding-benchmark-v13.json) 70 dev + [embedding-holdout-v13.json](evaluation/embedding-holdout-v13.json) 30 holdout, 0 rò rỉ `concept_group`) với model CPU-only ONNX thật `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (240.46 MB, 384-d) trong môi trường cô lập `.venv-embedding`:
+  - **TF-IDF (`retriever.py`):** ALL 100 Top-1 **67.8%**, Hit@3 **82.2%**, MRR@3 **0.741**, nDCG@5 **0.684**, OOS FP **2/10**, P50 **1.44 ms** | Holdout Top-1 **66.7%**, Hit@3 **81.5%**.
+  - **Semantic (MiniLM-L12-v2):** ALL 100 Top-1 **55.6%**, Hit@3 **72.2%**, MRR@3 **0.631**, nDCG@5 **0.605**, OOS FP **1/10**, P50 **8.38 ms** | Holdout Top-1 **40.7%**, Hit@3 **51.8%**.
+  - **Hybrid RRF (1:1, k=60):** ALL 100 Top-1 **65.6%**, Hit@3 **86.7% (+4.5%)**, Recall@3 **70.0% (+5.1%)**, MRR@3 **0.752**, nDCG@5 **0.703**, OOS FP **6/10**, P50 **9.98 ms** | Holdout Top-1 **55.6%**, Hit@3 **77.8%**.
+  - **Nổi bật theo nhóm:** Hybrid RRF cải thiện mạnh ở `vi_to_en` (+20% Top-1: 53.3% → 73.3%), `learner_error` (+20% Hit@3: 60% → 80%) và `paraphrase` (+10% Hit@3: 80% → 90%).
+  - **Synthetic scaling (NumPy exact cosine, 384-d):** 1,000 vectors = `0.056 ms` P50 (`1.47 MB`), 10,000 vectors = `0.477 ms` P50 (`14.65 MB`) → không cần FAISS/ChromaDB.
+- **Việc còn vướng / lưu ý cho Phase B:**
+  - Hybrid RRF 1:1 chưa có score gating làm tăng OOS FP (6/10) và giảm Top-1 trên holdout (55.6% vs 66.7%). Phase B cần triển khai **Score-Gated Weighted RRF** (lọc ngưỡng cosine trước khi hợp nhất) và giữ `ENABLE_SEMANTIC_RETRIEVAL=false` mặc định cho Render Free 512 MB RAM.
+- **Báo cáo & artifacts:** [embedding-report-v13.md](evaluation/embedding-report-v13.md), [embedding-results-v13.json](evaluation/embedding-results-v13.json), [embedding-baseline-v13.json](evaluation/embedding-baseline-v13.json), [embedding_prototype.py](evaluation/embedding_prototype.py), [benchmark_embeddings.py](evaluation/benchmark_embeddings.py).
+
+
+## V1.2.5.1 · Hotfix P0 Streaming UTF-8 & Citation Rendering (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS**.
+- **Nguyên nhân gốc đã xác minh:** Vilao trả `Content-Type: text/event-stream` không có `charset`, khiến `requests` suy ra `ISO-8859-1` và làm hỏng UTF-8 khi dùng `iter_lines(decode_unicode=True)` trong `llm.py:chat_stream()`. Đồng thời `rag.py:stream_answer_from_hits()` gửi thẳng `[S1|quote...]` ra UI khi streaming.
+- **Bản sửa:** Đọc SSE bytes (`iter_lines(decode_unicode=False)`) và decode tường minh `utf-8` trong `llm.py`; thêm `sanitize_streaming_display()` và lọc `[S1|...]` trong `rag.py`; chuyển nút **Dừng trả lời** xuống dưới nội dung streaming trong `app.py`.
+- **Unit tests (offline/mock):** **162/162 PASS** (bổ sung 8 raw-bytes regression tests tại [test_streaming_utf8_hotfix.py](tests/test_streaming_utf8_hotfix.py)).
+- **Playwright Chrome QA (mock SSE raw UTF-8 bytes, 0 POST Vilao):** PASS Desktop 1440×900 & Mobile 390×844 ([browser_qa_v1251.py](evaluation/browser_qa_v1251.py), [streaming-v1251-results.json](evaluation/streaming-v1251-results.json)).
+- **Live Vilao (1 POST / ngân sách 4 POST):** HTTP 200, `gpt-6.1-sol`, TTFT `4.856 s`, 436 chunks, 1,626 in / 726 out tokens, `partial_mojibake_free=true`, `final_mojibake_free=true`, `citation_leak_free=true`, `cited_ids=[1, 2]`.
+- **Báo cáo:** [streaming-v1251-hotfix-report.md](evaluation/streaming-v1251-hotfix-report.md).
+
+
+## V1.3 Phase B · Score-Gated Weighted Hybrid Retrieval & Safe Integration (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành (CONDITIONAL PASS — giữ TF-IDF làm mặc định, Hybrid opt-in qua `ENABLE_SEMANTIC_RETRIEVAL=false`)**.
+- **Ngân sách API:** **0 POST Vilao** / **0 POST embedding API**.
+- **Module mới:** [embedding_index.py](embedding_index.py) (atomic `.npz`+`.json`, `allow_pickle=False`, SHA-256 fingerprint), [semantic_retriever.py](semantic_retriever.py) (lazy CPU-only ONNX), [hybrid_retriever.py](hybrid_retriever.py) (`Score-Gated Weighted RRF` + `build_retriever` fallback TF-IDF), [requirements-embedding.txt](requirements-embedding.txt). Đã gắn `build_retriever` vào `app.py` (mặc định trả plain `Retriever`).
+- **Hồi quy Streaming V1.2.5.1:** Sửa `llm.py` để dòng SSE `data:` có UTF-8 hỏng đánh dấu `STREAM_STATUS_INTERRUPTED` thay vì âm thầm mất dữ liệu.
+- **Unit tests (offline/mock):** **166/166 PASS** (`162` test cũ + `4` nhóm test mới trong [test_hybrid_retrieval.py](tests/test_hybrid_retrieval.py)).
+- **Benchmark trên bộ Blind 50 câu độc lập** ([hybrid-v13b-blind.json](evaluation/hybrid-v13b-blind.json), cấu hình đóng băng [hybrid-v13b-config.json](evaluation/hybrid-v13b-config.json)):
+  - **TF-IDF:** Top-1 **52.5%**, Hit@3 **72.5%**, MRR@3 **0.617**, OOS FP **4/10**, P50 **1.53 ms**, RAM **35.43 MB**.
+  - **Semantic only (`MiniLM-L12-v2`):** Top-1 **50.0%**, Hit@3 **70.0%**, MRR@3 **0.592**, OOS FP **0/10**, P50 **8.76 ms**.
+  - **Score-Gated Weighted RRF:** Top-1 **50.0%**, Hit@3 **70.0%**, MRR@3 **0.592**, nDCG@5 **0.582**, P50 **10.27 ms**, Peak RAM **679.68 MB** (> 512 MB Render Free).
+- **Quyết định:** Giữ `ENABLE_SEMANTIC_RETRIEVAL=false` làm mặc định vì Hybrid với `MiniLM-L12-v2` chưa vượt TF-IDF trên Blind-50 và tốn 679.7 MB RAM.
+- **Báo cáo:** [hybrid-v13b-report.md](evaluation/hybrid-v13b-report.md), [hybrid-v13b-results.json](evaluation/hybrid-v13b-results.json).
+
+
+## V1.3 Phase C · Retrieval Quality Audit, Conditional Hybrid, Lightweight Reranking & Knowledge Gap Analysis (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành (PASS)** — **0 POST Vilao** / **0 POST embedding API**.
+- **Kiểm toán Phase B ([retrieval-v13c-audit.md](evaluation/retrieval-v13c-audit.md)):** Xác minh nguyên nhân OOS FP 7/10 là do `HybridRetriever` trả về `lex_hits` chưa lọc ngưỡng `0.22` (3 câu `b041`, `b043`, `b046`) với thang điểm TF-IDF gốc so với ngưỡng RRF `0.015`.
+- **Cải tiến ([hybrid_retriever.py](hybrid_retriever.py)):** Sửa OOS abstention (`abstain_no_relevant_source` với `min_lexical_score=0.22`), thêm **Conditional Lexical Fast Path** (`38.3%` câu bỏ qua ONNX inference) và **Lightweight Title/Heading Reranking** (0 model mới).
+- **Benchmark Acceptance 60 câu độc lập** ([retrieval-v13c-acceptance.json](evaluation/retrieval-v13c-acceptance.json), [retrieval-v13c-results.json](evaluation/retrieval-v13c-results.json)):
+  - **TF-IDF:** Top-1 **55.0%**, Hit@3 **67.5%**, MRR@3 **0.6083**, OOS FP **13/20**, P50 **1.12 ms**.
+  - **Conditional Hybrid Phase C:** Top-1 **55.0%**, Hit@3 **75.0% (+7.5%)**, MRR@3 **0.6458 (+0.038)**, OOS FP **13/20** (giảm từ 17/20 của Phase B), Avg Context **920.2 chars (-23.6% so với Phase B)**, P50 **8.56 ms**.
+- **Knowledge Gap 40 chủ đề ([knowledge-gap-v14.md](evaluation/knowledge-gap-v14.md)):** Xác định 4 nhóm P0 cần bổ sung cho V1.4 (Mạo từ, Quantifiers, Giới từ nơi chốn/cố định, Phrasal verbs công sở).
+- **Unit tests (offline/mock):** **167/167 PASS**.
+- **Quyết định:** Giữ TF-IDF mặc định (`ENABLE_SEMANTIC_RETRIEVAL=false`), không thêm Cross-Encoder, ưu tiên V1.4 Knowledge Expansion.
+- **Báo cáo:** [retrieval-v13c-report.md](evaluation/retrieval-v13c-report.md), [browser-regression-v13c.md](evaluation/browser-regression-v13c.md).
+
+
+## V1.3 Phase D Final Acceptance + V1.4 Phase A Knowledge Base Expansion (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS** — **0 POST Vilao** / **0 POST LLM trả phí**.
+- **V1.3 Phase D:**
+  - Đối chiếu đủ **60/60 routing** ([v13-routing-audit.json](evaluation/v13-routing-audit.json)): `23` `lexical_fast_path` (0 ONNX), `15` `lexical_only_after_gate` (ONNX chạy, 0 hit ≥ 0.58), `10` `hybrid_rrf`, `12` `abstain_no_relevant_source`, `0` `tfidf_fallback`.
+  - Quyết định đóng V1.3: **Giữ TF-IDF mặc định (`ENABLE_SEMANTIC_RETRIEVAL=false`)**, không bật Hybrid mặc định và không thêm Cross-Encoder.
+  - Báo cáo: [v13-final-acceptance.md](evaluation/v13-final-acceptance.md), [v13-browser-final.md](evaluation/v13-browser-final.md).
+- **V1.4 Phase A (Knowledge Expansion — 4 nhóm P0):**
+  - Thêm 5 tài liệu chuẩn hóa (`data/21-mao-tu.md` → `data/25-phrasal-verbs-cong-so.md`): kho tăng từ **20 → 25 tài liệu**, **192 → 222 chunks**.
+  - Tạo [knowledge-authoring-guide.md](docs/knowledge-authoring-guide.md), [knowledge-manifest.json](evaluation/knowledge-manifest.json), [validate_knowledge.py](evaluation/validate_knowledge.py) (`0 errors`, `0 warnings`), và bộ **40 bài tập tự biên soạn** [practice-v14a-40.json](evaluation/practice-v14a-40.json) tách riêng ngoài `data/`.
+  - **Benchmark 80 truy vấn Trước/Sau (Production TF-IDF):** New P0 (60 câu) tăng từ **0% → Top-1 85.0%, Hit@3 95.0%, MRR@3 0.8972**; Legacy (10 câu) Top-1 giữ **70.0%**; OOS FP giữ nguyên **2/10 (20%)**; P50 `0.993 ms`; corpus fingerprint tự đổi (`fingerprint_changed = true`).
+  - **Full Unit Test Suite:** **170/170 PASS** (exit code `0`, lệnh: `.\.venv\Scripts\python.exe -B -X utf8 -m unittest discover -s tests -q`).
+  - Báo cáo: [knowledge-v14a-report.md](evaluation/knowledge-v14a-report.md), [knowledge-v14a-results.json](evaluation/knowledge-v14a-results.json).
+
+
+## V1.4 Phase B · Comprehensive English Grammar Expansion & QA (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS** — **0 POST Vilao** / **0 POST LLM trả phí**.
+- **Kho kiến thức `data/`:** Tăng từ **25 → 38 tài liệu** (+13 file `data/26-cau-truc-cau.md` → `data/38-menh-de-gia-dinh-dao-ngu-song-song.md`), **224 → 269 chunks**, **106,421 → 128,542 ký tự**, `validate_knowledge.py` PASS (`0 errors`, `0 warnings`, 18 entries trong `knowledge-manifest.json`).
+- **Bộ bài tập mới (ngoài `data/`):** **100 câu ngữ pháp** ([practice-v14b-grammar.json](evaluation/practice-v14b-grammar.json)), nâng tổng bài tập tự biên soạn lên 140 câu (40 Phase A + 100 Phase B).
+- **Benchmark 150 truy vấn Trước/Sau (Production TF-IDF):**
+  - New Grammar (100 câu): **Top-1 `4.0% → 77.0%`**, **Hit@3 `6.0% → 93.0%`**, **MRR@3 `0.8483`**.
+  - Holdout (46 câu dương): **Top-1 `73.9%`**, **Hit@3 `91.3%`**, **MRR@3 `0.8225`**.
+  - Legacy (20 câu): **0 regression** (`Top-1 85.0%`, `Hit@3 95.0%`, `MRR@3 0.900`).
+  - OOS (20 câu): **0 tăng OOS FP** (`5/20 = 25.0%`). Latency P50 `1.327 ms`.
+- **Full Unit Test Suite:** **173/173 PASS** (exit code `0`).
+- **Báo cáo:** [grammar-v14b-report.md](evaluation/grammar-v14b-report.md), [grammar-v14b-coverage.md](evaluation/grammar-v14b-coverage.md), [grammar-v14b-source-audit.md](evaluation/grammar-v14b-source-audit.md), [grammar-v14b-results.json](evaluation/grammar-v14b-results.json).
+
+
+## V1.4 Phase C · Structured TOEIC Vocabulary, Word Families, Collocations & Paraphrase (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS** — **0 POST Vilao** / **0 POST LLM trả phí**.
+- **Kiến trúc từ vựng chuẩn (`knowledge/vocabulary/*.json`):** 20 chủ đề (`T01`–`T20`), **70** unique headwords (**74** senses), **15** word families, **30** collocations, **12** confusing-word groups, **15** paraphrase pairs. [validate_vocabulary.py](evaluation/validate_vocabulary.py) PASS (`0 errors`).
+- **Generated RAG Markdown:** [generate_vocab_markdown.py](evaluation/generate_vocab_markdown.py) sinh idempotent 7 file `data/39..45` → kho đạt **45 tài liệu, 315 chunks, 152,093 ký tự**.
+- **Bộ 100 bài tập từ vựng mới (ngoài `data/`):** [practice-v14c-vocabulary.json](evaluation/practice-v14c-vocabulary.json) → tổng **240 bài tập** độc lập.
+- **Benchmark 180 truy vấn Trước/Sau (Production TF-IDF):** Vocabulary (130 câu) **Top-1 `2.3% → 83.9%`**, **Hit@3 `2.3% → 96.2%`**, **MRR@3 `0.891`**; Holdout (50 câu) **Top-1 `86.0%`, Hit@3 `98.0%`**; Legacy Grammar (20 câu) **0 regression** (`Top-1 90.0%`, `Hit@3 100.0%`); OOS (20 câu) **0 tăng** (`5/20 = 25.0%`); Latency P50 `1.337 ms`.
+- **Full Unit Test Suite:** **177/177 PASS** (exit code `0`).
+- **Báo cáo:** [vocabulary-v14c-report.md](evaluation/vocabulary-v14c-report.md), [vocabulary-schema.md](docs/vocabulary-schema.md), [vocabulary-v14c-results.json](evaluation/vocabulary-v14c-results.json).
+
+
+## V1.4C · General English AI Tutor Capability Evaluation & Intelligent Routing (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS**.
+- **Định hướng:** Trợ lý AI tiếng Anh độc lập (Python + Streamlit + LLM + RAG), không phát triển thành LMS/Flashcard.
+- **Intelligent Routing ([rag.py](rag.py)):** Mở rộng nhận diện tác vụ tiếng Anh tổng quát (viết/sửa email, paraphrase, thành ngữ, phát âm, tóm tắt, câu hỏi tiếp nối) mà không thêm LLM call; giữ nguyên từ chối an toàn cho `source`/`passage`/`audio` thiếu dữ kiện và `HINT_ONLY`.
+- **Offline Routing Audit (40 tình huống độc lập):** **40/40 PASS** ([general-ai-v14c-cases.json](evaluation/general-ai-v14c-cases.json)).
+- **Live Vilao Verification (`gpt-6.1-sol`, 9 POST / ngân sách 15 POST, 0 retry):** **10/10 tình huống PASS** (dịch Anh–Việt/Việt–Anh, viết/sửa email, sửa lỗi, phân tích câu, thành ngữ & phát âm ngoài kho RAG, từ chối an toàn khi thiếu đoạn văn), `12,898` in / `2,749` out tokens, 100% `mojibake_free` & `citation_leak_free` ([general-ai-v14c-results.json](evaluation/general-ai-v14c-results.json)).
+- **Full Unit Test Suite:** **179/179 PASS** (exit code `0`, thêm [test_general_ai_routing.py](tests/test_general_ai_routing.py)).
+- **Báo cáo:** [general-ai-v14c-report.md](evaluation/general-ai-v14c-report.md).
+
+
+## V1.4 Phase D · Document Intelligence, 3 Grading Modes, AI Exercise Chat Grading & Feedback (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS**.
+- **Tính năng & Cải tiến:**
+  - [grading.py](grading.py): Chuẩn hóa 3 chế độ chấm có nhãn provenance rõ ràng (`grade_with_provenance`: Official Key / User Key / AI Reference — không bao giờ trộn AI reference vào official key hay phạt câu OCR chưa xác nhận) và parser nhập/sửa đáp án tự nhiên (`parse_natural_answers`).
+  - [exercise_session.py](exercise_session.py): Module session-local cho AI tạo bài tập trong chat (ẩn `_hidden_answer_reference`, không dùng global state), chấm bài, sửa đáp án và `summarize_learning_feedback()` thận trọng.
+- **Full Unit Test Suite:** **183/183 PASS** (exit code `0`, thêm [test_document_v14d.py](tests/test_document_v14d.py)).
+- **Live Vilao Verification (`gpt-6.1-sol`, 4 POST / ngân sách 20 POST, 0 retry):** Đã xác minh luồng 3 lượt Tạo bài → Chấm bài → Hỏi tiếp ([document-v14d-results.json](evaluation/document-v14d-results.json)).
+- **Báo cáo:** [document-v14d-report.md](evaluation/document-v14d-report.md), [document-v14d-audit.md](evaluation/document-v14d-audit.md), [document-v14d-browser.md](evaluation/document-v14d-browser.md).
+
+
+## V1.4 D.1 · Critical Application Integration & End-to-End Grading Acceptance (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành (CONDITIONAL PASS)**.
+- **Production Integration ([app.py](app.py), [exercise_session.py](exercise_session.py), [grading.py](grading.py)):** Đã nối đầy đủ `generate_chat_exercise_set()`, `try_handle_exercise_chat_turn()`, `parse_natural_answers()`, `grade_with_provenance()`, `visible_markdown()` và `summarize_learning_feedback()` vào `app.py` (`st.session_state.active_exercises[conversation_id]`).
+- **Streamlit `AppTest` Integration ([test_app_v14d1_integration.py](tests/test_app_v14d1_integration.py)):** **PASS** toàn bộ luồng `T1 (tạo 3 câu, 0 lộ đáp án) → T2 (1A 2B 3C, chấm 2/3 bằng Python 0 POST thêm) → T4 (sửa câu 2 thành D, chấm lại 3/3)`.
+- **Full Unit Test Suite:** **184/184 PASS** (exit code `0`).
+- **Tồn đọng ghi nhận trung thực:** (1) Live Vilao (2 POSTs / ngân sách 12 POSTs): `gpt-6.1-sol` chưa trả đúng JSON schema cho `generate_chat_exercise_set()` → cần thêm fallback parser Markdown→MCQ; (2) `browser_qa_v14d1.py` timeout trên mock server Playwright.
+- **Báo cáo:** [document-v14d1-report.md](evaluation/document-v14d1-report.md), [document-v14d1-integration-audit.md](evaluation/document-v14d1-integration-audit.md), [document-v14d1-browser.md](evaluation/document-v14d1-browser.md).
+
+
+## V1.4 D.2 · Real-World Exercise Generation, Answer Leakage & JSON Reliability Fix (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS**.
+- **Nguyên nhân gốc đã sửa:** `gpt-6.1-sol` để trống `"correct_answer": ""` khi user yêu cầu `"Không đưa đáp án trước"`, gây fail parse và fallback sang free-form LLM làm lộ đáp án qua ví dụ `1A, 2B, 3A, 4B, 5C`.
+- **Bản sửa ([exercise_session.py](exercise_session.py), [app.py](app.py)):** Chỉ dẫn hệ thống luôn điền `correct_answer` nội bộ phía server (`max_tokens=2048`), `extract_json_object()` an toàn, mỗi lựa chọn A–D riêng dòng, hướng dẫn nộp bài không lộ đáp án `` `1?, 2?, 3?, 4?, 5?` ``, tối đa 1 POST khi tạo bài (không fallback gọi POST thứ 2).
+- **Live Vilao Verification (3/10 POSTs ngân sách):** Đúng prompt 5 câu từ screenshot → `5/5` câu đủ 4 lựa chọn A–D, `leak_proof_placeholder_guide=true`, `T2` & `T4` chấm/sửa bằng Python **0 POST thêm** ([exercise-v14d2-results.json](evaluation/exercise-v14d2-results.json)).
+- **Full Unit Test Suite:** **187/187 PASS** (exit code `0`, thêm [test_exercise_v14d2.py](tests/test_exercise_v14d2.py)).
+- **Báo cáo:** [exercise-v14d2-report.md](evaluation/exercise-v14d2-report.md).
+
+
+## V1.5 Phase A · Conversation Memory, Context Management & Multi-Turn Intelligence (18/12/2026)
+
+- **Trạng thái:** **Hoàn thành & PASS** — **0 POST Vilao** / **0 POST LLM thêm cho memory**.
+- **Triển khai ([conversation_memory.py](conversation_memory.py), [rag.py](rag.py), [app.py](app.py)):**
+  - `ConversationMemory` & `UserPreferences` thuần Python `dataclasses`, cô lập theo `conversation_id` trong `st.session_state["conversation_memories"]` (0 global state, 0 lộ `_hidden_answer_reference`).
+  - Hỗ trợ sở thích bền vững, ghi đè tạm thời 1 lượt (`Riêng câu này...`), xóa sở thích, bảo vệ văn bản trích dẫn (`Dịch câu: I am a beginner`), và `trim_history()` loại bỏ lượt lỗi/hủy theo ngân sách ký tự.
+- **Đánh giá Offline (15 kịch bản / 96 lượt, [memory-v15a-results.json](evaluation/memory-v15a-results.json)):** `preference_retention=15/15`, `temporary_override=1/1`, `quoted_protection=1/1`, `cross_conversation_isolation=1/1`, `topic_continuity=13/15`, `hidden_answer_leakage=0`. Hội thoại 100 lượt nén từ `45,672` → `1,390` chars (`0.03 ms`).
+- **Full Unit Test Suite:** **192/192 PASS** (exit code `0`, thêm [test_conversation_memory_v15a.py](tests/test_conversation_memory_v15a.py)).
+- **Báo cáo:** [memory-v15a-report.md](evaluation/memory-v15a-report.md), [memory-v15a-audit.md](evaluation/memory-v15a-audit.md), [memory-v15a-browser.md](evaluation/memory-v15a-browser.md).
+
+
+## V1.5 Phase B — Live Conversation Memory, Real Browser Acceptance & Exercise Feedback (**PASS · 2026-12-18**)
+- **Sửa lỗi & nâng cấp production:**
+  - `conversation_memory.py`: sửa lỗi regex `\bthì\b` gây hỏng topic continuity (`S03/S06/S12`), thêm `topic_history` (`"Quay lại hai từ lúc đầu"`), bảo vệ lời nói gián tiếp/phủ định, quản lý `document_id + version`, `previous_exercise_set_id`, và phát hiện tham chiếu mơ hồ.
+  - `app.py`: nối `memory_context` vào `answer_question()` (cả streaming và non-streaming), thêm `exercise_histories`, pin câu hỏi bài tập đang hỏi vào context, và vá `AttributeError` khi `turn.answer is None`.
+  - `exercise_session.py`: bỏ câu feedback lặp `1/1`, gộp gọn theo nhóm chủ đề dưới `Bạn cần chú ý thêm:`, thêm `contextual_follow_up_buttons()` (tối đa 3 nút, Python thuần, 0 POST).
+  - `grading.py`: sửa `parse_natural_answers()` để hỗ trợ sửa nhiều đáp án trong cùng một câu (`"Mình sửa câu 1 thành B và câu 2 thành C"`).
+- **Offline Acceptance (25 kịch bản / 156 lượt, 0 POST Vilao):** `topic_continuity=24/25 (96.0%)`, `preference_retention=25/25 (100%)`, `temporary_override=1/1`, `quoted_and_reported_protection=1/1`, `reference_resolution=5/5`, `cross_conversation_leakage=0`, `hidden_answer_leakage=0`.
+- **Real Browser QA (Playwright + Chrome, 0 POST Vilao):** Desktop 1440×900 (7/7 PASS) + Mobile 390×844 (PASS), 0 console errors, screenshots tại `evaluation/screenshots/v15b-*.png`.
+- **Live Vilao Acceptance (`gpt-6.1-sol`, 11/18 POST):** Xác minh trực tiếp Conversation A (Preferences + temp override), B (5-MCQ + Python grading 0 POST + multi-edit), D (Topic switch & return). Tồn đọng nhỏ: câu hỏi quá ngắn như `"Thế còn look thì sao?"` có thể bị TF-IDF trả `NO_ANSWER` khi chưa mở rộng truy vấn theo `active_topic`.
+- **Full Unit Test Suite:** `200/200 PASS` (`Ran 200 tests in 18.510s — OK`, exit code `0`).
+- **Báo cáo:** [memory-v15b-audit.md](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-audit.md), [memory-v15b-report.md](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-report.md), [memory-v15b-browser.md](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-browser.md), [memory-v15b-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-results.json), [memory-v15b-live-results.json](file:///d:/TOEIC-Tutor-AI/evaluation/memory-v15b-live-results.json).

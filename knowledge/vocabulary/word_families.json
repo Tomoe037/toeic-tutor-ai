@@ -1,0 +1,406 @@
+{
+  "version": "v1.4-phase-c",
+  "count": 15,
+  "word_families": [
+    {
+      "wf_id": "WF-01",
+      "root": "apply",
+      "members": [
+        {
+          "word": "apply",
+          "pos": "verb",
+          "vi": "nộp đơn/áp dụng"
+        },
+        {
+          "word": "application",
+          "pos": "noun",
+          "vi": "đơn xin việc/ứng dụng"
+        },
+        {
+          "word": "applicant",
+          "pos": "noun",
+          "vi": "ứng viên"
+        },
+        {
+          "word": "applicable",
+          "pos": "adj",
+          "vi": "có thể áp dụng"
+        }
+      ],
+      "example": "Every applicant must submit an application form.",
+      "vi_translation": "Mọi ứng viên phải nộp mẫu đơn đăng ký."
+    },
+    {
+      "wf_id": "WF-02",
+      "root": "employ",
+      "members": [
+        {
+          "word": "employ",
+          "pos": "verb",
+          "vi": "tuyển dụng"
+        },
+        {
+          "word": "employee",
+          "pos": "noun",
+          "vi": "nhân viên"
+        },
+        {
+          "word": "employer",
+          "pos": "noun",
+          "vi": "nhà tuyển dụng"
+        },
+        {
+          "word": "employment",
+          "pos": "noun",
+          "vi": "việc làm"
+        },
+        {
+          "word": "unemployed",
+          "pos": "adj",
+          "vi": "thất nghiệp"
+        }
+      ],
+      "example": "The employer values loyal employees.",
+      "vi_translation": "Nhà tuyển dụng trân trọng nhân viên trung thành."
+    },
+    {
+      "wf_id": "WF-03",
+      "root": "success",
+      "members": [
+        {
+          "word": "success",
+          "pos": "noun",
+          "vi": "sự thành công"
+        },
+        {
+          "word": "succeed",
+          "pos": "verb",
+          "vi": "thành công"
+        },
+        {
+          "word": "successful",
+          "pos": "adj",
+          "vi": "thành công"
+        },
+        {
+          "word": "successfully",
+          "pos": "adv",
+          "vi": "một cách thành công"
+        }
+      ],
+      "example": "The team successfully launched the app.",
+      "vi_translation": "Nhóm đã ra mắt ứng dụng thành công."
+    },
+    {
+      "wf_id": "WF-04",
+      "root": "compete",
+      "members": [
+        {
+          "word": "compete",
+          "pos": "verb",
+          "vi": "cạnh tranh"
+        },
+        {
+          "word": "competition",
+          "pos": "noun",
+          "vi": "cuộc cạnh tranh"
+        },
+        {
+          "word": "competitor",
+          "pos": "noun",
+          "vi": "đối thủ"
+        },
+        {
+          "word": "competitive",
+          "pos": "adj",
+          "vi": "có tính cạnh tranh"
+        },
+        {
+          "word": "competitively",
+          "pos": "adv",
+          "vi": "một cách cạnh tranh"
+        }
+      ],
+      "example": "We offer a competitive salary package.",
+      "vi_translation": "Chúng tôi cung cấp gói lương cạnh tranh."
+    },
+    {
+      "wf_id": "WF-05",
+      "root": "produce",
+      "members": [
+        {
+          "word": "produce",
+          "pos": "verb",
+          "vi": "sản xuất"
+        },
+        {
+          "word": "product",
+          "pos": "noun",
+          "vi": "sản phẩm"
+        },
+        {
+          "word": "production",
+          "pos": "noun",
+          "vi": "quá trình sản xuất"
+        },
+        {
+          "word": "productive",
+          "pos": "adj",
+          "vi": "năng suất"
+        },
+        {
+          "word": "productivity",
+          "pos": "noun",
+          "vi": "năng suất làm việc"
+        }
+      ],
+      "example": "New tools boosted office productivity.",
+      "vi_translation": "Công cụ mới nâng cao năng suất văn phòng."
+    },
+    {
+      "wf_id": "WF-06",
+      "root": "efficient",
+      "members": [
+        {
+          "word": "efficient",
+          "pos": "adj",
+          "vi": "hiệu quả, ít lãng phí"
+        },
+        {
+          "word": "efficiently",
+          "pos": "adv",
+          "vi": "một cách hiệu quả"
+        },
+        {
+          "word": "efficiency",
+          "pos": "noun",
+          "vi": "hiệu suất"
+        }
+      ],
+      "example": "The system processes orders efficiently.",
+      "vi_translation": "Hệ thống xử lý đơn hàng rất hiệu quả."
+    },
+    {
+      "wf_id": "WF-07",
+      "root": "responsible",
+      "members": [
+        {
+          "word": "responsibility",
+          "pos": "noun",
+          "vi": "trách nhiệm"
+        },
+        {
+          "word": "responsible",
+          "pos": "adj",
+          "vi": "chịu trách nhiệm"
+        },
+        {
+          "word": "responsibly",
+          "pos": "adv",
+          "vi": "một cách có trách nhiệm"
+        }
+      ],
+      "example": "She is responsible for client onboarding.",
+      "vi_translation": "Cô ấy chịu trách nhiệm hướng dẫn khách hàng mới."
+    },
+    {
+      "wf_id": "WF-08",
+      "root": "manage",
+      "members": [
+        {
+          "word": "manage",
+          "pos": "verb",
+          "vi": "quản lý"
+        },
+        {
+          "word": "manager",
+          "pos": "noun",
+          "vi": "người quản lý"
+        },
+        {
+          "word": "management",
+          "pos": "noun",
+          "vi": "ban quản lý"
+        },
+        {
+          "word": "manageable",
+          "pos": "adj",
+          "vi": "có thể kiểm soát"
+        }
+      ],
+      "example": "Management approved the new budget.",
+      "vi_translation": "Ban quản lý đã duyệt ngân sách mới."
+    },
+    {
+      "wf_id": "WF-09",
+      "root": "finance",
+      "members": [
+        {
+          "word": "finance",
+          "pos": "noun/verb",
+          "vi": "tài chính/cấp vốn"
+        },
+        {
+          "word": "financial",
+          "pos": "adj",
+          "vi": "thuộc tài chính"
+        },
+        {
+          "word": "financially",
+          "pos": "adv",
+          "vi": "về mặt tài chính"
+        }
+      ],
+      "example": "Review the annual financial statement.",
+      "vi_translation": "Xem xét báo cáo tài chính thường niên."
+    },
+    {
+      "wf_id": "WF-10",
+      "root": "approve",
+      "members": [
+        {
+          "word": "approve",
+          "pos": "verb",
+          "vi": "phê duyệt"
+        },
+        {
+          "word": "approval",
+          "pos": "noun",
+          "vi": "sự phê duyệt"
+        },
+        {
+          "word": "approved",
+          "pos": "adj",
+          "vi": "đã được duyệt"
+        }
+      ],
+      "example": "Purchases require manager approval.",
+      "vi_translation": "Việc mua sắm cần sự phê duyệt của quản lý."
+    },
+    {
+      "wf_id": "WF-11",
+      "root": "deliver",
+      "members": [
+        {
+          "word": "deliver",
+          "pos": "verb",
+          "vi": "giao hàng/trình bày"
+        },
+        {
+          "word": "delivery",
+          "pos": "noun",
+          "vi": "việc giao hàng"
+        },
+        {
+          "word": "deliverable",
+          "pos": "noun",
+          "vi": "sản phẩm bàn giao"
+        }
+      ],
+      "example": "Express delivery takes one business day.",
+      "vi_translation": "Giao hàng nhanh mất một ngày làm việc."
+    },
+    {
+      "wf_id": "WF-12",
+      "root": "satisfy",
+      "members": [
+        {
+          "word": "satisfy",
+          "pos": "verb",
+          "vi": "làm hài lòng"
+        },
+        {
+          "word": "satisfaction",
+          "pos": "noun",
+          "vi": "sự hài lòng"
+        },
+        {
+          "word": "satisfied",
+          "pos": "adj",
+          "vi": "hài lòng"
+        },
+        {
+          "word": "satisfactory",
+          "pos": "adj",
+          "vi": "đạt yêu cầu"
+        }
+      ],
+      "example": "Customer satisfaction is our top priority.",
+      "vi_translation": "Sự hài lòng của khách hàng là ưu tiên hàng đầu."
+    },
+    {
+      "wf_id": "WF-13",
+      "root": "authorize",
+      "members": [
+        {
+          "word": "authorize",
+          "pos": "verb",
+          "vi": "ủy quyền, cho phép"
+        },
+        {
+          "word": "authorization",
+          "pos": "noun",
+          "vi": "sự cấp phép"
+        },
+        {
+          "word": "authorized",
+          "pos": "adj",
+          "vi": "được ủy quyền"
+        }
+      ],
+      "example": "Only authorized personnel may enter.",
+      "vi_translation": "Chỉ nhân sự được ủy quyền mới được vào."
+    },
+    {
+      "wf_id": "WF-14",
+      "root": "confirm",
+      "members": [
+        {
+          "word": "confirm",
+          "pos": "verb",
+          "vi": "xác nhận"
+        },
+        {
+          "word": "confirmation",
+          "pos": "noun",
+          "vi": "sự xác nhận"
+        },
+        {
+          "word": "confirmed",
+          "pos": "adj",
+          "vi": "đã xác nhận"
+        }
+      ],
+      "example": "Keep your booking confirmation email.",
+      "vi_translation": "Giữ lại email xác nhận đặt chỗ."
+    },
+    {
+      "wf_id": "WF-15",
+      "root": "operate",
+      "members": [
+        {
+          "word": "operate",
+          "pos": "verb",
+          "vi": "vận hành"
+        },
+        {
+          "word": "operation",
+          "pos": "noun",
+          "vi": "hoạt động"
+        },
+        {
+          "word": "operational",
+          "pos": "adj",
+          "vi": "thuộc vận hành"
+        },
+        {
+          "word": "operator",
+          "pos": "noun",
+          "vi": "người vận hành"
+        }
+      ],
+      "example": "We reduced operational costs by 8%.",
+      "vi_translation": "Chúng tôi giảm 8% chi phí vận hành."
+    }
+  ]
+}

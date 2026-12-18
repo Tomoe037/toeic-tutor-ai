@@ -1,5 +1,6 @@
 """Route confirmed worksheet requests and keep bounded groups in document order."""
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 import re
 
@@ -101,10 +102,11 @@ def select_questions(sheet, request):
     return selected, issues
 
 
-def groups(items, request):
+def groups(items, request, *, max_group=None):
     batch = []
     # Short requests keep individual feedback. Long ones share one context per group.
-    limit = grading.MAX_GROUP if len(items) > 2 else 1
+    base_limit = max_group if max_group is not None else grading.MAX_GROUP
+    limit = base_limit if len(items) > 2 else 1
     for item in items:
         q = item[0]
         if batch:
@@ -118,8 +120,12 @@ def groups(items, request):
         yield batch
 
 
-def solve_questions(items, name, retriever, use_ai, completed=(), request="", progress=None):
-    """Retain successful groups. An unusable item does not block the other IDs."""
+def solve_questions(items, name, retriever, use_ai, completed=(), request="", progress=None, *, max_workers=1, on_batch=None):
+    """Retain successful groups. An unusable item does not block the other IDs.
+
+    Optional bounded concurrency (max_workers <= 2) runs only HTTP calls in worker threads;
+    all result aggregation and callbacks run strictly on the main thread.
+    """
     saved = {g.question.question_id: g for g in completed if g.processed}
     results = {}
     pending = []
@@ -135,17 +141,48 @@ def solve_questions(items, name, retriever, use_ai, completed=(), request="", pr
         results[q.question_id] = result
     batches = list(groups(pending, request))
     error = ""
-    for i, batch in enumerate(batches, 1):
-        if progress:
-            progress(i, len(batches))
-        try:
-            answers = propose_group(batch, name, retriever, get_config(), request)
-        except (ValueError, RuntimeError) as exc:
-            error = str(exc)
-            break
-        for answer in answers:
-            answer.processed = True
-            results[answer.question.question_id] = answer
+    workers = max(1, min(2, int(max_workers or 1)))
+    if workers == 1 or len(batches) <= 1:
+        for i, batch in enumerate(batches, 1):
+            if progress:
+                progress(i, len(batches))
+            try:
+                answers = propose_group(batch, name, retriever, get_config(), request)
+            except (ValueError, RuntimeError) as exc:
+                error = str(exc)
+                break
+            for answer in answers:
+                answer.processed = True
+                results[answer.question.question_id] = answer
+            if on_batch:
+                on_batch([results[q.question_id] for q, _ in items if results[q.question_id].processed], i, len(batches))
+    else:
+        cfg = get_config()
+        completed_count = 0
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(propose_group, batch, name, retriever, cfg, request): batch
+                for batch in batches
+            }
+            for fut in as_completed(futures):
+                completed_count += 1
+                if progress:
+                    progress(completed_count, len(batches))
+                try:
+                    answers = fut.result()
+                except (ValueError, RuntimeError) as exc:
+                    if not error:
+                        error = str(exc)
+                    continue
+                for answer in answers:
+                    answer.processed = True
+                    results[answer.question.question_id] = answer
+                if on_batch:
+                    on_batch(
+                        [results[q.question_id] for q, _ in items if results[q.question_id].processed],
+                        completed_count,
+                        len(batches),
+                    )
     return [results[q.question_id] for q, _ in items], error
 
 
@@ -206,7 +243,7 @@ def document_notes(solution, selected, progress):
         solution.notes.append(Note(str(page), text))
 
 
-def run_solver(sheet, request, retriever, *, items=None, use_ai=True, prior=None, previous="", progress=None):
+def run_solver(sheet, request, retriever, *, items=None, use_ai=True, prior=None, previous="", progress=None, on_batch=None, max_workers=1):
     action = intent(request)
     selected, issues = select_questions(sheet, request)
     solution = Solution(sheet, request, issues=issues, grading=action == "grade", previous=previous)
@@ -221,5 +258,5 @@ def run_solver(sheet, request, retriever, *, items=None, use_ai=True, prior=None
             items = [(q, None) for q in selected]
         solution.grades, solution.error = solve_questions(
             items, sheet.filename, retriever, use_ai, prior.grades if prior else (),
-            request=request[:350] + previous, progress=progress)
+            request=request[:350] + previous, progress=progress, max_workers=max_workers, on_batch=on_batch)
     return solution

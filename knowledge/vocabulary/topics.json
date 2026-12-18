@@ -1,0 +1,25 @@
+{
+  "version": "v1.4-phase-c",
+  "topics": [
+    {"topic_id": "T01", "name": "Recruitment & Employment"},
+    {"topic_id": "T02", "name": "Office & Workplace"},
+    {"topic_id": "T03", "name": "Meetings"},
+    {"topic_id": "T04", "name": "Business Communication"},
+    {"topic_id": "T05", "name": "Training & Education"},
+    {"topic_id": "T06", "name": "Management & Human Resources"},
+    {"topic_id": "T07", "name": "Marketing & Advertising"},
+    {"topic_id": "T08", "name": "Sales & Purchasing"},
+    {"topic_id": "T09", "name": "Customer Service"},
+    {"topic_id": "T10", "name": "Finance & Accounting"},
+    {"topic_id": "T11", "name": "Banking"},
+    {"topic_id": "T12", "name": "Contracts & Agreements"},
+    {"topic_id": "T13", "name": "Shipping & Logistics"},
+    {"topic_id": "T14", "name": "Manufacturing & Production"},
+    {"topic_id": "T15", "name": "Travel & Transportation"},
+    {"topic_id": "T16", "name": "Hotels & Restaurants"},
+    {"topic_id": "T17", "name": "Technology & IT"},
+    {"topic_id": "T18", "name": "Property & Facilities"},
+    {"topic_id": "T19", "name": "Events & Conferences"},
+    {"topic_id": "T20", "name": "Maintenance & Repairs"}
+  ]
+}

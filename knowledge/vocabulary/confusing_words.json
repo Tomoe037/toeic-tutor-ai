@@ -1,0 +1,90 @@
+{
+  "version": "v1.4-phase-c",
+  "count": 12,
+  "groups": [
+    {
+      "cw_id": "CW-01",
+      "pair": "personal / personnel",
+      "difference": "personal (adj: cá nhân) vs personnel (noun: nhân sự, thường dùng không đếm được/số nhiều)",
+      "example": "Do not store personal files here. / Authorized personnel only.",
+      "vi_translation": "Không lưu tệp cá nhân ở đây. / Chỉ nhân sự được phép."
+    },
+    {
+      "cw_id": "CW-02",
+      "pair": "considerable / considerate",
+      "difference": "considerable (đáng kể, lớn) vs considerate (chu đáo, biết nghĩ cho người khác)",
+      "example": "The project required considerable funding. / She is a considerate manager.",
+      "vi_translation": "Dự án cần nguồn vốn đáng kể. / Cô ấy là quản lý chu đáo."
+    },
+    {
+      "cw_id": "CW-03",
+      "pair": "successful / successive",
+      "difference": "successful (thành công) vs successive (liên tiếp)",
+      "example": "A successful launch. / Sales grew for three successive quarters.",
+      "vi_translation": "Buổi ra mắt thành công. / Doanh số tăng ba quý liên tiếp."
+    },
+    {
+      "cw_id": "CW-04",
+      "pair": "assure / ensure / insure",
+      "difference": "assure + người (trấn an) vs ensure + việc (đảm bảo) vs insure (mua bảo hiểm)",
+      "example": "I assure you it is safe. / Please ensure accuracy. / Insure the shipment.",
+      "vi_translation": "Tôi trấn an bạn rằng an toàn. / Hãy đảm bảo chính xác. / Mua bảo hiểm lô hàng."
+    },
+    {
+      "cw_id": "CW-05",
+      "pair": "remember / remind",
+      "difference": "remember (tự nhớ) vs remind + người + to V / of (nhắc nhở ai đó)",
+      "example": "Remember to send it. / Please remind me to call HR.",
+      "vi_translation": "Nhớ gửi nó nhé. / Làm ơn nhắc tôi gọi nhân sự."
+    },
+    {
+      "cw_id": "CW-06",
+      "pair": "efficient / effective",
+      "difference": "efficient (ít lãng phí thời gian/chi phí) vs effective (đạt kết quả mong muốn)",
+      "example": "An efficient workflow saves time. / An effective ad boosts sales.",
+      "vi_translation": "Quy trình hiệu suất cao tiết kiệm thời gian. / Quảng cáo hiệu quả tăng doanh số."
+    },
+    {
+      "cw_id": "CW-07",
+      "pair": "price / cost / fee / fare",
+      "difference": "price (giá bán) / cost (chi phí) / fee (lệ phí dịch vụ) / fare (tiền vé tàu xe)",
+      "example": "The ticket fare is $15; registration fee is $50.",
+      "vi_translation": "Tiền vé là 15 đô; lệ phí đăng ký là 50 đô."
+    },
+    {
+      "cw_id": "CW-08",
+      "pair": "salary / wage / income",
+      "difference": "salary (lương cố định tháng/năm) / wage (lương theo giờ/tuần) / income (tổng thu nhập)",
+      "example": "Annual salary vs hourly wage.",
+      "vi_translation": "Lương cố định hàng năm khác lương theo giờ."
+    },
+    {
+      "cw_id": "CW-09",
+      "pair": "attend / participate",
+      "difference": "attend + N trực tiếp (tham dự) vs participate in + N (tham gia tích cực)",
+      "example": "Attend the seminar. / Participate in the discussion.",
+      "vi_translation": "Tham dự hội thảo. / Tham gia vào cuộc thảo luận."
+    },
+    {
+      "cw_id": "CW-10",
+      "pair": "former / latter",
+      "difference": "former (cái/người nhắc trước) vs latter (cái/người nhắc sau trong 2 đối tượng)",
+      "example": "Between option A and B, I prefer the latter.",
+      "vi_translation": "Giữa phương án A và B, tôi thích cái sau hơn."
+    },
+    {
+      "cw_id": "CW-11",
+      "pair": "customer / client",
+      "difference": "customer (khách mua hàng hóa/dịch vụ phổ thông) vs client (khách hàng dùng dịch vụ chuyên môn như luật/tư vấn)",
+      "example": "Retail customers vs consulting clients.",
+      "vi_translation": "Khách mua lẻ khác khách hàng tư vấn chuyên môn."
+    },
+    {
+      "cw_id": "CW-12",
+      "pair": "travel / trip / journey",
+      "difference": "travel (danh từ không đếm được: việc đi lại) vs trip (chuyến đi cụ thể: business trip) vs journey (hành trình di chuyển)",
+      "example": "Air travel is fast. / Have a safe business trip.",
+      "vi_translation": "Đi lại bằng đường hàng không rất nhanh. / Chúc chuyến công tác an toàn."
+    }
+  ]
+}

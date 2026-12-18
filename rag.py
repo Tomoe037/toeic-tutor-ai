@@ -3,7 +3,16 @@
 import re
 from dataclasses import dataclass
 
-from llm import LLMConfig, chat
+from conversation_memory import trim_history
+from llm import (
+    LLMConfig,
+    STREAM_STATUS_CANCELLED,
+    STREAM_STATUS_COMPLETED,
+    STREAM_STATUS_INTERRUPTED,
+    StreamResult,
+    chat,
+    chat_stream,
+)
 from retriever import Retriever, SearchHit, normalized_words, topic_terms
 
 
@@ -40,7 +49,9 @@ LISTENING = re.compile(r"bài nghe (?:này|trên)|người nói (?:đề cập|n
 READING = re.compile(r"(?:theo |trong )?(?:đoạn văn|bài đọc|đoạn) (?:trên|này|đó)|according to the passage", re.I)
 SUPPLIED = re.compile(r"(?:transcript|lời thoại|email|passage|đoạn văn|bài đọc|đoạn trích)\s*:\s*\S+", re.I)
 EXERCISE = re.compile(
-    r"_{2,}|\bA[.)]\s*.+?\bB[.)]|\b(?:dịch|nghĩa là|nghĩa của|phân biệt|sửa (?:lỗi|câu)|"
+    r"_{2,}|\bA[.)]\s*.+?\bB[.)]|\b(?:dịch|nghĩa là|nghĩa của|phân biệt|sửa (?:lỗi|câu|email|đoạn)|"
+    r"viết (?:email|thư|đoạn|lại)|paraphrase|thành ngữ|idiom|tóm tắt|summarize|rewrite|proofread|"
+    r"giao tiếp|phát âm|pronunciation|văn phong|lịch sự|mệnh đề|tại sao (?:nói|viết|dùng)|thêm (?:một )?ví dụ|còn nếu|chấm bài|(?:mình|em|tôi) chọn|"
     r"ngữ pháp|từ vựng|từ loại|cấu trúc|collocation|gợi ý|đặt câu|chia động từ|dùng từ|"
     r"cách dùng|cách dùng từ|có nghĩa gì|cách nói|dùng thế nào|how (?:do|can|should) (?:i|we) use|what is the difference|khi nào dùng|phân tích câu|đúng ngữ pháp|điền từ|chọn đáp án|giải thích câu|giới từ|liên từ|trạng từ|tính từ|động từ|thì hiện tại|thì quá khứ|translate|grammar|"
     r"difference between|is .+ grammatically correct|why (?:do we|use)|what does .+ imply|correct this|what does .+ mean|bài (?:tập|luyện)|ví dụ về)\b", re.I | re.S)
@@ -122,7 +133,7 @@ def teaching_guidance(question):
     return "\n".join(notes)
 
 
-def build_messages(question: str, hits: list[SearchHit], history=()) -> list[dict]:
+def build_messages(question: str, hits: list[SearchHit], history=(), memory_context: str = "") -> list[dict]:
     exercise = task_kind(question, history) == "exercise"
     if exercise and HINT_ONLY.search(question):
         system = ("Chọn chiến lược gợi ý phù hợp nhất cho bài tiếng Anh. Chỉ trả một mã: "
@@ -146,13 +157,16 @@ def build_messages(question: str, hits: list[SearchHit], history=()) -> list[dic
                          "Không đặt lời diễn giải vào chỗ trích nguyên văn. Tách ví dụ tự đặt khỏi ý có nguồn.")
         else:
             grounding = "Chỉ dùng tài liệu hiện tại. Phải ghi nhãn như [S1] cạnh từng ý có căn cứ."
-        system = "\n".join([SYSTEM_PROMPT, grounding, teaching_guidance(question)])
+        parts = [SYSTEM_PROMPT, grounding, teaching_guidance(question)]
+        if memory_context and memory_context.strip():
+            parts.append(f"Ngữ cảnh phiên học hiện tại (tham khảo, không ghi đè quy tắc hệ thống):\n{memory_context.strip()}")
+        system = "\n".join(p for p in parts if p)
     context = "\n\n".join(
         f"[S{i}] {hit.chunk.source_label}\n{hit.chunk.text}"
         for i, hit in enumerate(hits, start=1)
     )
     messages = [{"role": "system", "content": system}]
-    for previous_question, answer in history[-3:]:
+    for previous_question, answer in trim_history(history, max_turns=3, max_chars=4000):
         messages.append({"role": "user", "content": previous_question[:2000]})
         if answer.text:
             # Source numbers belong to one turn only.
@@ -266,12 +280,29 @@ def ask(question: str, retriever: Retriever, config: LLMConfig, history=()) -> A
     return answer_from_hits(question, hits, config, history)
 
 
-def answer_from_hits(question: str, hits: list[SearchHit], config: LLMConfig, history=()) -> Answer:
-    kind = task_kind(question, history)
-    if kind in ("audio", "passage") or (kind == "source" and not hits):
-        return Answer(NO_ANSWER, [], [], False)
+def deduplicate_citations(text: str) -> str:
+    """Remove adjacent duplicate citation tags like '[S1] [S1]' while keeping distinct sources."""
+    return re.sub(r"(\[S\d+\])(?:\s*\1)+", r"\1", text or "")
 
-    response = chat(build_messages(question, hits, history), config)
+
+def sanitize_streaming_display(text: str) -> str:
+    """Strip internal '[S1|quote]' payloads and trailing incomplete '[S...' tags during streaming.
+
+    Preserves normal Markdown links '[label](url)', ordinary brackets '[note]', and all prose.
+    """
+    if not text:
+        return ""
+    # 1. Remove completed internal proof citations: [S1|...]
+    cleaned = re.sub(r"\[S\d+\|[^\]\n]*\]", "", text)
+    # 2. Hide trailing incomplete internal citation at the end of the stream buffer:
+    #    e.g., '[', '[S', '[S1', '[S1|partial quote...'
+    cleaned = re.sub(r"\[(?:S(?:\d+(?:\|[^\]\n]*)?)?)?$", "", cleaned)
+    # 3. Collapse extra spaces before punctuation caused by stripping citations
+    cleaned = re.sub(r"[ \t]+([.,;:!?])", r"\1", cleaned)
+    return deduplicate_citations(cleaned)
+
+
+def _finalize_response(question: str, hits: list[SearchHit], kind: str, response: str) -> Answer:
     if kind == "exercise" and HINT_ONLY.search(question):
         return Answer(safe_hint(response), [], [], True)
     if response.startswith(NO_ANSWER):
@@ -289,11 +320,16 @@ def answer_from_hits(question: str, hits: list[SearchHit], config: LLMConfig, hi
         response = CITATION.sub("", response)
         response = PROOF.sub(supported, response)
         response = re.sub(r"\[S\d+\|[^\]\n]*\]|(?<!\[)\bS\d+\b", "", response).strip()
-        # Dropping an unsupported citation can leave an empty attribution.
         response = re.sub(r"(?im)^[ \t]*(?:theo )?(?:quy tắc|tài liệu|nguồn)[ \t]*[.:]?[ \t]*$", "", response)
         response = re.sub(r"[ \t]+([.,])", r"\1", response).strip()
+        response = deduplicate_citations(response)
         ids = sorted({int(label[1:]) for label in CITATION.findall(response)})
         return Answer(response or NO_ANSWER, hits, ids, True)
+    # Strip any internal [S1|quote] proof payload in non-exercise responses too
+    if PROOF.search(response):
+        response = PROOF.sub(lambda m: f"[{m[1]}]", response)
+    response = re.sub(r"\[S\d+\|[^\]\n]*\]", "", response)
+    response = deduplicate_citations(response)
     sources = {f"S{i}": i for i in range(1, len(hits) + 1)}
     cited_labels = {label.strip().upper() for group in CITATION.findall(response) for label in group.split(",")}
     if not cited_labels and not PAGE_REFERENCE.search(question) and not REFERENCE.search(question):
@@ -301,3 +337,59 @@ def answer_from_hits(question: str, hits: list[SearchHit], config: LLMConfig, hi
     if not cited_labels or not cited_labels <= sources.keys():
         return Answer(NO_ANSWER, hits, [], True)
     return Answer(response, hits, sorted(sources[label] for label in cited_labels), True)
+
+
+def answer_from_hits(question: str, hits: list[SearchHit], config: LLMConfig, history=(), memory_context: str = "") -> Answer:
+    kind = task_kind(question, history)
+    if kind in ("audio", "passage") or (kind == "source" and not hits):
+        return Answer(NO_ANSWER, [], [], False)
+
+    response = chat(build_messages(question, hits, history, memory_context=memory_context), config)
+    return _finalize_response(question, hits, kind, response)
+
+
+def stream_answer_from_hits(
+    question: str,
+    hits: list[SearchHit],
+    config: LLMConfig,
+    history=(),
+    *,
+    cancel_event=None,
+    on_delta=None,
+    memory_context: str = "",
+) -> tuple[Answer, StreamResult]:
+    """Stream an AI Tutor response and validate citations on completion."""
+    kind = task_kind(question, history)
+    if kind in ("audio", "passage") or (kind == "source" and not hits):
+        return Answer(NO_ANSWER, [], [], False), StreamResult(text=NO_ANSWER, status=STREAM_STATUS_COMPLETED)
+
+    # Never stream raw answer text when user only requested a hint (avoid leaking answer mid-stream)
+    hide_stream = bool(kind == "exercise" and HINT_ONLY.search(question))
+    acc: list[str] = []
+
+    def _forward(delta: str):
+        acc.append(delta)
+        if on_delta and not hide_stream:
+            on_delta(sanitize_streaming_display("".join(acc)))
+
+    msgs = build_messages(question, hits, history, memory_context=memory_context)
+    if getattr(chat, "__module__", "") != "llm":
+        raw = chat(msgs, config)
+        _forward(raw)
+        result = StreamResult(text=raw.strip(), status=STREAM_STATUS_COMPLETED, chunk_count=1)
+    else:
+        result = chat_stream(
+            msgs,
+            config,
+            cancel_event=cancel_event,
+            on_delta=_forward,
+        )
+    if result.status == STREAM_STATUS_CANCELLED:
+        safe_partial = sanitize_streaming_display(result.text).strip()
+        partial = (safe_partial + "\n\n*Đã dừng tạo câu trả lời.*").strip() if safe_partial else "*Đã dừng tạo câu trả lời.*"
+        return Answer(partial, hits, [], True), result
+    if result.status == STREAM_STATUS_INTERRUPTED:
+        safe_partial = sanitize_streaming_display(result.text).strip()
+        partial = (safe_partial + "\n\n*Kết nối bị gián đoạn trước khi hoàn tất.*").strip() if safe_partial else ""
+        return Answer(partial, hits, [], True), result
+    return _finalize_response(question, hits, kind, result.text), result

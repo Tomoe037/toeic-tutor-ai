@@ -289,3 +289,132 @@ def propose(question, filename, retriever, config, official=None):
     if missing_context(question):
         return score(question, official)
     return propose_group([(question, official)], filename, retriever, config, "Giải câu hỏi")[0]
+
+
+# --- V1.4 Phase D: Three Explicit Grading Modes & Natural Answer Parsing ---
+
+GRADING_MODE_OFFICIAL = "official_key"
+GRADING_MODE_USER_KEY = "user_provided_key"
+GRADING_MODE_AI_REFERENCE = "ai_reference"
+
+GRADING_MODE_LABELS = {
+    GRADING_MODE_OFFICIAL: "Chấm theo đáp án chính thức đã xác minh.",
+    GRADING_MODE_USER_KEY: "Chấm theo đáp án bạn cung cấp.",
+    GRADING_MODE_AI_REFERENCE: "Kết quả chấm tham khảo bằng AI. Đề này chưa có đáp án chuẩn để đối chiếu.",
+}
+
+_EDIT_PATTERN = re.compile(
+    r"(?:sửa|đổi)\s+(?:đáp\s+án\s+)?(?:câu\s*)?(\d{1,3})\s*(?:từ\s*[A-Da-d]\s*)?(?:thành|sang|->)\s*([A-Da-d])\b",
+    re.I,
+)
+_EDIT_CLAUSE_PATTERN = re.compile(
+    r"(?:câu\s*)?(\d{1,3})\s*(?:từ\s*[A-Da-d]\s*)?(?:thành|sang|->)\s*([A-Da-d])\b",
+    re.I,
+)
+_SINGLE_PAIR_PATTERN = re.compile(
+    r"(?:(?:câu|q)\s*)?(\d{1,3})\s*(?:[:.\-)\s]\s*|là\s+)?([A-Da-d])\b",
+    re.I,
+)
+
+
+def parse_natural_answers(
+    text: str,
+    existing: dict[int, str] | None = None,
+    valid_questions: set[int] | None = None,
+) -> tuple[dict[int, str], list[str]]:
+    """Parse natural Vietnamese/English answer input (e.g. '1A 2B', 'Câu 15 là C', 'Sửa câu 15 từ C thành B').
+
+    Returns (updated_answers, warnings). Never overwrites valid existing answers on parse failure.
+    """
+    answers = dict(existing or {})
+    warnings: list[str] = []
+    if not text or not text.strip():
+        return answers, warnings
+
+    # 1. Explicit edit commands first ("Sửa câu 1 thành B và câu 2 thành C")
+    if _EDIT_PATTERN.search(text):
+        for m in _EDIT_CLAUSE_PATTERN.finditer(text):
+            qnum = int(m.group(1))
+            choice = m.group(2).upper()
+            if valid_questions is not None and qnum not in valid_questions:
+                warnings.append(f"Câu {qnum} nằm ngoài phạm vi đề.")
+                continue
+            answers[qnum] = choice
+        return answers, warnings
+
+    # 2. General answer pairs ("1A 2B", "1.A", "1-A", "Câu 1 A", "1: A", "Em chọn câu 15 là C")
+    seen_in_turn: dict[int, str] = {}
+    for m in _SINGLE_PAIR_PATTERN.finditer(text):
+        qnum = int(m.group(1))
+        choice = m.group(2).upper()
+        if valid_questions is not None and qnum not in valid_questions:
+            warnings.append(f"Câu {qnum} nằm ngoài phạm vi đề.")
+            continue
+        if qnum in seen_in_turn and seen_in_turn[qnum] != choice:
+            warnings.append(f"Câu {qnum} bị nhập mâu thuẫn ({seen_in_turn[qnum]} và {choice}); giữ giá trị đầu.")
+            continue
+        seen_in_turn[qnum] = choice
+
+    answers.update(seen_in_turn)
+    return answers, warnings
+
+
+def grade_with_provenance(
+    user_answers: dict[int, str],
+    reference_key: dict[int, str],
+    *,
+    mode: str = GRADING_MODE_OFFICIAL,
+    unconfirmed_questions: set[int] | None = None,
+    total_questions: int | None = None,
+) -> dict:
+    """Deterministic Python grading with explicit provenance label & denominator accounting.
+
+    Never uses AI reference as official key; never penalizes unconfirmed OCR questions.
+    """
+    if mode not in GRADING_MODE_LABELS:
+        raise ValueError(f"Unsupported grading mode: {mode}")
+
+    unconfirmed = set(unconfirmed_questions or ())
+    q_ids = sorted(set(reference_key.keys()) | set(user_answers.keys()) | unconfirmed)
+    if total_questions is not None:
+        q_ids = sorted(set(q_ids) | set(range(1, total_questions + 1)))
+
+    correct = incorrect = blank = excluded = missing_key = 0
+    details: list[dict] = []
+
+    for qid in q_ids:
+        u = (user_answers.get(qid) or "").strip().upper()
+        k = (reference_key.get(qid) or "").strip().upper()
+        if qid in unconfirmed:
+            excluded += 1
+            status = "Chưa xác nhận OCR"
+        elif not k:
+            missing_key += 1
+            status = "Thiếu đáp án chuẩn"
+        elif not u:
+            blank += 1
+            status = "Bỏ trống"
+        elif u == k:
+            correct += 1
+            status = "Đúng" if mode != GRADING_MODE_AI_REFERENCE else "Khớp đáp án AI đề xuất"
+        else:
+            incorrect += 1
+            status = "Sai" if mode != GRADING_MODE_AI_REFERENCE else "Khác đáp án AI đề xuất"
+
+        details.append({"question_id": qid, "user_answer": u or None, "reference_answer": k or None, "status": status})
+
+    gradable = correct + incorrect + blank
+    accuracy = round(correct / gradable, 4) if gradable > 0 else 0.0
+    return {
+        "mode": mode,
+        "provenance_label": GRADING_MODE_LABELS[mode],
+        "is_official": mode == GRADING_MODE_OFFICIAL,
+        "correct": correct,
+        "incorrect": incorrect,
+        "blank": blank,
+        "excluded_unconfirmed": excluded,
+        "missing_key": missing_key,
+        "gradable_total": gradable,
+        "accuracy": accuracy,
+        "details": details,
+    }

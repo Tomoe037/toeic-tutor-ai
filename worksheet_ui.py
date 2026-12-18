@@ -409,14 +409,31 @@ def review_answer(question, key, supplied=None):
 
 def process(sheet, request, retriever, **kwargs):
     bar = st.empty()
+    live_box = st.empty()
+    total_ready = len(sheet.questions)
+    total_issues = len(sheet.issues)
 
     def progress(number, total):
         bar.progress((number - 1) / total, text=f"Đang xử lý nhóm {number}/{total}")
 
+    def on_batch(done_grades, batch_num, total_batches):
+        done_n = len(done_grades)
+        waiting_n = max(0, total_ready - done_n)
+        lines = [
+            f"**Đang giải đề — {done_n}/{total_ready} câu**",
+            f"- {done_n} câu đã hoàn thành · {waiting_n} câu đang chờ"
+            + (f" · {total_issues} câu cần bạn xác nhận" if total_issues else ""),
+        ]
+        for g in done_grades[-6:]:
+            ans = f"Đáp án đề xuất: **{g.key}**" if g.key else "Chưa đủ căn cứ"
+            lines.append(f"- **Câu {g.question.question_id}:** {ans}")
+        live_box.markdown("\n".join(lines))
+
     try:
-        result = run_solver(sheet, request, retriever, progress=progress, **kwargs)
+        result = run_solver(sheet, request, retriever, progress=progress, on_batch=on_batch, **kwargs)
     finally:
         bar.empty()
+        live_box.empty()
     if result.error:
         log_ai_error(result.error)
     return result

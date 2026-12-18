@@ -1,0 +1,607 @@
+{
+  "version": "v1.4-phase-a",
+  "note": "Original practice dataset kept strictly outside data/ so answer keys never leak into RAG.",
+  "count": 40,
+  "exercises": [
+    {
+      "exercise_id": "EX-ART-01",
+      "topic": "articles",
+      "difficulty": "beginner",
+      "question": "She earned ___ MBA from a business school in Singapore.",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "correct_answer": "B",
+      "explanation": "MBA đọc là /ˌem.biːˈeɪ/ bắt đầu bằng âm nguyên âm /e/, nên dùng 'an'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-02",
+      "topic": "articles",
+      "difficulty": "beginner",
+      "question": "Our company is partnering with ___ university in Tokyo.",
+      "options": {
+        "A": "an",
+        "B": "a",
+        "C": "the",
+        "D": "no article"
+      },
+      "correct_answer": "B",
+      "explanation": "University đọc là /ˌjuːnɪˈvɜːrsəti/ bắt đầu bằng âm phụ âm /j/, nên dùng 'a'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-03",
+      "topic": "articles",
+      "difficulty": "beginner",
+      "question": "The technician will arrive in about ___ hour.",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "correct_answer": "B",
+      "explanation": "Hour có âm 'h' câm (/aʊər/), bắt đầu bằng âm nguyên âm nên dùng 'an'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-04",
+      "topic": "articles",
+      "difficulty": "beginner",
+      "question": "This is ___ highest quarterly revenue in our history.",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "correct_answer": "C",
+      "explanation": "Trước so sánh nhất ('highest') luôn dùng mạo từ xác định 'the'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-05",
+      "topic": "articles",
+      "difficulty": "intermediate",
+      "question": "We exported our new software to ___ Philippines last quarter.",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "correct_answer": "C",
+      "explanation": "Tên quốc gia dạng số nhiều ('Philippines') dùng mạo từ 'the'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-06",
+      "topic": "articles",
+      "difficulty": "intermediate",
+      "question": "___ information provided in the brochure is accurate.",
+      "options": {
+        "A": "A",
+        "B": "An",
+        "C": "The",
+        "D": "Many"
+      },
+      "correct_answer": "C",
+      "explanation": "Information là danh từ không đếm được, đã xác định bởi cụm 'provided in the brochure' nên dùng 'The'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-07",
+      "topic": "articles",
+      "difficulty": "beginner",
+      "question": "Please send ___ invoice to the accounting team today.",
+      "options": {
+        "A": "the",
+        "B": "a",
+        "C": "many",
+        "D": "no article"
+      },
+      "correct_answer": "A",
+      "explanation": "Invoice là danh từ đếm được số ít đã xác định trong ngữ cảnh (không dùng 'a' vì bắt đầu bằng nguyên âm).",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-08",
+      "topic": "articles",
+      "difficulty": "intermediate",
+      "question": "___ employees generally prefer flexible working hours.",
+      "options": {
+        "A": "A",
+        "B": "An",
+        "C": "The",
+        "D": "No article"
+      },
+      "correct_answer": "D",
+      "explanation": "Danh từ số nhiều nói chung ('employees' nói chung) dùng zero article.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-09",
+      "topic": "articles",
+      "difficulty": "beginner",
+      "question": "The conference room is on ___ second floor.",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "correct_answer": "C",
+      "explanation": "Trước số thứ tự ('second') dùng mạo từ 'the'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-ART-10",
+      "topic": "articles",
+      "difficulty": "intermediate",
+      "question": "We hired a consultant, and ___ consultant improved our workflow.",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "correct_answer": "C",
+      "explanation": "Danh từ nhắc lại lần thứ hai đã xác định nên dùng 'the'.",
+      "related_knowledge_id": "KB-21-ARTICLES"
+    },
+    {
+      "exercise_id": "EX-QNT-01",
+      "topic": "quantifiers",
+      "difficulty": "intermediate",
+      "question": "The number of online orders ___ risen by 20% this year.",
+      "options": {
+        "A": "have",
+        "B": "has",
+        "C": "are",
+        "D": "were"
+      },
+      "correct_answer": "B",
+      "explanation": "'The number of + N số nhiều' luôn đi với động từ số ít ('has').",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-02",
+      "topic": "quantifiers",
+      "difficulty": "intermediate",
+      "question": "A number of senior engineers ___ attending the summit.",
+      "options": {
+        "A": "is",
+        "B": "was",
+        "C": "are",
+        "D": "has"
+      },
+      "correct_answer": "C",
+      "explanation": "'A number of + N số nhiều' (nhiều) đi với động từ số nhiều ('are').",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-03",
+      "topic": "quantifiers",
+      "difficulty": "intermediate",
+      "question": "We need to make ___ errors in the final financial report.",
+      "options": {
+        "A": "less",
+        "B": "fewer",
+        "C": "much",
+        "D": "little"
+      },
+      "correct_answer": "B",
+      "explanation": "Errors là danh từ đếm được số nhiều nên dùng 'fewer' (không dùng 'less').",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-04",
+      "topic": "quantifiers",
+      "difficulty": "intermediate",
+      "question": "Because ___ people registered, we had to cancel the workshop.",
+      "options": {
+        "A": "a few",
+        "B": "few",
+        "C": "a little",
+        "D": "little"
+      },
+      "correct_answer": "B",
+      "explanation": "'Few' (+ N đếm được số nhiều) mang nghĩa tiêu cực (rất ít, không đủ để tổ chức).",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-05",
+      "topic": "quantifiers",
+      "difficulty": "beginner",
+      "question": "I still have ___ time before the train leaves, so let's review the notes.",
+      "options": {
+        "A": "a few",
+        "B": "few",
+        "C": "a little",
+        "D": "many"
+      },
+      "correct_answer": "C",
+      "explanation": "Time không đếm được và ngữ cảnh tích cực (vẫn còn chút thời gian) → 'a little'.",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-06",
+      "topic": "quantifiers",
+      "difficulty": "intermediate",
+      "question": "___ of the submitted proposals meets our budget requirements.",
+      "options": {
+        "A": "Each",
+        "B": "Both",
+        "C": "Many",
+        "D": "Several"
+      },
+      "correct_answer": "A",
+      "explanation": "'Each of + the + N số nhiều' đi với động từ số ít ('meets').",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-07",
+      "topic": "quantifiers",
+      "difficulty": "intermediate",
+      "question": "___ the candidates interviewed yesterday have strong sales experience.",
+      "options": {
+        "A": "Most",
+        "B": "Most of",
+        "C": "Every",
+        "D": "Much"
+      },
+      "correct_answer": "B",
+      "explanation": "Trước 'the + N' xác định phải dùng 'Most of' (không dùng 'Most the').",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-08",
+      "topic": "quantifiers",
+      "difficulty": "beginner",
+      "question": "A large ___ of office equipment was upgraded last month.",
+      "options": {
+        "A": "number",
+        "B": "amount",
+        "C": "many",
+        "D": "few"
+      },
+      "correct_answer": "B",
+      "explanation": "Equipment là danh từ không đếm được nên dùng 'a large amount of'.",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-09",
+      "topic": "quantifiers",
+      "difficulty": "beginner",
+      "question": "Would you like ___ tea while you wait for the director?",
+      "options": {
+        "A": "any",
+        "B": "some",
+        "C": "many",
+        "D": "few"
+      },
+      "correct_answer": "B",
+      "explanation": "Câu mời lịch sự ('Would you like...') dùng 'some'.",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-QNT-10",
+      "topic": "quantifiers",
+      "difficulty": "beginner",
+      "question": "Every employee ___ required to wear an ID badge.",
+      "options": {
+        "A": "are",
+        "B": "were",
+        "C": "is",
+        "D": "have"
+      },
+      "correct_answer": "C",
+      "explanation": "'Every + N số ít' luôn chia động từ số ít ('is').",
+      "related_knowledge_id": "KB-22-QUANTIFIERS"
+    },
+    {
+      "exercise_id": "EX-PRP-01",
+      "topic": "prepositions",
+      "difficulty": "beginner",
+      "question": "The marketing department is located ___ the fourth floor.",
+      "options": {
+        "A": "in",
+        "B": "on",
+        "C": "at",
+        "D": "to"
+      },
+      "correct_answer": "B",
+      "explanation": "Tầng lầu luôn dùng giới từ 'on' ('on the fourth floor').",
+      "related_knowledge_id": "KB-23-PREPOSITIONS-PLACE"
+    },
+    {
+      "exercise_id": "EX-PRP-02",
+      "topic": "prepositions",
+      "difficulty": "intermediate",
+      "question": "___ the heavy rain, the outdoor exhibition attracted many visitors.",
+      "options": {
+        "A": "Although",
+        "B": "Despite",
+        "C": "Despite of",
+        "D": "Because"
+      },
+      "correct_answer": "B",
+      "explanation": "'Despite' + cụm danh từ ('the heavy rain'); 'Despite of' là sai ngữ pháp.",
+      "related_knowledge_id": "KB-23-PREPOSITIONS-PLACE"
+    },
+    {
+      "exercise_id": "EX-PRP-03",
+      "topic": "prepositions",
+      "difficulty": "intermediate",
+      "question": "All procedures must be conducted in accordance ___ local regulations.",
+      "options": {
+        "A": "to",
+        "B": "for",
+        "C": "with",
+        "D": "by"
+      },
+      "correct_answer": "C",
+      "explanation": "Cụm cố định: 'in accordance with' (tuân theo).",
+      "related_knowledge_id": "KB-24-FIXED-PREPOSITIONS"
+    },
+    {
+      "exercise_id": "EX-PRP-04",
+      "topic": "prepositions",
+      "difficulty": "beginner",
+      "question": "Full-time staff are eligible ___ paid annual leave.",
+      "options": {
+        "A": "for",
+        "B": "with",
+        "C": "to",
+        "D": "in"
+      },
+      "correct_answer": "A",
+      "explanation": "Cụm cố định: 'eligible for' (đủ điều kiện cho).",
+      "related_knowledge_id": "KB-24-FIXED-PREPOSITIONS"
+    },
+    {
+      "exercise_id": "EX-PRP-05",
+      "topic": "prepositions",
+      "difficulty": "intermediate",
+      "question": "All suppliers must comply ___ our new environmental standards.",
+      "options": {
+        "A": "to",
+        "B": "with",
+        "C": "for",
+        "D": "at"
+      },
+      "correct_answer": "B",
+      "explanation": "Cụm cố định: 'comply with' (tuân thủ).",
+      "related_knowledge_id": "KB-24-FIXED-PREPOSITIONS"
+    },
+    {
+      "exercise_id": "EX-PRP-06",
+      "topic": "prepositions",
+      "difficulty": "beginner",
+      "question": "Ms. Tran is currently in charge ___ the Hanoi branch.",
+      "options": {
+        "A": "of",
+        "B": "for",
+        "C": "with",
+        "D": "about"
+      },
+      "correct_answer": "A",
+      "explanation": "Cụm cố định: 'in charge of' (phụ trách).",
+      "related_knowledge_id": "KB-24-FIXED-PREPOSITIONS"
+    },
+    {
+      "exercise_id": "EX-PRP-07",
+      "topic": "prepositions",
+      "difficulty": "intermediate",
+      "question": "I am writing ___ behalf of the sales team to thank you.",
+      "options": {
+        "A": "in",
+        "B": "at",
+        "C": "on",
+        "D": "by"
+      },
+      "correct_answer": "C",
+      "explanation": "Cụm cố định: 'on behalf of' (thay mặt cho).",
+      "related_knowledge_id": "KB-24-FIXED-PREPOSITIONS"
+    },
+    {
+      "exercise_id": "EX-PRP-08",
+      "topic": "prepositions",
+      "difficulty": "beginner",
+      "question": "The contract was signed ___ the two companies last week.",
+      "options": {
+        "A": "among",
+        "B": "between",
+        "C": "through",
+        "D": "along"
+      },
+      "correct_answer": "B",
+      "explanation": "Hai đối tượng ('the two companies') dùng 'between'.",
+      "related_knowledge_id": "KB-23-PREPOSITIONS-PLACE"
+    },
+    {
+      "exercise_id": "EX-PRP-09",
+      "topic": "prepositions",
+      "difficulty": "intermediate",
+      "question": "Please submit your travel receipts prior ___ Friday afternoon.",
+      "options": {
+        "A": "than",
+        "B": "from",
+        "C": "to",
+        "D": "at"
+      },
+      "correct_answer": "C",
+      "explanation": "Cụm cố định: 'prior to' (trước khi).",
+      "related_knowledge_id": "KB-24-FIXED-PREPOSITIONS"
+    },
+    {
+      "exercise_id": "EX-PRP-10",
+      "topic": "prepositions",
+      "difficulty": "beginner",
+      "question": "New interns will participate ___ a three-day orientation program.",
+      "options": {
+        "A": "on",
+        "B": "at",
+        "C": "in",
+        "D": "with"
+      },
+      "correct_answer": "C",
+      "explanation": "Cụm cố định: 'participate in' (tham gia vào).",
+      "related_knowledge_id": "KB-24-FIXED-PREPOSITIONS"
+    },
+    {
+      "exercise_id": "EX-PHV-01",
+      "topic": "phrasal_verbs",
+      "difficulty": "beginner",
+      "question": "The board decided to ___ the product launch until next month.",
+      "options": {
+        "A": "put off",
+        "B": "call in",
+        "C": "hand out",
+        "D": "break down"
+      },
+      "correct_answer": "A",
+      "explanation": "'Put off' = postpone (trì hoãn đến tháng sau).",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-02",
+      "topic": "phrasal_verbs",
+      "difficulty": "beginner",
+      "question": "Because of the storm, the outdoor ceremony was ___.",
+      "options": {
+        "A": "set up",
+        "B": "called off",
+        "C": "brought up",
+        "D": "carried on"
+      },
+      "correct_answer": "B",
+      "explanation": "'Call off' = cancel (hủy bỏ).",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-03",
+      "topic": "phrasal_verbs",
+      "difficulty": "intermediate",
+      "question": "Our research team will ___ a customer satisfaction survey next week.",
+      "options": {
+        "A": "carry out",
+        "B": "turn down",
+        "C": "run out of",
+        "D": "drop off"
+      },
+      "correct_answer": "A",
+      "explanation": "'Carry out' = conduct (tiến hành khảo sát).",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-04",
+      "topic": "phrasal_verbs",
+      "difficulty": "intermediate",
+      "question": "Here is the registration form. Please ___ before noon.",
+      "options": {
+        "A": "fill out it",
+        "B": "fill it out",
+        "C": "it fill out",
+        "D": "out fill it"
+      },
+      "correct_answer": "B",
+      "explanation": "Với separable phrasal verb và tân ngữ đại từ ('it'), bắt buộc đặt đại từ ở giữa: 'fill it out'.",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-05",
+      "topic": "phrasal_verbs",
+      "difficulty": "intermediate",
+      "question": "IT support is currently ___ the server connection issue.",
+      "options": {
+        "A": "looking into",
+        "B": "handing in",
+        "C": "turning down",
+        "D": "picking up"
+      },
+      "correct_answer": "A",
+      "explanation": "'Look into' = investigate (điều tra, kiểm tra sự cố).",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-06",
+      "topic": "phrasal_verbs",
+      "difficulty": "beginner",
+      "question": "Unfortunately, the candidate ___ our job offer.",
+      "options": {
+        "A": "turned down",
+        "B": "set up",
+        "C": "went over",
+        "D": "backed up"
+      },
+      "correct_answer": "A",
+      "explanation": "'Turn down' = reject/decline (từ chối lời mời).",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-07",
+      "topic": "phrasal_verbs",
+      "difficulty": "intermediate",
+      "question": "We need to ___ operating expenses by 10% this quarter.",
+      "options": {
+        "A": "cut down on",
+        "B": "keep up with",
+        "C": "run out of",
+        "D": "come up with"
+      },
+      "correct_answer": "A",
+      "explanation": "'Cut down on' = reduce (cắt giảm chi phí).",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-08",
+      "topic": "phrasal_verbs",
+      "difficulty": "intermediate",
+      "question": "The marketing team ___ a creative campaign for the holiday season.",
+      "options": {
+        "A": "came up with",
+        "B": "made up for",
+        "C": "broke down",
+        "D": "checked out"
+      },
+      "correct_answer": "A",
+      "explanation": "'Come up with' = nghĩ ra, đề xuất ý tưởng/chiến dịch.",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-09",
+      "topic": "phrasal_verbs",
+      "difficulty": "beginner",
+      "question": "Please remember to ___ all important files before updating the system.",
+      "options": {
+        "A": "back up",
+        "B": "drop off",
+        "C": "call off",
+        "D": "put off"
+      },
+      "correct_answer": "A",
+      "explanation": "'Back up' = sao lưu dữ liệu.",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    },
+    {
+      "exercise_id": "EX-PHV-10",
+      "topic": "phrasal_verbs",
+      "difficulty": "intermediate",
+      "question": "We offered free shipping to ___ the two-day delivery delay.",
+      "options": {
+        "A": "make up for",
+        "B": "take over",
+        "C": "point out",
+        "D": "write down"
+      },
+      "correct_answer": "A",
+      "explanation": "'Make up for' = compensate for (bù đắp cho sự chậm trễ).",
+      "related_knowledge_id": "KB-25-PHRASAL-VERBS"
+    }
+  ]
+}

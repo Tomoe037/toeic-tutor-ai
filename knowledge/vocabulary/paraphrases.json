@@ -1,0 +1,141 @@
+{
+  "version": "v1.4-phase-c",
+  "count": 15,
+  "pairs": [
+    {
+      "para_id": "PARA-01",
+      "original": "purchase",
+      "equivalent": "buy",
+      "vi_meaning": "mua",
+      "original_sentence": "Clients may purchase tickets online.",
+      "paraphrased_sentence": "Clients may buy tickets online.",
+      "topic_id": "T08"
+    },
+    {
+      "para_id": "PARA-02",
+      "original": "postpone",
+      "equivalent": "put off / delay",
+      "vi_meaning": "trì hoãn",
+      "original_sentence": "The launch was postponed until May.",
+      "paraphrased_sentence": "The launch was put off until May.",
+      "topic_id": "T03"
+    },
+    {
+      "para_id": "PARA-03",
+      "original": "complimentary",
+      "equivalent": "free of charge",
+      "vi_meaning": "miễn phí (không phải 'được khen ngợi')",
+      "original_sentence": "Complimentary breakfast is served.",
+      "paraphrased_sentence": "Breakfast is served free of charge.",
+      "topic_id": "T16"
+    },
+    {
+      "para_id": "PARA-04",
+      "original": "approximately",
+      "equivalent": "about / roughly",
+      "vi_meaning": "xấp xỉ",
+      "original_sentence": "Approximately 200 guests attended.",
+      "paraphrased_sentence": "About 200 guests attended.",
+      "topic_id": "T10"
+    },
+    {
+      "para_id": "PARA-05",
+      "original": "prior to",
+      "equivalent": "before",
+      "vi_meaning": "trước khi",
+      "original_sentence": "Submit forms prior to Friday.",
+      "paraphrased_sentence": "Submit forms before Friday.",
+      "topic_id": "T02"
+    },
+    {
+      "para_id": "PARA-06",
+      "original": "no later than Friday",
+      "equivalent": "by Friday",
+      "vi_meaning": "chậm nhất là hết thứ Sáu (thứ Sáu vẫn nộp được)",
+      "original_sentence": "Apply no later than Friday.",
+      "paraphrased_sentence": "Apply by Friday.",
+      "topic_id": "T02"
+    },
+    {
+      "para_id": "PARA-07",
+      "original": "be out of stock",
+      "equivalent": "be currently unavailable",
+      "vi_meaning": "hết hàng tạm thời",
+      "original_sentence": "The blue model is out of stock.",
+      "paraphrased_sentence": "The blue model is currently unavailable.",
+      "topic_id": "T08"
+    },
+    {
+      "para_id": "PARA-08",
+      "original": "annual",
+      "equivalent": "yearly",
+      "vi_meaning": "hàng năm",
+      "original_sentence": "We publish an annual report.",
+      "paraphrased_sentence": "We publish a yearly report.",
+      "topic_id": "T10"
+    },
+    {
+      "para_id": "PARA-09",
+      "original": "make a reservation",
+      "equivalent": "book",
+      "vi_meaning": "đặt chỗ trước",
+      "original_sentence": "Make a reservation online.",
+      "paraphrased_sentence": "Book online.",
+      "topic_id": "T16"
+    },
+    {
+      "para_id": "PARA-10",
+      "original": "be located near",
+      "equivalent": "be situated close to",
+      "vi_meaning": "nằm gần",
+      "original_sentence": "The hotel is located near the airport.",
+      "paraphrased_sentence": "The hotel is situated close to the airport.",
+      "topic_id": "T18"
+    },
+    {
+      "para_id": "PARA-11",
+      "original": "mandatory",
+      "equivalent": "required",
+      "vi_meaning": "bắt buộc",
+      "original_sentence": "Safety training is mandatory.",
+      "paraphrased_sentence": "Safety training is required.",
+      "topic_id": "T05"
+    },
+    {
+      "para_id": "PARA-12",
+      "original": "notify",
+      "equivalent": "inform",
+      "vi_meaning": "thông báo",
+      "original_sentence": "Notify HR of address changes.",
+      "paraphrased_sentence": "Inform HR of address changes.",
+      "topic_id": "T04"
+    },
+    {
+      "para_id": "PARA-13",
+      "original": "reimburse",
+      "equivalent": "pay back",
+      "vi_meaning": "hoàn trả chi phí",
+      "original_sentence": "We will reimburse your meal costs.",
+      "paraphrased_sentence": "We will pay back your meal costs.",
+      "topic_id": "T10"
+    },
+    {
+      "para_id": "PARA-14",
+      "original": "prohibit",
+      "equivalent": "forbid / not allow",
+      "vi_meaning": "cấm",
+      "original_sentence": "Photography is prohibited inside.",
+      "paraphrased_sentence": "Photography is not allowed inside.",
+      "topic_id": "T18"
+    },
+    {
+      "para_id": "PARA-15",
+      "original": "renovate",
+      "equivalent": "refurbish / remodel",
+      "vi_meaning": "cải tạo, tu sửa",
+      "original_sentence": "The lobby will be renovated.",
+      "paraphrased_sentence": "The lobby will be refurbished.",
+      "topic_id": "T20"
+    }
+  ]
+}

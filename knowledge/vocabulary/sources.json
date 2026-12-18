@@ -1,0 +1,33 @@
+{
+  "version": "v1.4-phase-c",
+  "sources": [
+    {
+      "source_id": "SRC-CAMBRIDGE",
+      "publisher": "Cambridge University Press",
+      "title": "Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/",
+      "access_date": "2026-12-18"
+    },
+    {
+      "source_id": "SRC-OXFORD",
+      "publisher": "Oxford University Press",
+      "title": "Oxford Learner's Dictionaries",
+      "url": "https://www.oxfordlearnersdictionaries.com/",
+      "access_date": "2026-12-18"
+    },
+    {
+      "source_id": "SRC-BC",
+      "publisher": "British Council",
+      "title": "LearnEnglish Vocabulary",
+      "url": "https://learnenglish.britishcouncil.org/vocabulary",
+      "access_date": "2026-12-18"
+    },
+    {
+      "source_id": "SRC-MW",
+      "publisher": "Merriam-Webster",
+      "title": "Merriam-Webster Dictionary",
+      "url": "https://www.merriam-webster.com/",
+      "access_date": "2026-12-18"
+    }
+  ]
+}

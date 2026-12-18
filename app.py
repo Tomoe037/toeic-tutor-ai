@@ -14,8 +14,15 @@ from pdf_ocr import OcrError
 from grading import Grade
 from solver import Solution, intent
 from worksheet_ui import AI_UNAVAILABLE, composer, follow_up, practice_request, log_ai_error, render_grades, worksheet_form
-from llm import get_config
-from rag import CITATION, NO_ANSWER, PAGE_REFERENCE, Answer, answer_from_hits, tutor_hits, task_kind
+from llm import STREAM_STATUS_CANCELLED, STREAM_STATUS_INTERRUPTED, get_config, streaming_enabled
+from rag import CITATION, NO_ANSWER, PAGE_REFERENCE, Answer, answer_from_hits, stream_answer_from_hits, tutor_hits, task_kind
+from conversation_memory import ConversationMemory
+from exercise_session import (
+    generate_chat_exercise_set,
+    is_create_exercise_request,
+    try_handle_exercise_chat_turn,
+)
+from hybrid_retriever import build_retriever
 from retriever import Chunk, EmptyDocumentError, Retriever, load_directory, read_document
 
 
@@ -85,6 +92,7 @@ class Turn:
     grades: list[Grade] | None = None
     grading: bool = False
     solution: Solution | None = None
+    follow_ups: tuple[str, ...] = ()
 
 
 def worksheet_turn(question, result):
@@ -184,7 +192,7 @@ def document_index(uploaded_files, limit_mb):
 
     if changed or "document_retriever" not in state or tuple(indexed) != indexed_ids:
         chunks = defaults + [chunk for passages in indexed.values() for chunk in passages]
-        state.document_retriever = Retriever(chunks)
+        state.document_retriever = build_retriever(chunks, lexical=Retriever(chunks))
         state.default_document_chunks = defaults
         state.document_revision = revision
         state.indexed_upload_ids_ocr = tuple(indexed)
@@ -243,20 +251,41 @@ def sidebar():
     return mode, index
 
 
-def answer_question(question: str, retriever: Retriever, mode: str, turns=()) -> Turn:
+def answer_question(
+    question: str,
+    retriever: Retriever,
+    mode: str,
+    turns=(),
+    *,
+    on_delta=None,
+    cancel_event=None,
+    memory_context: str = "",
+) -> Turn:
     if mode == SEARCH_MODE:
         hits = retriever.search(question)
         text = f"Tìm thấy {len(hits)} đoạn tài liệu liên quan." if hits else NO_ANSWER
         return Turn(question, Answer(text, hits, [], False), mode=mode)
 
-    history = [(turn.question, turn.answer) for turn in turns[-3:]
+    history = [(turn.question, turn.answer) for turn in turns[-5:]
                if getattr(turn, "mode", AI_MODE) == AI_MODE and not turn.error
+               and turn.answer is not None
                and turn.answer.text and turn.answer.text != NO_ANSWER
+               and not turn.answer.text.endswith("*Đã dừng tạo câu trả lời.*")
+               and not turn.answer.text.endswith("*Kết nối bị gián đoạn trước khi hoàn tất.*")
                and not getattr(turn, "solution", None) and not getattr(turn, "grades", None)]
     prompt = practice_request(question, turns)
     hits = tutor_hits(prompt, retriever, history)
     try:
-        answer = answer_from_hits(prompt, hits, get_config(), history)
+        if on_delta is not None and streaming_enabled():
+            answer, sres = stream_answer_from_hits(
+                prompt, hits, get_config(), history,
+                cancel_event=cancel_event, on_delta=on_delta, memory_context=memory_context,
+            )
+            if prompt != question and answer.text != NO_ANSWER and sres.status not in (STREAM_STATUS_CANCELLED, STREAM_STATUS_INTERRUPTED):
+                answer.text = "**Bài tự luyện do AI tạo · ngoài đề gốc**\n\n" + answer.text
+            err = sres.error if sres.status == STREAM_STATUS_INTERRUPTED else ""
+            return Turn(question, answer, err)
+        answer = answer_from_hits(prompt, hits, get_config(), history, memory_context=memory_context)
         if prompt != question and answer.text != NO_ANSWER:
             answer.text = "**Bài tự luyện do AI tạo · ngoài đề gốc**\n\n" + answer.text
         return Turn(question, answer)
@@ -356,7 +385,9 @@ def render_source_panel(turns, conversation_id):
 
 
 def follow_up_questions(turn):
-    if turn.error or turn.answer.text == NO_ANSWER or not turn.answer.hits:
+    if getattr(turn, "follow_ups", None):
+        return turn.follow_ups
+    if turn.error or turn.answer is None or turn.answer.text == NO_ANSWER or not turn.answer.hits:
         return ()
     question = turn.question.casefold()
     for phrases, suggestions in FOLLOW_UPS:
@@ -442,11 +473,25 @@ def render_answer(turn, turn_key, mode):
         render_search_results(answer, turn_key)
 
     if mode == AI_MODE:
+        if not turn.error and answer.text and not answer.text.endswith("*Đã dừng tạo câu trả lời.*"):
+            act_cols = st.columns([1, 1, 6])
+            with act_cols[0]:
+                if st.button("Sao chép", key=f"copy_{turn_key}", type="tertiary", icon=":material/content_copy:"):
+                    st.session_state[f"copied_{turn_key}"] = True
+            with act_cols[1]:
+                if not getattr(turn, "solution", None) and not getattr(turn, "grades", None):
+                    if st.button("Tạo lại", key=f"regen_{turn_key}", type="tertiary", icon=":material/refresh:"):
+                        st.session_state.regenerate_turn = turn_key
+                        st.rerun()
+            if st.session_state.pop(f"copied_{turn_key}", False):
+                st.caption("Đã sao chép nội dung.")
+                st.code(answer.text, language=None)
         render_follow_ups(turn, turn_key)
 
 
 def render_turn_result(turn, turn_key):
-    mode = getattr(turn, "mode", SEARCH_MODE if turn.answer.text.startswith("Tìm thấy") else AI_MODE)
+    ans_text = turn.answer.text if turn.answer is not None else ""
+    mode = getattr(turn, "mode", SEARCH_MODE if ans_text.startswith("Tìm thấy") else AI_MODE)
     with st.chat_message("assistant", avatar=":material/school:"):
         render_answer(turn, turn_key, mode)
     if mode == SEARCH_MODE:
@@ -489,6 +534,7 @@ with st.container(key="conversation"):
                         st.button(suggestion, icon=icon, on_click=prefill_question, args=(suggestion,))
 
     retry = st.session_state.pop("retry_turn", None)
+    regen = st.session_state.pop("regenerate_turn", None)
     for index, turn in enumerate(turns):
         key = f"{conversation_id}-{index}"
         render_question(turn.question)
@@ -500,6 +546,12 @@ with st.container(key="conversation"):
                 else:
                     turn = answer_question(turn.question, retriever, mode, turns[:index])
                 turns[index] = turn
+        elif key == regen and mode == AI_MODE and not getattr(turn, "solution", None):
+            with st.spinner("Đang tạo lại câu trả lời…"):
+                new_turn = answer_question(turn.question, retriever, mode, turns[:index])
+                if not new_turn.error:
+                    turn = new_turn
+                    turns[index] = turn
         render_turn_result(turn, key)
 
     if upload:
@@ -509,12 +561,103 @@ with st.container(key="conversation"):
             st.rerun()
     elif question:
         render_question(question)
-        status = "Đang tìm trong tài liệu…" if mode == SEARCH_MODE else "Đang tìm tài liệu và chờ dịch vụ AI…"
-        with st.spinner(status):
-            follow = follow_up(question, turns, retriever) if mode == AI_MODE else None
-            turn = worksheet_turn(question, follow) if follow else answer_question(question, retriever, mode, turns)
+        memories = st.session_state.setdefault("conversation_memories", {})
+        conv_mem = memories.setdefault(conversation_id, ConversationMemory(conversation_id))
+        turn_override = conv_mem.extract_turn_override_and_update(question)
+        active_exercises = st.session_state.setdefault("active_exercises", {})
+        exercise_histories = st.session_state.setdefault("exercise_histories", {})
+        conv_ex_history = exercise_histories.setdefault(conversation_id, {})
+        ref_info = conv_mem.resolve_reference(question)
+        if ref_info.get("target") == "previous_exercise":
+            prev_id = conv_mem.switch_to_previous_exercise()
+            if prev_id and prev_id in conv_ex_history:
+                active_exercises[conversation_id] = conv_ex_history[prev_id]
+        active_ex = active_exercises.get(conversation_id)
+        memory_context = conv_mem.build_compact_summary(turn_override)
+        # Pin referenced exercise item into memory_context if user asks about a specific question
+        if active_ex is not None and conv_mem.active_question_id:
+            for _it in active_ex.items:
+                if _it.number == conv_mem.active_question_id:
+                    _opts = " | ".join(f"{k}. {v}" for k, v in _it.options.items())
+                    _u_ans = active_ex.user_answers.get(_it.number, "chưa chọn")
+                    memory_context = (
+                        f"{memory_context}\n"
+                        f"Câu đang hỏi trong bài tập ({active_ex.title}) — Câu {_it.number}: {_it.question} ({_opts}). "
+                        f"Người học chọn: {_u_ans}."
+                    ).strip()
+                    break
+        ex_graded = try_handle_exercise_chat_turn(question, active_ex) if mode == AI_MODE else None
+        follow = follow_up(question, turns, retriever) if (mode == AI_MODE and ex_graded is None) else None
+        if ex_graded is not None:
+            md_text, grade_res = ex_graded
+            conv_mem.set_exercise(
+                active_ex.exercise_set_id,
+                summary=f"{grade_res['correct']}/{grade_res['gradable_total']} câu khớp tham khảo AI.",
+            )
+            ctx_buttons = active_ex.contextual_follow_up_buttons(grade_res)
+            turn = Turn(question, Answer(md_text, [], [], False), follow_ups=ctx_buttons)
             turns.append(turn)
-        render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
+            render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
+        elif mode == AI_MODE and is_create_exercise_request(question):
+            with st.spinner("Đang tạo bộ câu hỏi luyện tập…"):
+                try:
+                    new_set = generate_chat_exercise_set(question, conversation_id, get_config())
+                except Exception as exc:
+                    log_ai_error(exc)
+                    new_set = None
+            if new_set is not None:
+                active_exercises[conversation_id] = new_set
+                conv_ex_history[new_set.exercise_set_id] = new_set
+                conv_mem.set_exercise(new_set.exercise_set_id)
+                turn = Turn(question, Answer(new_set.visible_markdown(), [], [], True))
+                turns.append(turn)
+                render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
+            else:
+                # Never silently fire a 2nd unvalidated LLM POST that could leak answers
+                err_msg = "Chưa tạo được bộ câu hỏi đúng định dạng. Bạn hãy bấm **Tạo lại** hoặc gửi lại yêu cầu nhé."
+                turn = Turn(question, None, error=err_msg)
+                turns.append(turn)
+                render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
+        elif follow:
+            turn = worksheet_turn(question, follow)
+            turns.append(turn)
+            render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
+        elif mode == AI_MODE and streaming_enabled() and get_config().provider == "vilao":
+            import threading
+            cancel_event = threading.Event()
+            st.session_state.active_stream_cancel = cancel_event
+            with st.chat_message("assistant", avatar=":material/school:"):
+                status_slot = st.empty()
+                body_slot = st.empty()
+                stop_slot = st.empty()
+                status_slot.caption("Đang kết nối với AI…")
+                stop_slot.button(
+                    "Dừng trả lời",
+                    key=f"stop_{conversation_id}_{len(turns)}",
+                    type="secondary",
+                    on_click=cancel_event.set,
+                )
+
+                def _on_delta(partial_text: str):
+                    status_slot.caption("Đang tạo câu trả lời…")
+                    body_slot.markdown(partial_text)
+
+                turn = answer_question(
+                    question, retriever, mode, turns,
+                    on_delta=_on_delta, cancel_event=cancel_event, memory_context=memory_context,
+                )
+                status_slot.empty()
+                stop_slot.empty()
+                body_slot.empty()
+                turns.append(turn)
+                render_answer(turn, f"{conversation_id}-{len(turns) - 1}", mode)
+            st.session_state.pop("active_stream_cancel", None)
+        else:
+            status = "Đang tìm trong tài liệu…" if mode == SEARCH_MODE else "Đang tìm tài liệu và chờ dịch vụ AI…"
+            with st.spinner(status):
+                turn = answer_question(question, retriever, mode, turns, memory_context=memory_context)
+                turns.append(turn)
+            render_turn_result(turn, f"{conversation_id}-{len(turns) - 1}")
 
 # The source panel is a page-level sibling of the entire conversation.
 render_source_panel(turns, conversation_id)
